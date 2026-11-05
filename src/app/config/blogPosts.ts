@@ -4,6 +4,7 @@ import DietManagement from "../../assets/diet-management.webp";
 import HerbalTreatments from "../../assets/herbal-treatments.webp";
 import TherapeuticMassages from "../../assets/therapeutic-massages.webp";
 import StressAndAnxietyRelief from "../../assets/stress-and-anxiety-relief.webp";
+import PCOSTreatment from "../../assets/pcos-treatment.webp";
 import {
   BUSINESS,
   SITE_NAME,
@@ -582,7 +583,7 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     relatedSlugs: [
       "benefits-of-panchakarma",
-      "is-panchakarma-painful",
+      "ayurveda-for-migraine",
       "home-remedies-for-acidity",
     ],
     relatedServiceSlugs: [
@@ -590,6 +591,166 @@ export const BLOG_POSTS: BlogPost[] = [
       "knee-pain-treatment",
       "migraine-treatment",
       "panchakarma",
+    ],
+  },
+  {
+    slug: "ayurveda-for-pcos",
+    title: `Ayurveda for PCOS: Natural Hormonal Balance | ${SITE_NAME}`,
+    metaDescription:
+      "Ayurvedic notes on PCOS and PCOD: dosha imbalance, diet, herbs, and Panchakarma. General information after assessment — not a cure promise.",
+    keywords:
+      "Ayurveda for PCOS, PCOD Ayurveda treatment, PCOS herbal medicine, hormonal imbalance Ayurveda, Ayurvedic doctor Chennai, women's wellness Ayurveda",
+    h1: "Ayurveda for PCOS: How Hormonal Imbalance Is Approached",
+    excerpt:
+      "Ayurveda describes PCOS as a Kapha–Meda imbalance affecting cycles, weight, and skin. This guide covers diet, herbs, and therapies to discuss with a physician.",
+    publishedAt: "2026-10-28",
+    author: BUSINESS.doctor,
+    category: "Women's Health",
+    heroImage: PCOSTreatment,
+    sections: [
+      {
+        heading: "PCOS in Ayurveda",
+        paragraphs: [
+          "Polycystic ovary syndrome (PCOS) and PCOD are described in Ayurveda as patterns of Kapha and Meda (fat tissue) aggravation, often with impaired Agni and accumulated Ama. Irregular cycles, weight gain, acne, hair fall, and insulin resistance are common presentations — each person's mix of symptoms differs.",
+          "Care starts with Prakriti assessment and a review of diet, sleep, stress, and existing medicines. Plans are individual; cycle or fertility changes are not guaranteed.",
+        ],
+      },
+      {
+        heading: "Ayurvedic Approaches Discussed for PCOS",
+        bullets: [
+          "Diet — A Kapha-reducing, low-glycaemic pattern with warm cooked meals, bitter and astringent foods, and fewer sweets, fried snacks, and cold dairy",
+          "Herbal support — Classical herbs such as Ashoka, Shatavari, Guduchi, and Triphala may be considered after assessment; self-medication is not advised",
+          "Panchakarma — Virechana or selected Basti protocols are sometimes used to clear Ama and support metabolism when a physician judges them suitable",
+          "Uttara Basti — A specialised reproductive-channel therapy considered only in selected cases under clinical supervision",
+          "Lifestyle — Fixed meal times, daily walking, and stress reduction support insulin sensitivity and hormonal rhythm",
+          "Skin and hair — Acne and hair fall linked with androgen patterns are addressed as part of the same doshic plan, not as isolated cosmetics",
+        ],
+      },
+      {
+        heading: "Daily Routine Tips Often Suggested",
+        bullets: [
+          "Wake and eat on a consistent schedule — irregular sleep and skipped meals aggravate Kapha and Vata",
+          "Prefer warm water and light breakfasts; avoid fruit juices and sugary drinks",
+          "Include bitter gourd, fenugreek, greens, millets, and spices such as turmeric and cumin when they suit your digestion",
+          "Limit refined carbs, bakery foods, and late-night eating",
+          "Practice gentle Yoga (Surya Namaskar, Bhujangasana, Baddha Konasana) and a few minutes of Pranayama daily",
+          "Track cycles and share reports (thyroid, sugar, ultrasound) at follow-up so the plan can be adjusted",
+        ],
+      },
+      {
+        heading: "When to Seek a Consultation",
+        paragraphs: [
+          "See a physician if cycles stay irregular for several months, if weight or acne worsen despite lifestyle changes, or if you are planning pregnancy. Ayurveda can be used alongside conventional care; do not stop prescribed hormones or fertility medicine unless the prescribing doctor advises it.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Can Ayurveda reverse PCOS?",
+        answer:
+          "Ayurveda aims to rebalance Kapha, Meda, and Agni. Symptom patterns such as cycles, weight, or skin may improve for some people after a supervised plan, but reversal is not promised and depends on severity, age, and consistency.",
+      },
+      {
+        question: "How long does Ayurvedic PCOS care usually take?",
+        answer:
+          "Duration varies. Many plans are reviewed over several months with diet, herbs, and follow-up. Your physician sets the timeline after seeing history and reports.",
+      },
+      {
+        question: "Is Ayurvedic care safe with birth control pills?",
+        answer:
+          "It can often be planned alongside existing medicines if you share the full list at consultation. Do not stop oral contraceptives on your own.",
+      },
+    ],
+    relatedSlugs: [
+      "ayurveda-for-diabetes",
+      "benefits-of-panchakarma",
+      "home-remedies-for-acidity",
+    ],
+    relatedServiceSlugs: [
+      "pcos-treatment",
+      "weight-loss",
+      "skin-care",
+      "wellness-programs",
+    ],
+  },
+  {
+    slug: "ayurveda-for-migraine",
+    title: `Ayurveda for Migraine: Shirodhara & Natural Care | ${SITE_NAME}`,
+    metaDescription:
+      "Ayurvedic notes on migraine and headaches: Pitta–Vata imbalance, Shirodhara, Nasya, diet, and triggers. General information — not a cure promise.",
+    keywords:
+      "Ayurveda for migraine, Shirodhara for headache, migraine Ayurvedic treatment, Nasya therapy, Ayurvedic doctor Chennai, natural migraine relief",
+    h1: "Ayurveda for Migraine: How Headaches Are Approached",
+    excerpt:
+      "Ayurveda links many migraines with Pitta–Vata imbalance, digestion, and stress. This guide covers Shirodhara, Nasya, diet, and trigger care to discuss with a physician.",
+    publishedAt: "2026-11-04",
+    author: BUSINESS.doctor,
+    category: "Pain Management",
+    heroImage: StressAndAnxietyRelief,
+    sections: [
+      {
+        heading: "Migraine in Ayurveda",
+        paragraphs: [
+          "Migraines and recurring headaches are often linked in Ayurveda with aggravated Pitta (heat and inflammation) and Vata (nervous-system irregularity), sometimes with poor digestion and Ama. Triggers can include irregular sleep, skipped meals, screen strain, stress, hormonal shifts, and incompatible foods.",
+          "Assessment looks at attack pattern, associated symptoms (nausea, light sensitivity, neck pain), current medicines, and Prakriti before any therapy is chosen. Response varies from person to person.",
+        ],
+      },
+      {
+        heading: "Therapies Commonly Discussed",
+        bullets: [
+          "Shirodhara — A continuous stream of warm medicated oil on the forehead, used to calm the nervous system in migraine-prone patterns",
+          "Nasya — Medicated nasal drops to clear the head and sinus channels; often considered when headaches involve sinuses or neck",
+          "Abhyanga and Shiro Abhyanga — Oil massage of the body and scalp to ease Vata and muscle tension",
+          "Herbal support — Classical formulations for Pitta–Vata balance and digestion may be prescribed after assessment; do not self-dose strong herbs",
+          "Panchakarma — Selected cleansing procedures are sometimes considered for long-standing cases once digestion is stable",
+          "Trigger and diet review — Identifying heat-producing foods, caffeine excess, and irregular meal timing",
+        ],
+      },
+      {
+        heading: "Lifestyle Tips That Support Migraine Care",
+        bullets: [
+          "Keep sleep and meal times steady — fasting too long or sleeping late can provoke Vata–Pitta spikes",
+          "Prefer warm, freshly cooked meals; reduce fried, fermented, and very spicy foods if they trigger attacks",
+          "Limit excess coffee, alcohol, and cold drinks",
+          "Take screen breaks and gentle neck stretches every 45–60 minutes",
+          "Practice cooling Pranayama (such as Sheetali) and short meditation when stress is a trigger",
+          "Apply a light sesame or medicated oil to the scalp before bath if your physician recommends it",
+        ],
+      },
+      {
+        heading: "Working With Existing Migraine Medicine",
+        paragraphs: [
+          "Ayurvedic care can often run alongside prescribed migraine medicine. Do not stop or reduce abortive or preventive drugs unless the prescribing doctor advises it. Share attack frequency, imaging reports, and all current medicines at the consultation so the plan stays coordinated.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Does Shirodhara stop migraines?",
+        answer:
+          "Shirodhara is a calming therapy used in Ayurvedic migraine care. Some people report fewer or milder attacks when it is part of a fuller plan, but it is not a guaranteed cure and suitability is decided after assessment.",
+      },
+      {
+        question: "How many sessions are usually discussed?",
+        answer:
+          "A short course is often reviewed after the first consultation, then adjusted based on response. The number is individual — not a fixed package that promises relief.",
+      },
+      {
+        question: "Is migraine linked to cervical pain?",
+        answer:
+          "Neck strain can contribute to cervicogenic headaches. When neck pain and migraine overlap, therapies such as Nasya or local oil treatments may be considered together after examination.",
+      },
+    ],
+    relatedSlugs: [
+      "ayurveda-for-cervical-pain",
+      "is-panchakarma-painful",
+      "benefits-of-panchakarma",
+    ],
+    relatedServiceSlugs: [
+      "migraine-treatment",
+      "panchakarma",
+      "back-pain-treatment",
+      "wellness-programs",
     ],
   },
 ];

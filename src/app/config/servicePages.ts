@@ -277,8 +277,8 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     relatedSlugs: ["panchakarma", "back-pain-treatment", "wellness-programs"],
     relatedBlogSlugs: [
+      "ayurveda-for-migraine",
       "ayurveda-for-cervical-pain",
-      "is-panchakarma-painful",
       "benefits-of-panchakarma",
     ],
   },
@@ -357,9 +357,9 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     relatedSlugs: ["weight-loss", "skin-care", "wellness-programs"],
     relatedBlogSlugs: [
-      "benefits-of-panchakarma",
+      "ayurveda-for-pcos",
       "ayurveda-for-diabetes",
-      "home-remedies-for-acidity",
+      "benefits-of-panchakarma",
     ],
   },
   {
