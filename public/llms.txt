@@ -46,6 +46,7 @@ This site is for patients seeking authentic Ayurvedic care. Content covers clini
 - [Ayurveda for cervical pain](https://www.harshavedic.in/blog/ayurveda-for-cervical-pain)
 - [Ayurveda for PCOS](https://www.harshavedic.in/blog/ayurveda-for-pcos)
 - [Ayurveda for migraine](https://www.harshavedic.in/blog/ayurveda-for-migraine)
+- [How to describe symptoms to an Ayurveda doctor](https://www.harshavedic.in/blog/how-to-describe-symptoms-ayurveda): Consultation prep guide linking to the free symptom tracker
 
 ## Optional
 

@@ -438,13 +438,20 @@ export function SymptomTrackerPage() {
                 className="text-green-700 font-medium hover:underline"
               >
                 Book an Ayurvedic consultation
-              </Link>{" "}
-              or browse{" "}
+              </Link>
+              , browse{" "}
               <Link
                 to="/treatments"
                 className="text-green-700 font-medium hover:underline"
               >
                 all treatments
+              </Link>
+              , or read{" "}
+              <Link
+                to="/blog/how-to-describe-symptoms-ayurveda"
+                className="text-green-700 font-medium hover:underline"
+              >
+                how to describe symptoms to an Ayurveda doctor
               </Link>
               .
             </p>

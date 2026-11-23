@@ -331,7 +331,7 @@ function symptomTrackerBody() {
   <h3>How soon will a doctor contact me?</h3>
   <p>Our team typically follows up by phone, WhatsApp, or email during clinic hours after reviewing your summary. For emergencies, call emergency services immediately.</p>
   ${mediaAndLinksHtml()}
-  <p><a href="/">Home</a> · <a href="/treatments">Ayurvedic treatments</a> · <a href="/blog">Health articles</a> · <a href="/#consultation">Book a consultation</a> · <a href="/panchakarma">Kerala Panchakarma</a></p>
+  <p><a href="/">Home</a> · <a href="/treatments">Ayurvedic treatments</a> · <a href="/blog">Health articles</a> · <a href="/blog/how-to-describe-symptoms-ayurveda">How to describe symptoms</a> · <a href="/#consultation">Book a consultation</a> · <a href="/panchakarma">Kerala Panchakarma</a></p>
 </main>`;
 }
 

@@ -195,7 +195,7 @@ export function BlogPostPageView({ slug }: BlogPostPageProps) {
                 {post.author} for a treatment plan tailored to your
                 constitution and health goals.
               </p>
-              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <div className="flex flex-col sm:flex-row gap-3 justify-center flex-wrap">
                 <Button
                   asChild
                   className="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 shadow-lg"
@@ -205,6 +205,18 @@ export function BlogPostPageView({ slug }: BlogPostPageProps) {
                     <ArrowRight className="ml-2" size={18} />
                   </a>
                 </Button>
+                {post.secondaryCta && (
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="border-amber-600 text-amber-800 hover:bg-amber-50"
+                  >
+                    <Link to={post.secondaryCta.href}>
+                      {post.secondaryCta.label}
+                      <ArrowRight className="ml-2" size={18} />
+                    </Link>
+                  </Button>
+                )}
                 <Button
                   asChild
                   variant="outline"

@@ -32,6 +32,8 @@ export type BlogPost = {
   faq: { question: string; answer: string }[];
   relatedSlugs: string[];
   relatedServiceSlugs: string[];
+  /** Optional secondary CTA shown beside Book Consultation */
+  secondaryCta?: { label: string; href: string };
 };
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -745,6 +747,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "ayurveda-for-cervical-pain",
       "is-panchakarma-painful",
       "benefits-of-panchakarma",
+      "how-to-describe-symptoms-ayurveda",
     ],
     relatedServiceSlugs: [
       "migraine-treatment",
@@ -752,6 +755,112 @@ export const BLOG_POSTS: BlogPost[] = [
       "back-pain-treatment",
       "wellness-programs",
     ],
+  },
+  {
+    slug: "how-to-describe-symptoms-ayurveda",
+    title: `How to Describe Symptoms to an Ayurveda Doctor | ${SITE_NAME}`,
+    metaDescription:
+      "Prepare for an Ayurvedic consultation: what to share about symptoms, digestion, sleep, and lifestyle. Use our free Medavakkam symptom tracker first.",
+    keywords:
+      "how to describe symptoms Ayurveda, prepare Ayurvedic consultation, Ayurveda symptom tracker, online Ayurveda symptom checker, Ayurvedic consultation Medavakkam, what to tell Ayurveda doctor, Harsha Vedic",
+    h1: "How to Describe Symptoms to an Ayurveda Doctor",
+    excerpt:
+      "A clear symptom history helps your Ayurveda physician understand imbalance faster. Use this checklist — and our free online symptom tracker — before your consultation at Harsha Vedic in Medavakkam, Chennai.",
+    publishedAt: "2026-11-23",
+    author: BUSINESS.doctor,
+    category: "Consultation Guide",
+    heroImage: ChronicDiseaseManagement,
+    sections: [
+      {
+        heading: "Why a Clear Symptom History Matters in Ayurveda",
+        paragraphs: [
+          "Ayurveda looks beyond a single complaint. Digestion (Agni), sleep, energy, appetite, mood, menstrual patterns, and daily routine all help map Vata, Pitta, and Kapha imbalance. When patients arrive with only a short note such as “knee pain” or “acidity,” the physician still needs time to rebuild that fuller picture.",
+          `At ${SITE_NAME} in Medavakkam, Chennai, Dr. Harsita Devi J.K. uses this history to decide whether care should focus on diet, herbal support, Abhyanga, Shirodhara, or a structured Panchakarma plan. Preparing your symptoms beforehand makes the consultation more focused — whether you visit in person or book online.`,
+        ],
+      },
+      {
+        heading: "What to Share About Your Main Concern",
+        bullets: [
+          "Onset — When did it start, and did it begin suddenly or gradually?",
+          "Duration and pattern — Is it constant, episodic, worse at night, after meals, or during stress?",
+          "Severity — How much it affects walking, work, sleep, or daily tasks (a 1–10 scale helps)",
+          "Location and quality — For pain: sharp, dull, burning, radiating, stiff, or throbbing",
+          "Associated symptoms — Nausea, bloating, fatigue, mood changes, skin flares, or hormonal shifts",
+          "Triggers and relief — Foods, weather, posture, screens, missed meals, or rest that change the picture",
+          "Current care — Medicines, supplements, physiotherapy, or previous Ayurvedic treatment",
+        ],
+      },
+      {
+        heading: "Details Ayurveda Physicians Often Ask",
+        paragraphs: [
+          "Expect questions about appetite, bowel habits, thirst, body temperature preference, sweat, and sleep quality. Women’s health consultations often include cycle length, PCOS or PCOD history, and related skin or weight changes. Metabolic concerns may involve thirst, energy dips, family history of diabetes, and recent lab reports.",
+          "Bring recent blood tests, imaging summaries, and a list of all medicines if you have them. You do not need a perfect medical file — honest day-to-day observations are often more useful than guessing Sanskrit terms.",
+        ],
+      },
+      {
+        heading: "Use the Free Ayurveda Symptom Tracker First",
+        paragraphs: [
+          `If you are unsure where to start, use the free online Ayurveda symptom tracker on our website. It asks guided follow-up questions about duration, impact, related symptoms, and current care, then collects your contact details so our Medavakkam clinic can review the summary and contact you.`,
+          `Open the tracker at ${SITE_URL}/symptom-tracker. It is not a diagnosis or emergency service. It is a structured intake for patients from Medavakkam, Tambaram, Pallikaranai, Velachery, Perumbakkam, and across Chennai — and for anyone booking an online Ayurvedic consultation.`,
+        ],
+      },
+      {
+        heading: "After You Submit: What Happens Next",
+        paragraphs: [
+          "Once you confirm your answers, the clinic receives a written summary. Our team reviews it during clinic hours and typically follows up by phone, WhatsApp, or email. You can still book a consultation directly if you already know you need an appointment.",
+          "For severe pain, chest discomfort, breathing difficulty, neurological red flags, or other emergencies, seek emergency care immediately instead of waiting for a callback.",
+        ],
+      },
+      {
+        heading: "Simple Checklist the Night Before Your Visit",
+        bullets: [
+          "Write your top 1–3 concerns in plain language",
+          "Note how long each has lasted and what makes it better or worse",
+          "List current medicines and allergies",
+          "Mention digestion, sleep, stress, and energy in one or two lines each",
+          "Decide whether you prefer in-person care in Medavakkam or an online consultation",
+          "Or complete the symptom tracker so the clinic already has your outline",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Is the Ayurveda symptom tracker a medical diagnosis?",
+        answer:
+          "No. It collects information for clinic review only. Personalised advice comes after a consultation with an Ayurvedic physician such as Dr. Harsita Devi J.K.",
+      },
+      {
+        question: "Can I use the symptom tracker before an online consultation?",
+        answer:
+          "Yes. Many patients complete the tracker first so the doctor already has a structured history. You can also book a consultation directly without using the tracker.",
+      },
+      {
+        question: "What if I forget medical terms?",
+        answer:
+          "Use everyday words. Describe when symptoms started, how they feel, and how they affect daily life. Your physician will map that language to Ayurvedic assessment.",
+      },
+      {
+        question: "Where is Harsha Vedic located?",
+        answer:
+          "Harsha Vedic is at Plot no 4, shop no 7, 1st floor, Velachery Main Road, Medavakkam, Chennai – 600100. Call or WhatsApp +91-7904094949 to book.",
+      },
+    ],
+    relatedSlugs: [
+      "ayurveda-for-migraine",
+      "ayurveda-for-pcos",
+      "home-remedies-for-acidity",
+      "benefits-of-panchakarma",
+    ],
+    relatedServiceSlugs: [
+      "migraine-treatment",
+      "pcos-treatment",
+      "knee-pain-treatment",
+      "wellness-programs",
+    ],
+    secondaryCta: {
+      label: "Open Symptom Tracker",
+      href: "/symptom-tracker",
+    },
   },
 ];
 
