@@ -218,6 +218,8 @@ function mediaAndLinksHtml() {
   </p>
   <p>
     <a href="https://www.instagram.com/harsha_vedic" rel="noopener noreferrer">Follow Harsha Vedic on Instagram</a> ·
+    <a href="https://www.youtube.com/@HarshaVedic" rel="noopener noreferrer">Harsha Vedic on YouTube</a> ·
+    <a href="https://www.facebook.com/profile.php?id=61592083238127" rel="noopener noreferrer">Harsha Vedic on Facebook</a> ·
     <a href="https://www.linkedin.com/in/dr-harsita-kamlesh-335a4b238/" rel="noopener noreferrer">Dr. Harsita Devi J.K. on LinkedIn</a> ·
     <a href="https://maps.google.com/?q=Harsha+Vedic+Ayurveda+Clinic+Medavakkam" rel="noopener noreferrer">Find us on Google Maps</a> ·
     <a href="https://wa.me/917904094949" rel="noopener noreferrer">WhatsApp consultation</a>
@@ -268,7 +270,7 @@ function homeBody(faqs, services) {
   <p>Our clinic at ${escapeHtml(ADDRESS)} features dedicated Panchakarma and Shirodhara treatment rooms, herbal steam therapy, and a calm space designed for authentic care. We welcome patients from ${escapeHtml(LOCAL_AREAS)} and across Chennai. Open Monday–Saturday 10:00 AM – 8:30 PM and Sunday 10:00 AM – 5:00 PM. Call +91-7904094949 or book a consultation online.</p>
   ${faqHtml(faqs)}
   ${mediaAndLinksHtml()}
-  <p><a href="/treatments">Explore all Ayurvedic treatments</a> · <a href="/blog">Read Ayurveda health articles</a> · <a href="/#consultation">Book a consultation</a> · <a href="/panchakarma">Kerala Panchakarma</a> · <a href="/pcos-treatment">PCOS Ayurveda</a></p>
+  <p><a href="/treatments">Explore all Ayurvedic treatments</a> · <a href="/blog">Read Ayurveda health articles</a> · <a href="/symptom-tracker">Symptom tracker</a> · <a href="/#consultation">Book a consultation</a> · <a href="/panchakarma">Kerala Panchakarma</a> · <a href="/pcos-treatment">PCOS Ayurveda</a></p>
 </main>`;
 }
 
@@ -289,6 +291,27 @@ function treatmentsIndexBody(services) {
   <p>Clinic address: ${escapeHtml(ADDRESS)}. Phone: +91-7904094949.</p>
   ${mediaAndLinksHtml()}
   <p><a href="/">Home</a> · <a href="/blog">Ayurveda articles</a> · <a href="/#consultation">Book a consultation</a></p>
+</main>`;
+}
+
+function symptomTrackerBody() {
+  return `
+<main id="seo-fallback">
+  <h1>AI Symptom Tracker at Harsha Vedic</h1>
+  <p>Use the Harsha Vedic symptom tracker to describe what you are experiencing in a guided chat. Our assistant asks follow-up questions about duration, severity, related symptoms, and current care, then collects your contact details so ${escapeHtml(DOCTOR)} can review your case at our Ayurveda clinic in Medavakkam, Chennai.</p>
+  <p>This intake is designed for patients from ${escapeHtml(LOCAL_AREAS)} and across Chennai who want a convenient first step before an in-person or online consultation. Share concerns such as joint pain, migraine, PCOS, digestion, skin and hair issues, metabolic health, or stress and sleep. The chat is not a medical diagnosis — a physician reviews the summary and contacts you by phone, WhatsApp, or email.</p>
+  <p>After you confirm your answers, the clinic receives a structured summary of your symptoms. You will see a confirmation that a doctor will contact you soon. For urgent or emergency symptoms, seek emergency care immediately rather than waiting for a callback.</p>
+  <h2>How the Symptom Tracker Works</h2>
+  <ul>
+    <li>Describe your main health concern in plain language</li>
+    <li>Answer a few short follow-up questions tailored to your symptoms</li>
+    <li>Share your name, phone number, and optional email</li>
+    <li>Confirm the summary so our team can review it in the clinic system</li>
+  </ul>
+  <h2>Why Start With a Guided Intake</h2>
+  <p>A clear symptom history helps ${escapeHtml(DOCTOR)} prepare for your consultation and recommend suitable Ayurvedic care — whether that involves diet guidance, herbal support, Abhyanga, Shirodhara, or a structured Panchakarma plan. Visit us at ${escapeHtml(ADDRESS)} or continue with an online consultation if you cannot travel to Medavakkam.</p>
+  ${mediaAndLinksHtml()}
+  <p><a href="/">Home</a> · <a href="/treatments">Ayurvedic treatments</a> · <a href="/blog">Health articles</a> · <a href="/#consultation">Book a consultation</a></p>
 </main>`;
 }
 
@@ -489,6 +512,19 @@ function main() {
     }),
   );
   routes.push({ path: "/blog", words: countWords(blogIdx) });
+
+  const symptomBody = symptomTrackerBody();
+  writeRoute(
+    "/symptom-tracker",
+    patchHtml(template, {
+      title: `AI Symptom Tracker | ${SITE_NAME}`,
+      description:
+        "Describe your symptoms in a guided chat with Harsha Vedic. Our assistant collects details for Dr. Harsita Devi J.K. — a doctor will contact you soon.",
+      path: "/symptom-tracker",
+      body: symptomBody,
+    }),
+  );
+  routes.push({ path: "/symptom-tracker", words: countWords(symptomBody) });
 
   for (const page of services) {
     const body = serviceBody(page);

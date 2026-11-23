@@ -54,7 +54,12 @@ const structuredData = {
         })),
       ],
       openingHoursSpecification: openingHoursSpecification(),
-      sameAs: [BUSINESS.social.instagram, BUSINESS.social.linkedin],
+      sameAs: [
+        BUSINESS.social.instagram,
+        BUSINESS.social.youtube,
+        BUSINESS.social.facebook,
+        BUSINESS.social.linkedin,
+      ],
       medicalSpecialty: "Ayurvedic medicine",
       hasOfferCatalog: {
         "@type": "OfferCatalog",

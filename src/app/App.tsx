@@ -4,6 +4,7 @@ import { ServicePageView } from "./pages/ServicePage";
 import { BlogIndexPage } from "./pages/BlogIndexPage";
 import { BlogPostPageView } from "./pages/BlogPostPage";
 import { TreatmentsIndexPage } from "./pages/TreatmentsIndexPage";
+import { SymptomTrackerPage } from "./pages/SymptomTrackerPage";
 import { ScrollToHash } from "./components/ScrollToHash";
 import { SERVICE_PAGES } from "./config/servicePages";
 import { BLOG_POSTS } from "./config/blogPosts";
@@ -16,6 +17,7 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/treatments" element={<TreatmentsIndexPage />} />
         <Route path="/blog" element={<BlogIndexPage />} />
+        <Route path="/symptom-tracker" element={<SymptomTrackerPage />} />
         {BLOG_POSTS.map((post) => (
           <Route
             key={post.slug}

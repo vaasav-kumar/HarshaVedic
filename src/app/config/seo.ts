@@ -87,6 +87,8 @@ export const BUSINESS = {
   ],
   social: {
     instagram: "https://www.instagram.com/harsha_vedic",
+    youtube: "https://www.youtube.com/@HarshaVedic",
+    facebook: "https://www.facebook.com/profile.php?id=61592083238127",
     linkedin: "https://www.linkedin.com/in/dr-harsita-kamlesh-335a4b238/",
   },
 } as const;

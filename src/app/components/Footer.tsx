@@ -2,12 +2,14 @@ import { Link } from "react-router";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import logoIcon from "../../assets/logo.png";
 import {
+  BUSINESS,
   FORMATTED_ADDRESS,
   GOOGLE_MAPS_DIRECTIONS_URL,
   GOOGLE_MAPS_EMBED_URL,
 } from "../config/seo";
 import { SERVICE_PAGES } from "../config/servicePages";
 import { getAllBlogPosts } from "../config/blogPosts";
+import { NewTag } from "./NewTag";
 
 export function Footer() {
   const featuredArticles = getAllBlogPosts().slice(0, 5);
@@ -47,9 +49,9 @@ export function Footer() {
               and surrounding areas. Your trusted partner in natural healing and
               holistic wellness.
             </p>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
               <a
-                href="https://www.instagram.com/harsha_vedic"
+                href={BUSINESS.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow us on Instagram"
@@ -73,6 +75,42 @@ export function Footer() {
                 </svg>
               </a>
               <a
+                href={BUSINESS.social.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Subscribe on YouTube"
+                className="w-11 h-11 bg-green-700/50 hover:bg-green-600 backdrop-blur-sm rounded-2xl flex items-center justify-center transition-all transform hover:scale-110 hover:-translate-y-1"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width={18}
+                  height={18}
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="text-white"
+                >
+                  <path d="M23.498 6.186a2.997 2.997 0 0 0-2.11-2.12C19.505 3.546 12 3.546 12 3.546s-7.505 0-9.388.52A2.997 2.997 0 0 0 .502 6.186 31.45 31.45 0 0 0 0 12a31.45 31.45 0 0 0 .502 5.814 2.997 2.997 0 0 0 2.11 2.12c1.883.52 9.388.52 9.388.52s7.505 0 9.388-.52a2.997 2.997 0 0 0 2.11-2.12A31.45 31.45 0 0 0 24 12a31.45 31.45 0 0 0-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
+              </a>
+              <a
+                href={BUSINESS.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow us on Facebook"
+                className="w-11 h-11 bg-green-700/50 hover:bg-green-600 backdrop-blur-sm rounded-2xl flex items-center justify-center transition-all transform hover:scale-110 hover:-translate-y-1"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width={18}
+                  height={18}
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="text-white"
+                >
+                  <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z" />
+                </svg>
+              </a>
+              <a
                 href="https://wa.me/917904094949"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -91,7 +129,7 @@ export function Footer() {
                 </svg>
               </a>
               <a
-                href="https://www.linkedin.com/in/dr-harsita-kamlesh-335a4b238/"
+                href={BUSINESS.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Connect with us on LinkedIn"
@@ -135,6 +173,15 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  to="/#prakriti"
+                  className="text-green-100 hover:text-white transition hover:pl-2 inline-flex items-center gap-2"
+                >
+                  → Prakriti Test
+                  <NewTag variant="inline" />
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/#services"
                   className="text-green-100 hover:text-white transition hover:pl-2 inline-block"
                 >
@@ -171,6 +218,15 @@ export function Footer() {
                   className="text-green-100 hover:text-white transition hover:pl-2 inline-block"
                 >
                   → Articles
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/symptom-tracker"
+                  className="text-green-100 hover:text-white transition hover:pl-2 inline-flex items-center gap-2"
+                >
+                  → Symptom Tracker
+                  <NewTag variant="inline" />
                 </Link>
               </li>
               {featuredArticles.map((post) => (
