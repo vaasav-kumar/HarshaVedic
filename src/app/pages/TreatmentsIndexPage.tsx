@@ -59,15 +59,32 @@ export function TreatmentsIndexPage() {
               <p className="text-base text-gray-600 leading-relaxed mb-6">
                 Browse the treatments below to see how Ayurveda addresses common
                 conditions at the root cause. If you are unsure where to start,
-                book a consultation and we will recommend the most suitable path.
+                use our{" "}
+                <Link
+                  to="/symptom-tracker"
+                  className="text-green-700 font-semibold hover:underline"
+                >
+                  Ayurveda symptom tracker
+                </Link>{" "}
+                or book a consultation and we will recommend the most suitable
+                path.
               </p>
-              <Link
-                to="/blog"
-                className="inline-flex items-center gap-2 text-green-700 font-semibold hover:gap-3 transition-all"
-              >
-                Read our Ayurveda health guides
-                <ArrowRight size={18} />
-              </Link>
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-5">
+                <Link
+                  to="/symptom-tracker"
+                  className="inline-flex items-center gap-2 text-green-700 font-semibold hover:gap-3 transition-all"
+                >
+                  Try the symptom tracker
+                  <ArrowRight size={18} />
+                </Link>
+                <Link
+                  to="/blog"
+                  className="inline-flex items-center gap-2 text-green-700 font-semibold hover:gap-3 transition-all"
+                >
+                  Read our Ayurveda health guides
+                  <ArrowRight size={18} />
+                </Link>
+              </div>
             </div>
           </div>
         </section>

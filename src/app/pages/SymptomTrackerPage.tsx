@@ -1,13 +1,39 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import { Bot, Leaf, Loader2, Send, Sparkles, User } from "lucide-react";
+import {
+  Bot,
+  HelpCircle,
+  Leaf,
+  Loader2,
+  Send,
+  Sparkles,
+  User,
+} from "lucide-react";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { FloatingCTA } from "../components/FloatingCTA";
 import { SeoHead } from "../components/SeoHead";
 import { ConfirmationAlert } from "../components/ConfirmationAlert";
+import { SymptomTrackerStructuredData } from "../components/SymptomTrackerStructuredData";
 import { Button } from "../components/ui/button";
-import { SITE_NAME } from "../config/seo";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "../components/ui/accordion";
+import { LOCAL_AREAS } from "../config/seo";
+import {
+  SYMPTOM_TRACKER_CONDITIONS,
+  SYMPTOM_TRACKER_DESCRIPTION,
+  SYMPTOM_TRACKER_FAQS,
+  SYMPTOM_TRACKER_H1,
+  SYMPTOM_TRACKER_INTRO,
+  SYMPTOM_TRACKER_KEYWORDS,
+  SYMPTOM_TRACKER_PATH,
+  SYMPTOM_TRACKER_STEPS,
+  SYMPTOM_TRACKER_TITLE,
+} from "../config/symptomTracker";
 import {
   ChatMessage,
   ChatState,
@@ -164,11 +190,12 @@ export function SymptomTrackerPage() {
   return (
     <div className="min-h-screen bg-white overflow-x-hidden">
       <SeoHead
-        title={`AI Symptom Tracker | ${SITE_NAME}`}
-        description="Describe your symptoms in a guided chat with Harsha Vedic. Our AI assistant collects details for Dr. Harsita Devi J.K. — a doctor will contact you soon."
-        keywords="Ayurveda symptom tracker, Ayurvedic consultation Medavakkam, symptom chat, Harsha Vedic, Dr Harsita Devi"
-        path="/symptom-tracker"
+        title={SYMPTOM_TRACKER_TITLE}
+        description={SYMPTOM_TRACKER_DESCRIPTION}
+        keywords={SYMPTOM_TRACKER_KEYWORDS}
+        path={SYMPTOM_TRACKER_PATH}
       />
+      <SymptomTrackerStructuredData />
       <Header />
       <main id="main-content" className="min-w-0">
         <section className="relative pt-24 pb-6 md:pt-28 md:pb-8 overflow-hidden">
@@ -190,15 +217,15 @@ export function SymptomTrackerPage() {
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/80 backdrop-blur-sm text-green-800 rounded-full text-sm shadow-md border border-green-200 mb-4">
                 <Sparkles size={16} className="text-amber-600" />
-                <span className="font-semibold">AI Symptom Intake</span>
+                <span className="font-semibold">
+                  Free Online Ayurveda Symptom Checker
+                </span>
               </div>
               <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight mb-3">
-                Symptom Tracker
+                {SYMPTOM_TRACKER_H1}
               </h1>
               <p className="text-base text-gray-700 leading-relaxed max-w-2xl">
-                Chat about what you are feeling. Our assistant asks follow-up
-                questions, collects your answers, and shares them with Harsha
-                Vedic so a doctor can review and contact you.
+                {SYMPTOM_TRACKER_INTRO}
               </p>
             </div>
           </div>
@@ -344,6 +371,117 @@ export function SymptomTrackerPage() {
                 .
               </p>
             </div>
+          </div>
+        </section>
+
+        <section className="py-12 md:py-16 bg-white border-t border-green-50">
+          <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+              How the Ayurveda symptom tracker works
+            </h2>
+            <p className="text-gray-600 mb-8 max-w-2xl">
+              A short guided intake designed for patients in Medavakkam and
+              across {LOCAL_AREAS} who want clearer next steps before booking
+              care.
+            </p>
+            <ol className="grid sm:grid-cols-2 gap-5">
+              {SYMPTOM_TRACKER_STEPS.map((step, index) => (
+                <li
+                  key={step.title}
+                  id={`step-${index + 1}`}
+                  className="rounded-2xl border border-green-100 bg-green-50/40 p-5"
+                >
+                  <p className="text-xs font-semibold text-green-700 mb-1">
+                    Step {index + 1}
+                  </p>
+                  <h3 className="font-semibold text-gray-900 mb-1">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">
+                    {step.description}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="py-12 md:py-16 bg-gradient-to-br from-amber-50/60 to-green-50/50">
+          <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+              Common concerns you can report
+            </h2>
+            <p className="text-gray-600 mb-8 max-w-2xl">
+              Start the chat with any concern below, or describe something else
+              in your own words. Explore related Ayurvedic treatments at our
+              clinic when you are ready.
+            </p>
+            <ul className="grid sm:grid-cols-2 gap-4">
+              {SYMPTOM_TRACKER_CONDITIONS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    to={item.href}
+                    className="block h-full rounded-2xl border border-green-100 bg-white/90 p-4 hover:border-green-300 hover:shadow-md transition"
+                  >
+                    <span className="font-semibold text-green-800">
+                      {item.label}
+                    </span>
+                    <p className="text-sm text-gray-600 mt-1">{item.blurb}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm text-gray-600">
+              Prefer to speak with someone first?{" "}
+              <Link
+                to="/#consultation"
+                className="text-green-700 font-medium hover:underline"
+              >
+                Book an Ayurvedic consultation
+              </Link>{" "}
+              or browse{" "}
+              <Link
+                to="/treatments"
+                className="text-green-700 font-medium hover:underline"
+              >
+                all treatments
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
+
+        <section className="py-12 md:py-16 bg-white">
+          <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
+            <div className="text-center mb-8">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-100 text-green-800 rounded-full text-sm mb-4">
+                <HelpCircle size={16} className="text-green-600" />
+                <span className="font-semibold">Symptom Tracker FAQ</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
+                Frequently asked questions
+              </h2>
+              <p className="text-gray-600">
+                Answers about our online Ayurveda symptom checker in Medavakkam,
+                Chennai
+              </p>
+            </div>
+            <Accordion type="single" collapsible className="space-y-3">
+              {SYMPTOM_TRACKER_FAQS.map((item, index) => (
+                <AccordionItem
+                  key={item.question}
+                  value={`symptom-faq-${index}`}
+                  className="border border-green-100 rounded-2xl px-5 bg-green-50/30 shadow-sm"
+                >
+                  <AccordionTrigger className="text-left font-semibold text-gray-900 hover:text-green-700 hover:no-underline py-5">
+                    {item.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-gray-600 leading-relaxed pb-5">
+                    {item.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
           </div>
         </section>
       </main>

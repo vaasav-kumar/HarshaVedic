@@ -16,6 +16,7 @@ This site is for patients seeking authentic Ayurvedic care. Content covers clini
 ## Pages
 
 - [Home](https://www.harshavedic.in/): Clinic overview, about the doctor, Prakriti assessment, services, facilities, testimonials, FAQ, and consultation booking
+- [Symptom tracker](https://www.harshavedic.in/symptom-tracker): Free online Ayurveda symptom tracker / symptom checker — guided chat, doctor review, and callback from the Medavakkam clinic
 - [Treatments](https://www.harshavedic.in/treatments): Index of Ayurvedic treatments offered at the clinic
 - [Online consultation](https://www.harshavedic.in/#consultation): Book an in-person or online Ayurvedic consultation
 - [Contact](https://www.harshavedic.in/#contact): Address, phone, email, map, and social links

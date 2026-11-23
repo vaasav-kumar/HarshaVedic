@@ -297,21 +297,41 @@ function treatmentsIndexBody(services) {
 function symptomTrackerBody() {
   return `
 <main id="seo-fallback">
-  <h1>AI Symptom Tracker at Harsha Vedic</h1>
-  <p>Use the Harsha Vedic symptom tracker to describe what you are experiencing in a guided chat. Our assistant asks follow-up questions about duration, severity, related symptoms, and current care, then collects your contact details so ${escapeHtml(DOCTOR)} can review your case at our Ayurveda clinic in Medavakkam, Chennai.</p>
-  <p>This intake is designed for patients from ${escapeHtml(LOCAL_AREAS)} and across Chennai who want a convenient first step before an in-person or online consultation. Share concerns such as joint pain, migraine, PCOS, digestion, skin and hair issues, metabolic health, or stress and sleep. The chat is not a medical diagnosis — a physician reviews the summary and contacts you by phone, WhatsApp, or email.</p>
+  <h1>Online Ayurveda Symptom Tracker in Medavakkam, Chennai</h1>
+  <p>Use the free Harsha Vedic Ayurveda symptom tracker — an online Ayurveda symptom checker — to describe what you are experiencing in a guided chat. Our assistant asks follow-up questions about duration, severity, related symptoms, and current care, then collects your contact details so ${escapeHtml(DOCTOR)} can review your case at our Ayurveda clinic in Medavakkam, Chennai.</p>
+  <p>This intake is designed for patients from ${escapeHtml(LOCAL_AREAS)} and across Chennai who want a convenient first step before an in-person or online Ayurvedic consultation. Share concerns such as knee and joint pain, migraine, PCOS, digestion, fatty liver, skin and hair issues, diabetes-related symptoms, back pain, weight concerns, or stress and sleep. The chat is not a medical diagnosis — a physician reviews the summary and contacts you by phone, WhatsApp, or email.</p>
   <p>After you confirm your answers, the clinic receives a structured summary of your symptoms. You will see a confirmation that a doctor will contact you soon. For urgent or emergency symptoms, seek emergency care immediately rather than waiting for a callback.</p>
-  <h2>How the Symptom Tracker Works</h2>
-  <ul>
+  <h2>How the Ayurveda Symptom Tracker Works</h2>
+  <ol>
     <li>Describe your main health concern in plain language</li>
     <li>Answer a few short follow-up questions tailored to your symptoms</li>
     <li>Share your name, phone number, and optional email</li>
-    <li>Confirm the summary so our team can review it in the clinic system</li>
+    <li>Confirm the summary so Dr. Harsita Devi J.K. and our team can review it</li>
+  </ol>
+  <h2>Common Concerns You Can Report</h2>
+  <ul>
+    <li><a href="/knee-pain-treatment">Knee and joint pain</a> — stiffness, arthritis discomfort, mobility concerns</li>
+    <li><a href="/migraine-treatment">Migraine and headaches</a> — recurring headaches and stress-related pain</li>
+    <li><a href="/pcos-treatment">PCOS and women's health</a> — irregular cycles and hormonal symptoms</li>
+    <li><a href="/fatty-liver-treatment">Digestive and liver concerns</a> — acidity, bloating, fatty liver support</li>
+    <li><a href="/skin-care">Skin and hair issues</a> — acne, eczema, pigmentation, hair fall</li>
+    <li><a href="/diabetes-treatment">Diabetes and metabolic health</a> — blood sugar and lifestyle imbalance</li>
+    <li><a href="/back-pain-treatment">Back and spine discomfort</a> — lumbar pain and stiffness</li>
+    <li><a href="/weight-loss">Weight management</a> — weight gain and energy concerns</li>
   </ul>
   <h2>Why Start With a Guided Intake</h2>
-  <p>A clear symptom history helps ${escapeHtml(DOCTOR)} prepare for your consultation and recommend suitable Ayurvedic care — whether that involves diet guidance, herbal support, Abhyanga, Shirodhara, or a structured Panchakarma plan. Visit us at ${escapeHtml(ADDRESS)} or continue with an online consultation if you cannot travel to Medavakkam.</p>
+  <p>A clear symptom history helps ${escapeHtml(DOCTOR)} prepare for your consultation and recommend suitable Ayurvedic care — whether that involves diet guidance, herbal support, Abhyanga, Shirodhara, or a structured Kerala Panchakarma plan. Visit us at ${escapeHtml(ADDRESS)} or continue with an online consultation if you cannot travel to Medavakkam.</p>
+  <h2>Symptom Tracker FAQ</h2>
+  <h3>What is the Ayurveda symptom tracker at Harsha Vedic?</h3>
+  <p>It is a free guided chat where you describe symptoms and answer follow-up questions. Your summary is sent to our Ayurveda clinic in Medavakkam so ${escapeHtml(DOCTOR)} can review it and contact you about next steps.</p>
+  <h3>Is the symptom tracker a medical diagnosis?</h3>
+  <p>No. The chat collects information for clinic review only. A physician consultation — in person or online — is required for personalised Ayurvedic advice.</p>
+  <h3>Who should use the online symptom checker?</h3>
+  <p>Anyone in ${escapeHtml(LOCAL_AREAS)}, or across Chennai and India, who wants a convenient first step before booking an Ayurvedic consultation.</p>
+  <h3>How soon will a doctor contact me?</h3>
+  <p>Our team typically follows up by phone, WhatsApp, or email during clinic hours after reviewing your summary. For emergencies, call emergency services immediately.</p>
   ${mediaAndLinksHtml()}
-  <p><a href="/">Home</a> · <a href="/treatments">Ayurvedic treatments</a> · <a href="/blog">Health articles</a> · <a href="/#consultation">Book a consultation</a></p>
+  <p><a href="/">Home</a> · <a href="/treatments">Ayurvedic treatments</a> · <a href="/blog">Health articles</a> · <a href="/#consultation">Book a consultation</a> · <a href="/panchakarma">Kerala Panchakarma</a></p>
 </main>`;
 }
 
@@ -517,9 +537,9 @@ function main() {
   writeRoute(
     "/symptom-tracker",
     patchHtml(template, {
-      title: `AI Symptom Tracker | ${SITE_NAME}`,
+      title: `Ayurveda Symptom Tracker Medavakkam | ${SITE_NAME}`,
       description:
-        "Describe your symptoms in a guided chat with Harsha Vedic. Our assistant collects details for Dr. Harsita Devi J.K. — a doctor will contact you soon.",
+        "Free online Ayurveda symptom tracker in Medavakkam, Chennai. Chat your symptoms — Dr. Harsita Devi J.K. reviews and contacts you for consultation.",
       path: "/symptom-tracker",
       body: symptomBody,
     }),

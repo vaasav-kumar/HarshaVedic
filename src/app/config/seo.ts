@@ -195,6 +195,11 @@ export const FAQ_ITEMS = [
       "You can request an Ayurvedic consultation on this website, call +91-7904094949, or message on WhatsApp. Dr. Harsita Devi J.K. offers video consultations and in-person visits at the Medavakkam clinic.",
   },
   {
+    question: "What is the Ayurveda symptom tracker?",
+    answer:
+      "Our free online Ayurveda symptom tracker lets you describe symptoms in a guided chat. The summary is reviewed by Dr. Harsita Devi J.K. at our Medavakkam clinic, and our team contacts you about next steps. Start at https://www.harshavedic.in/symptom-tracker — it does not replace a consultation or emergency care.",
+  },
+  {
     question: "What is a Prakriti assessment?",
     answer:
       "Prakriti is your unique Ayurvedic body constitution determined by the balance of three doshas: Vata, Pitta, and Kapha. Our Prakriti assessment helps identify your constitution and current imbalances, enabling Dr. Harsita Devi J.K. to create a tailored treatment and diet plan.",
