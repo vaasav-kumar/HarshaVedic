@@ -111,6 +111,12 @@ export function SymptomTrackerPage() {
           date: now.toISOString().slice(0, 10),
           time: "Symptom Tracker",
           concern: formatConcernForSubmission(answers),
+          source: "symptom-tracker",
+          mainConcern: answers.mainConcern,
+          duration: answers.duration,
+          severity: answers.severity,
+          details: answers.details,
+          medications: answers.medications,
         }),
       });
       if (!response.ok) {
