@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
-import { Calendar, Phone, X } from "lucide-react";
+import { MessageCircle, Phone, X } from "lucide-react";
 import { Button } from "./ui/button";
 import { useScrollToSection } from "../hooks/useScrollToSection";
+import { openAssistantWidget } from "../lib/assistantEvents";
+
+const ASSISTANT_URL = (import.meta.env.VITE_ASSISTANT_URL as string | undefined)?.trim();
 
 export function FloatingCTA() {
   const [visible, setVisible] = useState(false);
@@ -16,7 +19,13 @@ export function FloatingCTA() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollToConsultation = () => scrollToSection("consultation");
+  const openChatOrBook = () => {
+    if (ASSISTANT_URL) {
+      openAssistantWidget();
+      return;
+    }
+    scrollToSection("consultation");
+  };
 
   if (dismissed || !visible) return null;
 
@@ -31,20 +40,18 @@ export function FloatingCTA() {
           <X size={16} />
         </button>
         <div className="flex-1 min-w-0 pr-6">
-          <p className="text-sm font-semibold text-brand-green">
-            Book a consultation
-          </p>
+          <p className="text-sm font-semibold text-brand-green">Chat with us</p>
           <p className="text-xs text-muted-foreground">
-            In-person or online
+            Ask about treatments & booking
           </p>
         </div>
         <Button
           type="button"
-          onClick={scrollToConsultation}
-          className="bg-gradient-to-r from-green-600 to-green-700 shrink-0 px-4 py-2 h-auto text-sm"
+          onClick={openChatOrBook}
+          className="bg-amber-500 hover:bg-amber-600 text-white shrink-0 px-4 py-2 h-auto text-sm"
         >
-          <Calendar size={16} />
-          Book Now
+          <MessageCircle size={16} />
+          Chat
         </Button>
       </div>
 
@@ -58,12 +65,12 @@ export function FloatingCTA() {
         </button>
         <Button
           type="button"
-          onClick={scrollToConsultation}
+          onClick={openChatOrBook}
           className="cursor-pointer animate-pulse-glow px-6 py-6 text-base rounded-2xl shadow-2xl
-          bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800"
+          bg-amber-500 hover:bg-amber-600 text-white"
         >
-          <Calendar className="mr-2" size={20} />
-          Book Consultation
+          <MessageCircle className="mr-2" size={20} />
+          Chat with us
         </Button>
         <a
           href="tel:7904094949"

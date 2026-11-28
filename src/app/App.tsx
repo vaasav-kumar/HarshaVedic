@@ -6,6 +6,7 @@ import { BlogPostPageView } from "./pages/BlogPostPage";
 import { TreatmentsIndexPage } from "./pages/TreatmentsIndexPage";
 import { SymptomTrackerPage } from "./pages/SymptomTrackerPage";
 import { ScrollToHash } from "./components/ScrollToHash";
+import { AssistantWidget } from "./components/AssistantWidget";
 import { SERVICE_PAGES } from "./config/servicePages";
 import { BLOG_POSTS } from "./config/blogPosts";
 
@@ -13,6 +14,7 @@ export default function App() {
   return (
     <>
       <ScrollToHash />
+      <AssistantWidget />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/treatments" element={<TreatmentsIndexPage />} />

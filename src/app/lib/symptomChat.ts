@@ -94,13 +94,7 @@ const TOPIC_FOLLOWUPS: { keywords: string[]; followups: FollowUp[] }[] = [
     ],
   },
   {
-    keywords: [
-      "migraine",
-      "headache",
-      "head ache",
-      "vertigo",
-      "dizziness",
-    ],
+    keywords: ["migraine", "headache", "head ache", "vertigo", "dizziness"],
     followups: [
       {
         id: "duration",
@@ -119,8 +113,7 @@ const TOPIC_FOLLOWUPS: { keywords: string[]; followups: FollowUp[] }[] = [
       },
       {
         id: "medications",
-        question:
-          "Are you taking any migraine or pain medicines currently?",
+        question: "Are you taking any migraine or pain medicines currently?",
       },
     ],
   },
@@ -207,8 +200,7 @@ const TOPIC_FOLLOWUPS: { keywords: string[]; followups: FollowUp[] }[] = [
     followups: [
       {
         id: "duration",
-        question:
-          "How long have you noticed these skin or hair changes?",
+        question: "How long have you noticed these skin or hair changes?",
       },
       {
         id: "severity",
@@ -222,8 +214,7 @@ const TOPIC_FOLLOWUPS: { keywords: string[]; followups: FollowUp[] }[] = [
       },
       {
         id: "medications",
-        question:
-          "What creams, shampoos, or medicines have you already tried?",
+        question: "What creams, shampoos, or medicines have you already tried?",
       },
     ],
   },
@@ -262,7 +253,14 @@ const TOPIC_FOLLOWUPS: { keywords: string[]; followups: FollowUp[] }[] = [
     ],
   },
   {
-    keywords: ["stress", "anxiety", "sleep", "insomnia", "depression", "fatigue"],
+    keywords: [
+      "stress",
+      "anxiety",
+      "sleep",
+      "insomnia",
+      "depression",
+      "fatigue",
+    ],
     followups: [
       {
         id: "duration",
@@ -303,7 +301,7 @@ export function createUserMessage(content: string): ChatMessage {
 export function createWelcomeMessages(): ChatMessage[] {
   return [
     createAssistantMessage(
-      "Namaste. I'm the Harsha Vedic symptom assistant. Share what you're experiencing — pain, digestion, hormones, skin, stress, or anything else — and I'll ask a few short questions so Dr. Harsita Devi J.K. can review your case. This is not a diagnosis; a physician will follow up with you.",
+      "Vanakkam! I'm the Harsha Vedic symptom assistant. Share what you're experiencing — pain, digestion, hormones, skin, stress, or anything else — and I'll ask a few short questions so Dr. Harsita Devi J.K. can review your case. This is not a diagnosis; a physician will follow up with you.",
     ),
     createAssistantMessage(
       "What is your main symptom or health concern today?",
@@ -405,9 +403,7 @@ export function processUserTurn(
     answers[current.id] = input;
     const nextIndex = state.followupIndex + 1;
     if (nextIndex < state.followups.length) {
-      replies.push(
-        createAssistantMessage(state.followups[nextIndex].question),
-      );
+      replies.push(createAssistantMessage(state.followups[nextIndex].question));
       return {
         state: {
           ...state,
@@ -541,7 +537,7 @@ export function processUserTurn(
     }
     replies.push(
       createAssistantMessage(
-        'Please reply “yes” to submit, or “edit” to start over.',
+        "Please reply “yes” to submit, or “edit” to start over.",
       ),
     );
     return { state, replies, complete: false };

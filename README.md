@@ -8,6 +8,20 @@ Run `npm i` to install the dependencies.
 
 Run `npm run dev` to start the development server.
 
+## AI assistant (optional)
+
+Clinic Q&A lives in [`assistant/`](assistant/) (Streamlit + LangChain + Gemini + Tavily).
+
+**Free deploy:** Render Web Service, Root Directory = `assistant`, plan **Free**. Full steps: [`assistant/README.md`](assistant/README.md).
+
+Then set on Vercel (or `.env.local`):
+
+```bash
+VITE_ASSISTANT_URL=https://your-assistant.onrender.com
+```
+
+The site shows **Chat with us** → iframe when this is set.
+
 ## SEO
 
 Basic SEO (meta tags, Open Graph, sitemap, robots.txt) is configured in `index.html` and `public/`.
