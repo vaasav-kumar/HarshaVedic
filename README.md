@@ -8,19 +8,16 @@ Run `npm i` to install the dependencies.
 
 Run `npm run dev` to start the development server.
 
-## AI assistant (optional)
+## AI assistant
 
-Clinic Q&A lives in [`assistant/`](assistant/) (Streamlit + LangChain + Gemini + Tavily).
+Native React chat → Vercel [`api/assistant.ts`](api/assistant.ts) → Gemini.
 
-**Free deploy:** Render Web Service, Root Directory = `assistant`, plan **Free**. Full steps: [`assistant/README.md`](assistant/README.md).
-
-Then set on Vercel (or `.env.local`):
+Set on **Vercel → Environment Variables** (and root `.env` for local `npm run dev`):
 
 ```bash
-VITE_ASSISTANT_URL=https://your-assistant.onrender.com
+GOOGLE_API_KEY=your_gemini_key
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
-
-The site shows **Chat with us** → iframe when this is set.
 
 ## SEO
 

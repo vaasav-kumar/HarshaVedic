@@ -1,7 +1,79 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import path from "path";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
+
+/** Local /api/assistant during `npm run dev` (mirrors Vercel serverless). */
+function assistantApiPlugin(): Plugin {
+  return {
+    name: "harsha-assistant-api",
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const url = req.url?.split("?")[0];
+        if (url !== "/api/assistant") return next();
+
+        if (req.method === "OPTIONS") {
+          res.statusCode = 204;
+          res.end();
+          return;
+        }
+        if (req.method !== "POST") {
+          res.statusCode = 405;
+          res.setHeader("Content-Type", "application/json");
+          res.end(JSON.stringify({ error: "Method not allowed" }));
+          return;
+        }
+
+        try {
+          const chunks: Buffer[] = [];
+          for await (const chunk of req) {
+            chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+          }
+          const raw = Buffer.concat(chunks).toString("utf8");
+          const body = raw ? JSON.parse(raw) : {};
+
+          const env = loadEnv(server.config.mode, process.cwd(), "");
+          const apiKey = env.GOOGLE_API_KEY?.trim();
+          if (!apiKey) {
+            res.statusCode = 500;
+            res.setHeader("Content-Type", "application/json");
+            res.end(
+              JSON.stringify({
+                error: "Missing GOOGLE_API_KEY in .env for local assistant",
+              }),
+            );
+            return;
+          }
+
+          const { askAssistant } = await server.ssrLoadModule(
+            "/api/lib/askAssistant.ts",
+          );
+          const reply = await askAssistant(
+            String(body.message ?? ""),
+            Array.isArray(body.history) ? body.history : [],
+            {
+              apiKey,
+              model: env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite",
+            },
+          );
+          res.statusCode = 200;
+          res.setHeader("Content-Type", "application/json");
+          res.end(JSON.stringify({ reply }));
+        } catch (err) {
+          console.error(err);
+          res.statusCode = 502;
+          res.setHeader("Content-Type", "application/json");
+          res.end(
+            JSON.stringify({
+              error: "Failed to get assistant reply",
+              detail: err instanceof Error ? err.message : "Unknown error",
+            }),
+          );
+        }
+      });
+    },
+  };
+}
 
 export default defineConfig({
   plugins: [
@@ -9,6 +81,7 @@ export default defineConfig({
     // Tailwind is not being actively used – do not remove them
     react(),
     tailwindcss(),
+    assistantApiPlugin(),
   ],
   resolve: {
     alias: {

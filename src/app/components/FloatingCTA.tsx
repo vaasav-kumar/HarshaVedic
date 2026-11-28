@@ -1,15 +1,11 @@
 import { useEffect, useState } from "react";
 import { MessageCircle, Phone, X } from "lucide-react";
 import { Button } from "./ui/button";
-import { useScrollToSection } from "../hooks/useScrollToSection";
 import { openAssistantWidget } from "../lib/assistantEvents";
-
-const ASSISTANT_URL = (import.meta.env.VITE_ASSISTANT_URL as string | undefined)?.trim();
 
 export function FloatingCTA() {
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
-  const scrollToSection = useScrollToSection();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,11 +16,7 @@ export function FloatingCTA() {
   }, []);
 
   const openChatOrBook = () => {
-    if (ASSISTANT_URL) {
-      openAssistantWidget();
-      return;
-    }
-    scrollToSection("consultation");
+    openAssistantWidget();
   };
 
   if (dismissed || !visible) return null;

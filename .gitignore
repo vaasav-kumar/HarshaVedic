@@ -14,13 +14,6 @@ build/
 .env.production.local
 *.local
 
-# Python assistant (uv)
-assistant/.venv/
-assistant/.env
-__pycache__/
-*.pyc
-.pytest_cache/
-
 # Logs
 logs/
 *.log
