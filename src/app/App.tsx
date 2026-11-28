@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router";
+import { Analytics } from "@vercel/analytics/react";
 import { HomePage } from "./pages/HomePage";
 import { ServicePageView } from "./pages/ServicePage";
 import { BlogIndexPage } from "./pages/BlogIndexPage";
@@ -15,6 +16,7 @@ export default function App() {
     <>
       <ScrollToHash />
       <AssistantWidget />
+      <Analytics />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/treatments" element={<TreatmentsIndexPage />} />
