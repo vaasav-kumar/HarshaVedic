@@ -73,7 +73,9 @@ export function AssistantWidget() {
         detail?: string;
       };
       if (!res.ok) {
-        throw new Error(data.detail || data.error || "Request failed");
+        throw new Error(
+          data.detail || data.error || `Request failed (${res.status})`,
+        );
       }
       const reply =
         data.reply?.trim() ||

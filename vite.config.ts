@@ -46,7 +46,7 @@ function assistantApiPlugin(): Plugin {
           }
 
           const { askAssistant } = await server.ssrLoadModule(
-            "/api/lib/askAssistant.ts",
+            "/api/assistant.ts",
           );
           const reply = await askAssistant(
             String(body.message ?? ""),
