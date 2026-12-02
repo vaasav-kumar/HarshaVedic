@@ -1,6 +1,10 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { Loader2, MessageCircle, Send, X } from "lucide-react";
-import { OPEN_ASSISTANT_EVENT } from "../lib/assistantEvents";
+import { trackEvent } from "../analytics";
+import {
+  OPEN_ASSISTANT_EVENT,
+  type OpenAssistantDetail,
+} from "../lib/assistantEvents";
 import logoMark from "../../assets/logo.png";
 
 type ChatTurn = { role: "user" | "assistant"; content: string };
@@ -37,9 +41,21 @@ export function AssistantWidget() {
     { role: "assistant", content: WELCOME },
   ]);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const userTurnCount = useRef(0);
+
+  function setOpenTracked(next: boolean, source: string) {
+    setOpen((prev) => {
+      if (prev === next) return prev;
+      trackEvent(next ? "ai_chat_open" : "ai_chat_close", { source });
+      return next;
+    });
+  }
 
   useEffect(() => {
-    const onOpen = () => setOpen(true);
+    const onOpen = (event: Event) => {
+      const detail = (event as CustomEvent<OpenAssistantDetail>).detail;
+      setOpenTracked(true, detail?.source || "external");
+    };
     window.addEventListener(OPEN_ASSISTANT_EVENT, onOpen);
     return () => window.removeEventListener(OPEN_ASSISTANT_EVENT, onOpen);
   }, []);
@@ -53,6 +69,14 @@ export function AssistantWidget() {
     if (!trimmed || busy) return;
 
     const history = messages.filter((m) => m.content !== WELCOME || m.role === "user");
+    userTurnCount.current += 1;
+    const turn = userTurnCount.current;
+
+    trackEvent("ai_chat_message_sent", {
+      turn,
+      message_length: trimmed.length,
+    });
+
     setMessages((prev) => [...prev, { role: "user", content: trimmed }]);
     setInput("");
     setBusy(true);
@@ -80,10 +104,18 @@ export function AssistantWidget() {
       const reply =
         data.reply?.trim() ||
         "Sorry, I could not answer that. Please call +91-7904094949.";
+      trackEvent("ai_chat_reply_received", {
+        turn,
+        reply_length: reply.length,
+      });
       setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
     } catch (err) {
       const msg =
         err instanceof Error ? err.message : "Something went wrong. Please try again.";
+      trackEvent("ai_chat_error", {
+        turn,
+        status: "request_failed",
+      });
       setError(msg);
       setMessages((prev) => [
         ...prev,
@@ -104,7 +136,7 @@ export function AssistantWidget() {
   }
 
   return (
-    <div className="fixed bottom-20 right-4 z-[60] md:bottom-6 md:right-6 flex flex-col items-end gap-3 pointer-events-none">
+    <div className="fixed bottom-6 right-4 z-[60] md:right-6 flex flex-col items-end gap-3 pointer-events-none">
       <div
         className={`pointer-events-auto w-[min(100vw-2rem,380px)] h-[min(72vh,580px)] rounded-2xl overflow-hidden shadow-2xl border border-brand-green/15 bg-[#f7faf5] flex flex-col transition-all duration-200 origin-bottom-right ${
           open
@@ -132,7 +164,7 @@ export function AssistantWidget() {
           </div>
           <button
             type="button"
-            onClick={() => setOpen(false)}
+            onClick={() => setOpenTracked(false, "header_close")}
             className="p-1.5 rounded-md hover:bg-white/15 shrink-0"
             aria-label="Close assistant"
           >
@@ -196,7 +228,7 @@ export function AssistantWidget() {
 
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => setOpenTracked(!open, "mobile_fab")}
         className="pointer-events-auto md:hidden h-12 w-12 rounded-full bg-amber-500 hover:bg-amber-600 text-white shadow-lg flex items-center justify-center hover:scale-105 transition-transform border border-white/20"
         aria-label={open ? "Close assistant" : "Open assistant"}
         aria-expanded={open}

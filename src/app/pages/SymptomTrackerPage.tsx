@@ -9,6 +9,7 @@ import {
   Sparkles,
   User,
 } from "lucide-react";
+import { trackEvent } from "../analytics";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { FloatingCTA } from "../components/FloatingCTA";
@@ -76,6 +77,8 @@ export function SymptomTrackerPage() {
   });
   const messagesContainerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const userTurnCount = useRef(0);
+  const startedTracked = useRef(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
@@ -122,6 +125,10 @@ export function SymptomTrackerPage() {
       if (!response.ok) {
         throw new Error(`Submission failed (${response.status})`);
       }
+      trackEvent("symptom_chat_submitted", {
+        turn: userTurnCount.current,
+        phase: "done",
+      });
       showAlert(
         "Doctor will contact you soon",
         "Thank you for sharing your symptoms. Our team will review your details in the clinic system and get in touch by phone, WhatsApp, or email shortly. This is not a medical diagnosis — Dr. Harsita Devi J.K. will guide you on next steps.",
@@ -129,6 +136,10 @@ export function SymptomTrackerPage() {
       return true;
     } catch (err) {
       console.error(err);
+      trackEvent("symptom_chat_error", {
+        turn: userTurnCount.current,
+        status: "submit_failed",
+      });
       showAlert(
         "Unable to submit",
         "Something went wrong while saving your symptoms. Please reply “yes” again, or call us at 7904094949 / WhatsApp.",
@@ -140,9 +151,28 @@ export function SymptomTrackerPage() {
     }
   };
 
-  const handleUserText = async (text: string) => {
+  const handleUserText = async (
+    text: string,
+    source: "input" | "chip" = "input",
+  ) => {
     const trimmed = text.trim();
     if (!trimmed || isTyping || isSubmitting || state.phase === "done") return;
+
+    if (!startedTracked.current) {
+      startedTracked.current = true;
+      trackEvent("symptom_chat_start", { source });
+    }
+
+    userTurnCount.current += 1;
+    const turn = userTurnCount.current;
+    const fromPhase = state.phase;
+
+    trackEvent("symptom_chat_message_sent", {
+      turn,
+      phase: fromPhase,
+      source,
+      message_length: trimmed.length,
+    });
 
     setInput("");
     setMessages((prev) => [...prev, createUserMessage(trimmed)]);
@@ -153,6 +183,14 @@ export function SymptomTrackerPage() {
     const result = processUserTurn(state, trimmed);
     setMessages((prev) => [...prev, ...result.replies]);
     setIsTyping(false);
+
+    if (result.state.phase !== fromPhase) {
+      trackEvent("symptom_chat_phase", {
+        turn,
+        from_phase: fromPhase,
+        to_phase: result.state.phase,
+      });
+    }
 
     if (result.complete) {
       const ok = await submitIntake(result.state.answers);
@@ -178,10 +216,16 @@ export function SymptomTrackerPage() {
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    void handleUserText(input);
+    void handleUserText(input, "input");
   };
 
   const resetChat = () => {
+    trackEvent("symptom_chat_reset", {
+      turn: userTurnCount.current,
+      phase: state.phase,
+    });
+    userTurnCount.current = 0;
+    startedTracked.current = false;
     setMessages(createWelcomeMessages());
     setState(initialChatState());
     setInput("");
@@ -316,7 +360,7 @@ export function SymptomTrackerPage() {
                       <button
                         key={chip}
                         type="button"
-                        onClick={() => void handleUserText(chip)}
+                        onClick={() => void handleUserText(chip, "chip")}
                         className="text-xs sm:text-sm px-3 py-1.5 rounded-full border border-green-200 text-green-800 bg-green-50 hover:bg-green-100 transition"
                       >
                         {chip}

@@ -33,7 +33,9 @@ function assistantApiPlugin(): Plugin {
           const body = raw ? JSON.parse(raw) : {};
 
           const env = loadEnv(server.config.mode, process.cwd(), "");
-          const apiKey = env.GOOGLE_API_KEY?.trim();
+          const apiKey = (env.GOOGLE_API_KEY || env.GEMINI_API_KEY || "")
+            .trim()
+            .replace(/^["']|["']$/g, "");
           if (!apiKey) {
             res.statusCode = 500;
             res.setHeader("Content-Type", "application/json");

@@ -145,7 +145,14 @@ export default async function handler(req: Req, res: Res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const apiKey = process.env.GOOGLE_API_KEY?.trim();
+  // AI Studio keys work as GOOGLE_API_KEY or GEMINI_API_KEY
+  const apiKey = (
+    process.env.GOOGLE_API_KEY ||
+    process.env.GEMINI_API_KEY ||
+    ""
+  )
+    .trim()
+    .replace(/^["']|["']$/g, "");
   if (!apiKey) {
     return res.status(500).json({
       error: "Assistant is not configured (missing GOOGLE_API_KEY).",
