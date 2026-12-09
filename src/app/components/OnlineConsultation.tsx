@@ -12,6 +12,7 @@ import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Label } from "./ui/label";
 import { ConfirmationAlert } from "./ConfirmationAlert";
+import { TiltCard } from "./TiltCard";
 
 type AlertState = {
   open: boolean;
@@ -117,24 +118,28 @@ export function OnlineConsultation() {
       title: "Video Consultation",
       description: "Face-to-face consultation via secure video call",
       color: "from-blue-500 to-cyan-600",
+      glowColor: "rgba(59, 130, 246, 0.4)",
     },
     {
       icon: Clock,
       title: "Flexible Timing",
       description: "Book appointments at your convenient time",
       color: "from-purple-500 to-pink-600",
+      glowColor: "rgba(168, 85, 247, 0.4)",
     },
     {
       icon: CheckCircle,
       title: "Expert Guidance",
       description: "Get personalized treatment plans from certified doctors",
       color: "from-green-500 to-emerald-600",
+      glowColor: "rgba(34, 197, 94, 0.4)",
     },
     {
       icon: Calendar,
       title: "Follow-up Support",
       description: "Ongoing care and monitoring of your progress",
       color: "from-amber-500 to-orange-600",
+      glowColor: "rgba(245, 158, 11, 0.4)",
     },
   ];
 
@@ -149,7 +154,7 @@ export function OnlineConsultation() {
       />
       <section
         id="consultation"
-        className="scroll-mt-24 py-12 sm:py-16 md:py-20 bg-white relative overflow-hidden"
+        className="scroll-mt-24 py-12 sm:py-16 md:py-20 bg-white relative overflow-x-clip"
       >
         {/* Decorative elements */}
         <div
@@ -188,26 +193,32 @@ export function OnlineConsultation() {
 
           <div className="grid lg:grid-cols-2 gap-8 md:gap-12 items-start max-w-6xl mx-auto">
             <div className="space-y-6">
-              <div className="grid sm:grid-cols-2 gap-4">
+              <div className="grid sm:grid-cols-2 gap-4 [perspective:1000px]">
                 {benefits.map((benefit, index) => (
-                  <div key={index} className="group relative">
-                    <div
-                      className={`absolute inset-0 bg-gradient-to-r ${benefit.color} rounded-3xl blur opacity-20 group-hover:opacity-30 transition`}
-                    ></div>
-                    <div className="relative bg-gradient-to-br from-green-50 to-white p-6 rounded-3xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 border border-green-100">
+                  <TiltCard
+                    key={index}
+                    glowColor={benefit.glowColor}
+                    className="h-full rounded-3xl"
+                  >
+                    <div className="group relative h-full overflow-hidden rounded-3xl">
                       <div
-                        className={`w-12 h-12 bg-gradient-to-r ${benefit.color} rounded-2xl flex items-center justify-center flex-shrink-0 shadow-md mb-3`}
-                      >
-                        <benefit.icon className="text-white" size={24} />
+                        className={`absolute inset-0 bg-gradient-to-r ${benefit.color} rounded-3xl blur opacity-20 group-hover:opacity-30 transition`}
+                      ></div>
+                      <div className="relative h-full bg-gradient-to-br from-green-50 to-white p-6 rounded-3xl shadow-lg border border-green-100">
+                        <div
+                          className={`w-12 h-12 bg-gradient-to-r ${benefit.color} rounded-2xl flex items-center justify-center flex-shrink-0 shadow-md mb-3`}
+                        >
+                          <benefit.icon className="text-white" size={24} />
+                        </div>
+                        <h4 className="font-semibold text-gray-900 mb-2">
+                          {benefit.title}
+                        </h4>
+                        <p className="text-gray-600 text-sm leading-relaxed">
+                          {benefit.description}
+                        </p>
                       </div>
-                      <h4 className="font-semibold text-gray-900 mb-2">
-                        {benefit.title}
-                      </h4>
-                      <p className="text-gray-600 text-sm leading-relaxed">
-                        {benefit.description}
-                      </p>
                     </div>
-                  </div>
+                  </TiltCard>
                 ))}
               </div>
 

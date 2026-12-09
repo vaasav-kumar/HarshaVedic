@@ -16,6 +16,7 @@ import {
   CardHeader,
   CardTitle,
 } from "./ui/card";
+import { TiltCard } from "./TiltCard";
 import PanchakarmaDetox from "../../assets/panchakarma-detox.webp";
 import HerbalTreatments from "../../assets/herbal-treatments.webp";
 import TherapeuticMassages from "../../assets/therapeutic-massages.webp";
@@ -33,6 +34,7 @@ export function Services() {
         "Authentic Kerala Panchakarma detox therapy for deep cleansing, toxin elimination, and natural healing",
       image: PanchakarmaDetox,
       color: "from-cyan-500 to-blue-600",
+      glowColor: "rgba(6, 182, 212, 0.4)",
     },
     {
       icon: Leaf,
@@ -41,6 +43,7 @@ export function Services() {
         "Custom herbal formulations prepared according to your specific health needs",
       image: HerbalTreatments,
       color: "from-green-500 to-emerald-600",
+      glowColor: "rgba(34, 197, 94, 0.4)",
     },
     {
       icon: Sparkles,
@@ -49,6 +52,7 @@ export function Services() {
         "Ayurvedic massage in Medavakkam — Abhyanga, Shirodhara, and traditional therapeutic bodywork",
       image: TherapeuticMassages,
       color: "from-purple-500 to-pink-600",
+      glowColor: "rgba(168, 85, 247, 0.4)",
     },
     {
       icon: Stethoscope,
@@ -57,6 +61,7 @@ export function Services() {
         "Ayurvedic care for arthritis, joint pain, and related chronic conditions",
       image: ChronicDiseaseManagement,
       color: "from-orange-500 to-red-600",
+      glowColor: "rgba(249, 115, 22, 0.4)",
     },
     {
       icon: HeartPulse,
@@ -65,6 +70,7 @@ export function Services() {
         "Ayurvedic therapies for stress relief, anxiety, and emotional balance through natural healing",
       image: StressAndAnxietyRelief,
       color: "from-rose-500 to-pink-600",
+      glowColor: "rgba(244, 63, 94, 0.4)",
     },
     {
       icon: User,
@@ -73,13 +79,14 @@ export function Services() {
         "Book an Ayurvedic consultation with our Ayurveda doctor — in-person at our wellness centre in Medavakkam, Chennai or online",
       image: DietManagement,
       color: "from-lime-500 to-green-600",
+      glowColor: "rgba(132, 204, 22, 0.4)",
     },
   ];
 
   return (
     <section
       id="services"
-      className="py-12 sm:py-16 md:py-20 bg-gradient-to-br from-white via-green-50 to-amber-50 relative overflow-hidden"
+      className="py-12 sm:py-16 md:py-20 bg-gradient-to-br from-white via-green-50 to-amber-50 relative overflow-x-clip"
     >
       {/* Decorative background pattern */}
       <div
@@ -110,45 +117,48 @@ export function Services() {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 [perspective:1000px]">
           {services.map((service, index) => (
-            <Card
+            <TiltCard
               key={index}
-              className="group gap-0 hover:shadow-2xl transition-all duration-500 border-0 bg-white overflow-hidden relative transform hover:-translate-y-2 cursor-text select-text"
+              glowColor={service.glowColor}
+              className="h-full rounded-xl"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-              <div className="relative h-44 sm:h-52 md:h-56 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent z-10"></div>
-                <ImageWithFallback
-                  src={service.image}
-                  alt={service.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                />
-                <div className="absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between">
-                  <div
-                    className={`w-14 h-14 bg-gradient-to-r ${service.color} rounded-2xl flex items-center justify-center shadow-xl transform group-hover:scale-110 group-hover:rotate-6 transition-all`}
-                  >
-                    <service.icon className="text-white" size={28} />
-                  </div>
-                  <div className="w-8 h-8 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white font-bold text-sm">
-                    {index + 1}
+              <Card className="group gap-0 border border-white/80 bg-white overflow-hidden relative h-full cursor-text select-text shadow-md rounded-xl">
+                <div className="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div className="relative h-44 sm:h-52 md:h-56 overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent z-10"></div>
+                  <ImageWithFallback
+                    src={service.image}
+                    alt={service.title}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  />
+                  <div className="absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between">
+                    <div
+                      className={`w-14 h-14 bg-gradient-to-r ${service.color} rounded-2xl flex items-center justify-center shadow-xl transform group-hover:scale-110 group-hover:rotate-6 transition-all`}
+                    >
+                      <service.icon className="text-white" size={28} />
+                    </div>
+                    <div className="w-8 h-8 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white font-bold text-sm">
+                      {index + 1}
+                    </div>
                   </div>
                 </div>
-              </div>
-              <CardHeader className="px-4 pt-3 pb-1">
-                <CardTitle className="text-xl group-hover:text-green-700 transition-colors">
-                  {service.title}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="px-4 pb-4">
-                <CardDescription className="text-gray-600 leading-relaxed">
-                  {service.description}
-                </CardDescription>
-              </CardContent>
-              <div
-                className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r ${service.color} transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left`}
-              ></div>
-            </Card>
+                <CardHeader className="px-4 pt-3 pb-1">
+                  <CardTitle className="text-xl group-hover:text-green-700 transition-colors">
+                    {service.title}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="px-4 pb-4">
+                  <CardDescription className="text-gray-600 leading-relaxed">
+                    {service.description}
+                  </CardDescription>
+                </CardContent>
+                <div
+                  className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r ${service.color} rounded-b-xl transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left`}
+                ></div>
+              </Card>
+            </TiltCard>
           ))}
         </div>
 
