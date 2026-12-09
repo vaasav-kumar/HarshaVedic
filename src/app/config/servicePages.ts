@@ -47,14 +47,14 @@ export type ServicePage = {
 export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "panchakarma",
-    title: `Kerala Panchakarma in Medavakkam, Chennai | ${SITE_NAME}`,
-    metaDescription: `Kerala Panchakarma in Medavakkam, Chennai by Dr. Harsita Devi J.K. Deep detox, toxin elimination & natural healing. Book in-person or online.`,
-    keywords: `Panchakarma Medavakkam, Panchakarma therapy Chennai, Kerala Panchakarma, Ayurveda treatment Medavakkam, Ayurvedic clinic in Medavakkam, Ayurvedic consultation Medavakkam`,
-    h1: "Kerala Panchakarma Treatment in Medavakkam, Chennai",
+    title: `Panchakarma Centre in Medavakkam | ${SITE_NAME}`,
+    metaDescription: `Panchakarma centre in Medavakkam for Kerala Ayurveda treatment in Chennai by Dr. Harsita Devi J.K. Detox, rejuvenation & physician-led care. Book today.`,
+    keywords: `Panchakarma centre in Medavakkam, Kerala Ayurveda treatment Chennai, Kerala Panchakarma, Panchakarma therapy Chennai, Ayurveda treatment Medavakkam, Ayurvedic clinic in Medavakkam`,
+    h1: "Panchakarma Centre in Medavakkam, Chennai",
     subtitle:
-      "Authentic Kerala Panchakarma detox therapy for deep cleansing, toxin elimination, and natural healing",
+      "Kerala Ayurveda treatment in Chennai — authentic Panchakarma detox and rejuvenation at our Medavakkam centre",
     heroImage: PanchakarmaDetox,
-    overview: `Kerala Panchakarma is a classical Ayurvedic detox and rejuvenation programme. At ${SITE_NAME}, our Ayurvedic wellness centre in Medavakkam, Chennai, Dr. Harsita Devi J.K. offers Panchakarma selected for your body constitution (Prakriti) and current imbalances. The clinic on Velachery Main Road is accessible from ${LOCAL_AREAS}, and consultations are available online for pre-assessment and follow-up. A typical program moves through preparation (Snehana and Swedana), a main procedure such as Vamana, Virechana, Basti, or Nasya, and post-care diet guidance. People seek Panchakarma for chronic fatigue, digestive sluggishness, skin concerns, joint stiffness, stress, or a seasonal reset. The protocol is set after physician assessment.`,
+    overview: `Harsha Vedic is a Panchakarma centre in Medavakkam offering classical Kerala Ayurveda treatment in Chennai. Dr. Harsita Devi J.K. plans Panchakarma for your body constitution (Prakriti) and current imbalances. The clinic on Velachery Main Road is accessible from ${LOCAL_AREAS}, and consultations are available online for pre-assessment and follow-up. A typical program moves through preparation (Snehana and Swedana), a main procedure such as Vamana, Virechana, Basti, or Nasya, and post-care diet guidance. People seek Panchakarma for chronic fatigue, digestive sluggishness, skin concerns, joint stiffness, stress, or a seasonal reset. The protocol is set after physician assessment.`,
     benefits: [
       "Eliminates accumulated toxins (Ama) from deep tissues",
       "Restores digestive fire (Agni) and metabolic balance",
@@ -116,7 +116,12 @@ export const SERVICE_PAGES: ServicePage[] = [
         answer: `Our clinic is at ${FORMATTED_ADDRESS}. We serve patients from ${LOCAL_AREAS}, and across Chennai.`,
       },
     ],
-    relatedSlugs: ["weight-loss", "skin-care", "wellness-programs"],
+    relatedSlugs: [
+      "ayurvedic-massage",
+      "shirodhara",
+      "weight-loss",
+      "wellness-programs",
+    ],
     relatedBlogSlugs: [
       "benefits-of-panchakarma",
       "is-panchakarma-painful",
@@ -125,15 +130,181 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
   },
   {
-    slug: "knee-pain-treatment",
-    title: `Ayurvedic Joint Pain Care in Medavakkam, Chennai | ${SITE_NAME}`,
-    metaDescription: `Ayurvedic joint pain care in Medavakkam, Chennai by Dr. Harsita Devi J.K. Abhyanga, Janu Basti & Panchakarma for knee arthritis. Book consultation.`,
-    keywords: `Ayurvedic joint pain care, knee pain Ayurvedic treatment, Abhyanga Medavakkam, Ayurvedic doctor Medavakkam, Janu Basti, Ayurveda treatment Medavakkam`,
-    h1: "Ayurvedic Joint Pain Care in Medavakkam, Chennai",
+    slug: "shirodhara",
+    title: `Shirodhara Treatment Medavakkam | ${SITE_NAME}`,
+    metaDescription: `Shirodhara treatment in Medavakkam, Chennai by Dr. Harsita Devi J.K. Warm oil therapy for stress, migraine support & calm. Book in-person or online.`,
+    keywords: `Shirodhara treatment Medavakkam, Shirodhara Medavakkam, Shirodhara therapy Chennai, Ayurvedic massage Medavakkam, stress relief Ayurveda, Ayurveda doctor in Medavakkam`,
+    h1: "Shirodhara Treatment in Medavakkam, Chennai",
     subtitle:
-      "Ayurvedic joint pain care for knee pain, arthritis, and stiffness, including Abhyanga and Janu Basti",
+      "Classical warm-oil Shirodhara for nervous-system calm, stress, and migraine support — planned after physician assessment",
+    heroImage: StressAndAnxietyRelief,
+    overview: `Shirodhara treatment in Medavakkam at ${SITE_NAME} uses a continuous stream of warm medicated oil on the forehead. Dr. Harsita Devi J.K. may recommend Shirodhara when stress, sleep disturbance, or migraine patterns are part of the picture for patients from ${LOCAL_AREAS} and across Chennai. Oil choice, duration, and how often sessions are planned depend on your Prakriti and current imbalance. Suitability is decided after consultation; response varies from person to person.`,
+    benefits: [
+      "Calming oil therapy used in classical Ayurvedic nervous-system care",
+      "Often considered when stress and irregular sleep are contributing factors",
+      "May be paired with Nasya, diet guidance, or herbal support after assessment",
+      "Can form part of migraine or wellness programmes when suitable",
+      "Sessions are supervised and adjusted to your comfort",
+    ],
+    treatments: [
+      {
+        name: "Classical Shirodhara",
+        description:
+          "Warm medicated oil streamed gently on the forehead in a quiet treatment room at our Medavakkam clinic.",
+      },
+      {
+        name: "Oil Selection by Prakriti",
+        description:
+          "Oils and herbs chosen after assessment — not a one-size-fits-all protocol.",
+      },
+      {
+        name: "Nasya Support",
+        description:
+          "Nasal oil therapy may be added when head, sinus, or neurological patterns are relevant.",
+      },
+      {
+        name: "Stress & Sleep Guidance",
+        description:
+          "Daily routine and diet notes that support the nervous system alongside therapy.",
+      },
+      {
+        name: "Follow-up Consultation",
+        description:
+          "In-person or online review to adjust frequency and supporting care.",
+      },
+    ],
+    whyChooseUs: [
+      "Shirodhara planned by Ayurveda physician Dr. Harsita Devi J.K.",
+      "Dedicated therapy space at our Medavakkam wellness centre",
+      "Can be combined with Panchakarma or massage when appropriate",
+      "Online follow-up available for outstation patients",
+    ],
+    faq: [
+      {
+        question: "What is Shirodhara treatment used for?",
+        answer:
+          "Shirodhara is a classical Ayurvedic therapy using warm oil on the forehead. Physicians may consider it for stress, sleep concerns, and migraine-related care after assessment. It is not a guaranteed cure for any condition.",
+      },
+      {
+        question: "How long does a Shirodhara session take?",
+        answer:
+          "Session length varies with the protocol Dr. Harsita Devi J.K. sets for you. Plan for a calm visit that includes preparation and rest after the oil stream.",
+      },
+      {
+        question: "Is Shirodhara the same as a head massage?",
+        answer:
+          "No. Shirodhara is a continuous oil stream on the forehead. Ayurvedic massage such as Abhyanga is a separate therapy and may be recommended on its own or together after consultation.",
+      },
+      {
+        question: "Where can I get Shirodhara in Medavakkam?",
+        answer: `Shirodhara is offered at ${SITE_NAME}, ${FORMATTED_ADDRESS}. We serve patients from ${LOCAL_AREAS}, and across Chennai.`,
+      },
+    ],
+    relatedSlugs: [
+      "migraine-treatment",
+      "ayurvedic-massage",
+      "panchakarma",
+      "wellness-programs",
+    ],
+    relatedBlogSlugs: [
+      "ayurveda-for-migraine",
+      "benefits-of-panchakarma",
+      "ayurveda-for-sinus",
+    ],
+  },
+  {
+    slug: "ayurvedic-massage",
+    title: `Ayurvedic Massage Medavakkam | ${SITE_NAME}`,
+    metaDescription: `Ayurvedic massage in Medavakkam, Chennai by Dr. Harsita Devi J.K. Abhyanga, therapeutic oils & bodywork for joint ease and calm. Book today.`,
+    keywords: `Ayurvedic massage Medavakkam, Abhyanga Medavakkam, Ayurvedic oil massage Chennai, therapeutic massage Ayurveda, Shirodhara treatment Medavakkam, Ayurveda doctor in Medavakkam`,
+    h1: "Ayurvedic Massage in Medavakkam, Chennai",
+    subtitle:
+      "Physician-guided Abhyanga and therapeutic oil massage for joint ease, circulation, and deep relaxation",
+    heroImage: TherapeuticMassages,
+    overview: `Ayurvedic massage in Medavakkam at ${SITE_NAME} centres on Abhyanga — warm herbal oil massage chosen for your constitution — along with related therapeutic bodywork. Dr. Harsita Devi J.K. selects oils and focus areas after assessment for people from ${LOCAL_AREAS} and across Chennai. Massage may support joint comfort, stress relief, or preparation for Panchakarma. Intensity and frequency are individual; results are not the same for every person.`,
+    benefits: [
+      "Warm herbal oils selected after Prakriti assessment",
+      "Supports joint comfort and tissue nourishment when suitable",
+      "Often used for stress relief and daily-routine reset",
+      "Can prepare the body before Panchakarma (Snehana)",
+      "Available as standalone care or as part of a wider plan",
+    ],
+    treatments: [
+      {
+        name: "Abhyanga (Full-Body Oil Massage)",
+        description:
+          "Classical Ayurvedic massage with warm medicated oils to nourish tissues and calm Vata.",
+      },
+      {
+        name: "Localized Therapeutic Massage",
+        description:
+          "Focused oil therapy for knee, back, neck, or shoulder areas when indicated.",
+      },
+      {
+        name: "Pinda Sweda Support",
+        description:
+          "Herbal bolus fomentation may be added for stiffness after physician review.",
+      },
+      {
+        name: "Udvartana (Herbal Powder Massage)",
+        description:
+          "Dry herbal powder massage sometimes used in weight and Kapha-related care.",
+      },
+      {
+        name: "Post-Massage Guidance",
+        description:
+          "Rest, warm fluids, and diet notes to support the effect of therapy.",
+      },
+    ],
+    whyChooseUs: [
+      "Massage protocols overseen by an Ayurveda physician — not a generic spa menu",
+      "Oils and techniques matched to your condition and constitution",
+      "Convenient Medavakkam location on Velachery Main Road",
+      "Can be combined with Shirodhara, joint care, or Panchakarma when suitable",
+    ],
+    faq: [
+      {
+        question: "Is Ayurvedic massage the same as a spa massage?",
+        answer:
+          "Ayurvedic massage such as Abhyanga uses medicated oils and techniques chosen after assessment. At Harsha Vedic, sessions are planned in a clinical wellness setting under physician guidance.",
+      },
+      {
+        question: "How often should I take Abhyanga?",
+        answer:
+          "Frequency depends on your constitution, season, and health goals. Dr. Harsita Devi J.K. recommends a schedule after consultation.",
+      },
+      {
+        question: "Can Ayurvedic massage help joint pain?",
+        answer:
+          "Localized Abhyanga and related oil therapies are often part of Ayurvedic treatment for joint pain. Suitability and response vary; assessment comes first.",
+      },
+      {
+        question: "Where do you offer Ayurvedic massage in Medavakkam?",
+        answer: `Therapeutic Ayurvedic massage is available at ${SITE_NAME}, ${FORMATTED_ADDRESS}. We serve patients from ${LOCAL_AREAS}, and across Chennai.`,
+      },
+    ],
+    relatedSlugs: [
+      "knee-pain-treatment",
+      "shirodhara",
+      "panchakarma",
+      "wellness-programs",
+    ],
+    relatedBlogSlugs: [
+      "ayurveda-for-cervical-pain",
+      "benefits-of-panchakarma",
+      "ayurveda-for-migraine",
+    ],
+  },
+  {
+    slug: "knee-pain-treatment",
+    title: `Ayurvedic Treatment for Joint Pain | ${SITE_NAME}`,
+    metaDescription: `Ayurvedic treatment for joint pain in Medavakkam, Chennai by Dr. Harsita Devi J.K. Abhyanga, Janu Basti & Panchakarma for knee arthritis. Book today.`,
+    keywords: `Ayurvedic treatment for joint pain, Ayurvedic joint pain care, knee pain Ayurvedic treatment, Abhyanga Medavakkam, Janu Basti, Ayurveda treatment Medavakkam`,
+    h1: "Ayurvedic Treatment for Joint Pain in Medavakkam, Chennai",
+    subtitle:
+      "Physician-led Ayurvedic treatment for joint pain, knee arthritis, and stiffness — including Abhyanga and Janu Basti",
     heroImage: ChronicDiseaseManagement,
-    overview: `Chronic knee pain affects mobility and daily activity. At ${SITE_NAME} in Medavakkam, Chennai, Dr. Harsita Devi J.K. offers Ayurvedic joint care using Janu Basti, Abhyanga, herbal poultices, medicated oils, and Panchakarma. The clinic sees people from ${LOCAL_AREAS} and across Chennai for osteoarthritis, rheumatoid arthritis, and sports-related knee injuries. The plan is set after assessment, and response varies with the stage of the condition.`,
+    overview: `Ayurvedic treatment for joint pain can support mobility when stiffness, osteoarthritis, or sports strain limits daily activity. At ${SITE_NAME} in Medavakkam, Chennai, Dr. Harsita Devi J.K. offers Ayurvedic joint care using Janu Basti, Abhyanga, herbal poultices, medicated oils, and Panchakarma. The clinic sees people from ${LOCAL_AREAS} and across Chennai for osteoarthritis, rheumatoid arthritis, and sports-related knee injuries. The plan is set after assessment, and response varies with the stage of the condition.`,
     benefits: [
       "External oil therapies and internal herbal support, chosen after assessment",
       "Care aimed at joint stiffness and day-to-day mobility",
@@ -198,22 +369,22 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     relatedSlugs: [
       "panchakarma",
+      "ayurvedic-massage",
       "back-pain-treatment",
-      "weight-loss",
       "wellness-programs",
     ],
     relatedBlogSlugs: ["ayurveda-for-cervical-pain", "benefits-of-panchakarma"],
   },
   {
     slug: "migraine-treatment",
-    title: `Shirodhara & Migraine Treatment in Medavakkam | ${SITE_NAME}`,
-    metaDescription: `Ayurvedic migraine treatment with Shirodhara in Medavakkam, Chennai by Dr. Harsita Devi J.K. Nasya, herbs & root-cause care. Book today.`,
-    keywords: `Shirodhara Medavakkam, migraine Ayurvedic treatment, headache Ayurveda Chennai, Ayurvedic doctor Medavakkam, Ayurveda treatment Medavakkam`,
-    h1: "Shirodhara & Migraine Treatment in Medavakkam, Chennai",
+    title: `Ayurvedic Migraine Treatment in Medavakkam | ${SITE_NAME}`,
+    metaDescription: `Ayurvedic migraine treatment in Medavakkam, Chennai by Dr. Harsita Devi J.K. Nasya, herbs & Shirodhara when suitable. Book in-person or online.`,
+    keywords: `migraine Ayurvedic treatment, headache Ayurveda Chennai, Shirodhara treatment Medavakkam, Ayurveda doctor in Medavakkam, Ayurveda treatment Medavakkam`,
+    h1: "Ayurvedic Migraine Treatment in Medavakkam, Chennai",
     subtitle:
-      "Ayurvedic consultation and therapies for chronic migraines, headaches, and stress",
+      "Physician-led Ayurvedic care for chronic migraines, headaches, and stress-related triggers",
     heroImage: StressAndAnxietyRelief,
-    overview: `Ayurveda links many migraines with dosha imbalance, digestion, stress, and daily routine. At ${SITE_NAME} in Medavakkam, Dr. Harsita Devi J.K. offers Shirodhara, Nasya, herbal formulations, and diet guidance for people from ${LOCAL_AREAS} and across Chennai. Suitability and follow-up are decided after assessment. Response varies from person to person.`,
+    overview: `Ayurveda links many migraines with dosha imbalance, digestion, stress, and daily routine. At ${SITE_NAME} in Medavakkam, Dr. Harsita Devi J.K. offers Nasya, herbal formulations, diet guidance, and Shirodhara treatment in Medavakkam when suitable for people from ${LOCAL_AREAS} and across Chennai. Suitability and follow-up are decided after assessment. Response varies from person to person.`,
     benefits: [
       "Therapies used in Ayurvedic migraine care, selected after assessment",
       "Includes approaches aimed at stress and daily-routine triggers",
@@ -276,7 +447,12 @@ export const SERVICE_PAGES: ServicePage[] = [
           "Shirodhara is a therapy in which warm medicated oil flows on the forehead. It is used in Ayurvedic migraine care for the nervous system. Suitability is decided after assessment.",
       },
     ],
-    relatedSlugs: ["panchakarma", "back-pain-treatment", "wellness-programs"],
+    relatedSlugs: [
+      "shirodhara",
+      "panchakarma",
+      "back-pain-treatment",
+      "wellness-programs",
+    ],
     relatedBlogSlugs: [
       "ayurveda-for-migraine",
       "ayurveda-for-sinus",
@@ -286,14 +462,14 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: "pcos-treatment",
-    title: `PCOS & PCOD Ayurveda in Medavakkam | ${SITE_NAME}`,
-    metaDescription: `PCOS & PCOD Ayurveda in Medavakkam, Chennai by Dr. Harsita Devi J.K. Hormone balance, weight care & fertility support. Book consultation.`,
-    keywords: `PCOS Ayurveda Medavakkam, PCOD Ayurveda Medavakkam, women's wellness Ayurveda, Ayurvedic doctor Medavakkam, hormonal imbalance Ayurveda, fertility Ayurveda Chennai`,
-    h1: "Women's Wellness & PCOS Treatment in Medavakkam, Chennai",
+    title: `PCOS Ayurveda Treatment Chennai | ${SITE_NAME}`,
+    metaDescription: `PCOS Ayurveda treatment in Chennai at our Medavakkam clinic by Dr. Harsita Devi J.K. Hormone balance, weight care & fertility support. Book today.`,
+    keywords: `PCOS Ayurveda treatment Chennai, PCOS Ayurveda Medavakkam, PCOD Ayurveda Medavakkam, women's wellness Ayurveda, hormonal imbalance Ayurveda, fertility Ayurveda Chennai`,
+    h1: "PCOS Ayurveda Treatment in Chennai",
     subtitle:
-      "Women's wellness Ayurveda for PCOS, PCOD, hormonal balance, and fertility — natural healing that addresses root cause",
+      "Women's wellness Ayurveda for PCOS, PCOD, hormonal balance, and fertility at our Medavakkam clinic",
     heroImage: PCOSTreatment,
-    overview: `Polycystic Ovary Syndrome (PCOS) and PCOD affect hormonal balance, metabolism, and fertility. At ${SITE_NAME} in Medavakkam, Chennai, Dr. Harsita Devi J.K. offers women's wellness Ayurveda that may include herbal medicine, Panchakarma, diet management, and lifestyle guidance. The clinic sees women from ${LOCAL_AREAS} and across Chennai. The plan is set after assessment, and changes in cycles or other symptoms vary from person to person.`,
+    overview: `PCOS Ayurveda treatment in Chennai at ${SITE_NAME} focuses on hormonal balance, metabolism, and fertility support after assessment. At our Medavakkam clinic, Dr. Harsita Devi J.K. offers women's wellness Ayurveda that may include herbal medicine, Panchakarma, diet management, and lifestyle guidance. The clinic sees women from ${LOCAL_AREAS} and across Chennai. The plan is set after assessment, and changes in cycles or other symptoms vary from person to person.`,
     benefits: [
       "Herbal, diet, and lifestyle support chosen after assessment",
       "May include weight and metabolic guidance when relevant",

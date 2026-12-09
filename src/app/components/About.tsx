@@ -1,6 +1,15 @@
+import { Link } from "react-router";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import { Award, GraduationCap, Heart, Users, Sparkles } from "lucide-react";
+import {
+  Award,
+  GraduationCap,
+  Heart,
+  Users,
+  Sparkles,
+  ArrowRight,
+} from "lucide-react";
 import Doctor from "../../assets/doctor-harsita-devi.webp";
+import { Button } from "./ui/button";
 
 export function About() {
   const features = [
@@ -71,7 +80,7 @@ export function About() {
               <span className="font-semibold">About Dr. Harsita Devi J.K.</span>
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
-              Your Ayurveda Doctor for{" "}
+              Your Ayurveda Doctor in Medavakkam for{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-green-800">
                 Natural Healing
               </span>
@@ -90,11 +99,22 @@ export function About() {
               <span className="font-semibold text-green-700">
                 Dr. Harsita Devi J.K.
               </span>
-              , an Ayurveda physician, we provide personalized treatment
-              plans based on your unique body constitution (Prakriti). Whether
-              you visit our Medavakkam clinic or book an Ayurvedic consultation
-              online, you receive the same quality of care and attention.
+              , an Ayurveda doctor in Medavakkam, we provide personalized
+              treatment plans based on your unique body constitution (Prakriti).
+              Whether you visit our Medavakkam clinic or book an Ayurvedic
+              consultation online, you receive the same quality of care and
+              attention.
             </p>
+            <Button
+              asChild
+              variant="outline"
+              className="border-green-600 text-green-700"
+            >
+              <Link to="/doctor">
+                Meet your Ayurveda doctor
+                <ArrowRight className="ml-2" size={18} />
+              </Link>
+            </Button>
 
             <div className="grid sm:grid-cols-2 gap-6 pt-4">
               {features.map((feature, index) => (

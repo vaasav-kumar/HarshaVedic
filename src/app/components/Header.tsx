@@ -67,13 +67,14 @@ export function Header() {
                 Home
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-green-700 group-hover:w-full transition-all"></span>
               </button>
-              <button
-                onClick={() => goToSection("about")}
+              <Link
+                to="/doctor"
                 className="cursor-pointer text-gray-700 hover:text-green-700 transition font-medium relative group"
+                onClick={() => setIsMenuOpen(false)}
               >
                 About
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-green-700 group-hover:w-full transition-all"></span>
-              </button>
+              </Link>
               <button
                 onClick={() => goToSection("prakriti")}
                 className="cursor-pointer text-gray-700 hover:text-green-700 transition font-medium relative group"
@@ -198,12 +199,13 @@ export function Header() {
             >
               Home
             </button>
-            <button
-              onClick={() => goToSection("about")}
+            <Link
+              to="/doctor"
               className="cursor-pointer text-gray-700 hover:text-green-700 transition text-left py-2"
+              onClick={() => setIsMenuOpen(false)}
             >
               About
-            </button>
+            </Link>
             <button
               onClick={() => goToSection("prakriti")}
               className="cursor-pointer text-gray-700 hover:text-green-700 transition text-left py-2 inline-flex items-center gap-2"

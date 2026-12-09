@@ -42,12 +42,12 @@ export function Hero() {
                 Harsha Vedic
               </span>
               <span className="block text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold text-gray-800 mt-2 md:mt-3">
-                Ayurveda Clinic & Wellness Center in Medavakkam, Chennai
+                Ayurvedic Clinic in Medavakkam, Chennai
               </span>
             </h1>
             <p className="text-base sm:text-lg md:text-xl text-gray-700 leading-relaxed">
               <span className="font-semibold text-green-700">
-                Ayurveda Clinic & Wellness Center in Medavakkam, Chennai
+                Ayurvedic clinic in Medavakkam, Chennai
               </span>
               , easily accessible from Tambaram, Pallikaranai, Velachery, and
               Perumbakkam. Kerala Panchakarma, detox therapy, pain management,

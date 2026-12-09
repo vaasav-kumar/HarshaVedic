@@ -261,18 +261,61 @@ function homeBody(faqs, services) {
     .join("");
   return `
 <main id="seo-fallback">
-  <h1>Natural Healing at Harsha Vedic — Ayurveda Clinic in Medavakkam, Chennai</h1>
-  <p>Harsha Vedic is a trusted Ayurveda Clinic &amp; Wellness Center in Medavakkam, Chennai, easily accessible from Tambaram, Pallikaranai, Velachery, and Perumbakkam. Led by ${escapeHtml(DOCTOR)}, an experienced Ayurveda doctor, we offer authentic Kerala Panchakarma, detox therapy, pain management, women's health care, stress relief, and personalized natural healing — in-person or through online Ayurvedic consultation.</p>
-  <p>At our clinic we combine classical Ayurvedic wisdom with careful modern assessment. Every patient receives a Prakriti-based plan that addresses the root cause of imbalance rather than masking symptoms. Whether you need joint pain care, PCOS and hormonal support, metabolic and liver health, skin and hair rejuvenation, or a full Panchakarma program, our Medavakkam wellness centre is equipped for authentic therapies including Abhyanga, Shirodhara, and herbal steam.</p>
+  <h1>Natural Healing at Harsha Vedic — Ayurvedic Clinic in Medavakkam, Chennai</h1>
+  <p>Harsha Vedic is a trusted Ayurvedic clinic in Medavakkam, Chennai, easily accessible from Tambaram, Pallikaranai, Velachery, and Perumbakkam. Led by ${escapeHtml(DOCTOR)}, an experienced Ayurveda doctor in Medavakkam, we offer authentic Kerala Ayurveda treatment in Chennai — Panchakarma, detox therapy, Ayurvedic treatment for joint pain, women's health care, Ayurvedic massage, Shirodhara, and personalized natural healing — in-person or through online Ayurvedic consultation.</p>
+  <p>At our clinic we combine classical Ayurvedic wisdom with careful modern assessment. Every patient receives a Prakriti-based plan that addresses the root cause of imbalance rather than masking symptoms. Whether you need joint pain care, PCOS Ayurveda treatment in Chennai, metabolic and liver health, skin and hair rejuvenation, or a full programme at our Panchakarma centre in Medavakkam, our wellness centre is equipped for authentic therapies including Abhyanga, Shirodhara treatment in Medavakkam, and herbal steam.</p>
   <h2>About ${escapeHtml(DOCTOR)}</h2>
-  <p>${escapeHtml(DOCTOR)} is a certified Ayurvedic physician providing patient-centric care for families across South Chennai. Consultations focus on constitution, digestion (Agni), lifestyle, and herbal protocols tailored to your goals. Online consultations are available for patients who cannot visit the clinic in person, with the same thoroughness as an in-clinic visit.</p>
+  <p>${escapeHtml(DOCTOR)} is a certified Ayurvedic physician providing patient-centric care for families across South Chennai. Meet your <a href="/doctor">Ayurveda doctor in Medavakkam</a> for constitution-focused consultations covering digestion (Agni), lifestyle, and herbal protocols tailored to your goals. Online consultations are available for patients who cannot visit the clinic in person, with the same thoroughness as an in-clinic visit.</p>
   <h2>Ayurvedic Treatments We Offer</h2>
   <ul>${serviceLinks}</ul>
   <h2>Visit Our Wellness Centre</h2>
   <p>Our clinic at ${escapeHtml(ADDRESS)} features dedicated Panchakarma and Shirodhara treatment rooms, herbal steam therapy, and a calm space designed for authentic care. We welcome patients from ${escapeHtml(LOCAL_AREAS)} and across Chennai. Open Monday–Saturday 10:00 AM – 8:30 PM and Sunday 10:00 AM – 5:00 PM. Call +91-7904094949 or book a consultation online.</p>
   ${faqHtml(faqs)}
   ${mediaAndLinksHtml()}
-  <p><a href="/treatments">Explore all Ayurvedic treatments</a> · <a href="/blog">Read Ayurveda health articles</a> · <a href="/symptom-tracker">Symptom tracker</a> · <a href="/#consultation">Book a consultation</a> · <a href="/panchakarma">Kerala Panchakarma</a> · <a href="/pcos-treatment">PCOS Ayurveda</a></p>
+  <p><a href="/treatments">Explore all Ayurvedic treatments</a> · <a href="/doctor">Ayurveda doctor</a> · <a href="/blog">Read Ayurveda health articles</a> · <a href="/symptom-tracker">Symptom tracker</a> · <a href="/#consultation">Book a consultation</a> · <a href="/panchakarma">Panchakarma centre</a> · <a href="/shirodhara">Shirodhara</a> · <a href="/ayurvedic-massage">Ayurvedic massage</a> · <a href="/pcos-treatment">PCOS Ayurveda</a></p>
+</main>`;
+}
+
+function doctorBody() {
+  return `
+<main id="seo-fallback">
+  <h1>Ayurveda Doctor in Medavakkam, Chennai</h1>
+  <p>${escapeHtml(DOCTOR)} is the Ayurveda doctor in Medavakkam leading care at ${escapeHtml(SITE_NAME)}. Consultations focus on Prakriti (body constitution), digestion (Agni), lifestyle, and therapies suited to your goals — from Kerala Panchakarma and Ayurvedic massage to joint pain, women's wellness, and stress-related care. The clinic at ${escapeHtml(ADDRESS)} serves patients from ${escapeHtml(LOCAL_AREAS)}, and across Chennai. Online consultations are available when you cannot visit in person.</p>
+  <h2>Consultation Approach</h2>
+  <ul>
+    <li>Detailed history and Prakriti assessment before recommending therapies</li>
+    <li>Plans that may include herbs, diet, Abhyanga, Shirodhara, or Panchakarma</li>
+    <li>Clear guidance on what to expect — no one-size-fits-all protocols</li>
+    <li>Follow-up in clinic or online as your case requires</li>
+    <li>Coordination with existing medicines when you share your prescriptions</li>
+  </ul>
+  <h2>Areas of Care</h2>
+  <ul>
+    <li><a href="/panchakarma">Panchakarma centre in Medavakkam</a> — Kerala Ayurveda treatment in Chennai</li>
+    <li><a href="/knee-pain-treatment">Ayurvedic treatment for joint pain</a></li>
+    <li><a href="/pcos-treatment">PCOS Ayurveda treatment Chennai</a></li>
+    <li><a href="/shirodhara">Shirodhara treatment Medavakkam</a></li>
+    <li><a href="/ayurvedic-massage">Ayurvedic massage Medavakkam</a></li>
+    <li><a href="/treatments">All Ayurvedic treatments</a></li>
+  </ul>
+  <h2>Why Consult at ${escapeHtml(SITE_NAME)}</h2>
+  <ul>
+    <li>Care led by ${escapeHtml(DOCTOR)} at a dedicated Ayurvedic clinic in Medavakkam</li>
+    <li>In-person visits on Velachery Main Road plus online consultation options</li>
+    <li>Therapies selected after assessment — not a generic spa package</li>
+    <li>Convenient for patients from ${escapeHtml(LOCAL_AREAS)}</li>
+  </ul>
+  <h2>Frequently Asked Questions</h2>
+  <h3>Who is the Ayurveda doctor at Harsha Vedic?</h3>
+  <p>${escapeHtml(DOCTOR)} is the Ayurveda physician at Harsha Vedic in Medavakkam, Chennai. She plans consultations and therapies such as Panchakarma, Abhyanga, and Shirodhara after assessing your constitution and current concerns.</p>
+  <h3>How do I book a consultation with an Ayurveda doctor in Medavakkam?</h3>
+  <p>Request a consultation on this website, call +91-7904094949, or message on WhatsApp. Video consultations and in-person visits at the Medavakkam clinic are both available.</p>
+  <h3>What should I bring to my first visit?</h3>
+  <p>Bring recent reports if you have them, a list of current medicines, and notes on your main symptoms, diet, and sleep. The free symptom tracker on this site can help you prepare.</p>
+  <h3>Where is the clinic located?</h3>
+  <p>${escapeHtml(SITE_NAME)} is at ${escapeHtml(ADDRESS)}. We serve patients from ${escapeHtml(LOCAL_AREAS)}, and across Chennai.</p>
+  ${mediaAndLinksHtml()}
+  <p><a href="/">Home</a> · <a href="/treatments">Treatments</a> · <a href="/symptom-tracker">Symptom tracker</a> · <a href="/#consultation">Book a consultation</a></p>
 </main>`;
 }
 
@@ -510,6 +553,19 @@ function main() {
     }),
   );
   routes.push({ path: "/", words: countWords(homeHtmlBody) });
+
+  const doctorHtmlBody = doctorBody();
+  writeRoute(
+    "/doctor",
+    patchHtml(template, {
+      title: `Ayurveda Doctor in Medavakkam | ${SITE_NAME}`,
+      description:
+        "Ayurveda doctor in Medavakkam — Dr. Harsita Devi J.K. at Harsha Vedic. Kerala Panchakarma, joint pain, PCOS & online consultation. Book today.",
+      path: "/doctor",
+      body: doctorHtmlBody,
+    }),
+  );
+  routes.push({ path: "/doctor", words: countWords(doctorHtmlBody) });
 
   const treatmentsBody = treatmentsIndexBody(services);
   writeRoute(

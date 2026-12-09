@@ -35,6 +35,7 @@ export function Services() {
       image: PanchakarmaDetox,
       color: "from-cyan-500 to-blue-600",
       glowColor: "rgba(6, 182, 212, 0.4)",
+      to: "/panchakarma",
     },
     {
       icon: Leaf,
@@ -53,6 +54,7 @@ export function Services() {
       image: TherapeuticMassages,
       color: "from-purple-500 to-pink-600",
       glowColor: "rgba(168, 85, 247, 0.4)",
+      to: "/ayurvedic-massage",
     },
     {
       icon: Stethoscope,
@@ -62,6 +64,7 @@ export function Services() {
       image: ChronicDiseaseManagement,
       color: "from-orange-500 to-red-600",
       glowColor: "rgba(249, 115, 22, 0.4)",
+      to: "/knee-pain-treatment",
     },
     {
       icon: HeartPulse,
@@ -71,6 +74,7 @@ export function Services() {
       image: StressAndAnxietyRelief,
       color: "from-rose-500 to-pink-600",
       glowColor: "rgba(244, 63, 94, 0.4)",
+      to: "/shirodhara",
     },
     {
       icon: User,
@@ -78,6 +82,7 @@ export function Services() {
       description:
         "Book an Ayurvedic consultation with our Ayurveda doctor — in-person at our wellness centre in Medavakkam, Chennai or online",
       image: DietManagement,
+      to: "/doctor",
       color: "from-lime-500 to-green-600",
       glowColor: "rgba(132, 204, 22, 0.4)",
     },
@@ -118,13 +123,15 @@ export function Services() {
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 [perspective:1000px]">
-          {services.map((service, index) => (
-            <TiltCard
-              key={index}
-              glowColor={service.glowColor}
-              className="h-full rounded-xl"
-            >
-              <Card className="group gap-0 border border-white/80 bg-white overflow-hidden relative h-full cursor-text select-text shadow-md rounded-xl">
+          {services.map((service, index) => {
+            const card = (
+              <Card
+                className={`group gap-0 border border-white/80 bg-white overflow-hidden relative h-full shadow-md rounded-xl ${
+                  "to" in service && service.to
+                    ? "cursor-pointer"
+                    : "cursor-text select-text"
+                }`}
+              >
                 <div className="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
                 <div className="relative h-44 sm:h-52 md:h-56 overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent z-10"></div>
@@ -158,8 +165,24 @@ export function Services() {
                   className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r ${service.color} rounded-b-xl transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left`}
                 ></div>
               </Card>
-            </TiltCard>
-          ))}
+            );
+
+            return (
+              <TiltCard
+                key={index}
+                glowColor={service.glowColor}
+                className="h-full rounded-xl"
+              >
+                {"to" in service && service.to ? (
+                  <Link to={service.to} className="block h-full">
+                    {card}
+                  </Link>
+                ) : (
+                  card
+                )}
+              </TiltCard>
+            );
+          })}
         </div>
 
         {/* Specialized Treatment Pages */}

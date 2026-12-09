@@ -165,10 +165,10 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/#about"
+                  to="/doctor"
                   className="text-green-100 hover:text-white transition hover:pl-2 inline-block"
                 >
-                  → About Us
+                  → Ayurveda Doctor
                 </Link>
               </li>
               <li>

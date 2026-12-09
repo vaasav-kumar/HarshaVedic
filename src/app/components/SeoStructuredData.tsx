@@ -83,8 +83,8 @@ const structuredData = {
       "@id": `${SITE_URL}/#physician`,
       name: BUSINESS.doctor,
       description:
-        "Ayurveda physician at Harsha Vedic, Medavakkam, Chennai. In-person and online consultation.",
-      url: SITE_URL,
+        "Ayurveda doctor in Medavakkam at Harsha Vedic, Chennai. In-person and online consultation.",
+      url: `${SITE_URL}/doctor`,
       medicalSpecialty: "Ayurvedic medicine",
       worksFor: { "@id": `${SITE_URL}/#organization` },
     },

@@ -6,6 +6,7 @@ import { BlogIndexPage } from "./pages/BlogIndexPage";
 import { BlogPostPageView } from "./pages/BlogPostPage";
 import { TreatmentsIndexPage } from "./pages/TreatmentsIndexPage";
 import { SymptomTrackerPage } from "./pages/SymptomTrackerPage";
+import { DoctorPage } from "./pages/DoctorPage";
 import { ScrollToHash } from "./components/ScrollToHash";
 import { AssistantWidget } from "./components/AssistantWidget";
 import { SERVICE_PAGES } from "./config/servicePages";
@@ -19,6 +20,7 @@ export default function App() {
       <Analytics />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/doctor" element={<DoctorPage />} />
         <Route path="/treatments" element={<TreatmentsIndexPage />} />
         <Route path="/blog" element={<BlogIndexPage />} />
         <Route path="/symptom-tracker" element={<SymptomTrackerPage />} />

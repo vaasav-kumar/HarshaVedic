@@ -2,11 +2,11 @@ export const SITE_URL = "https://www.harshavedic.in";
 
 export const SITE_NAME = "Harsha Vedic";
 export const SITE_TAGLINE =
-  "Ayurveda Clinic & Wellness Center in Medavakkam, Chennai";
+  "Ayurvedic Clinic in Medavakkam, Chennai";
 
 /** Keep ≤70 chars so search engines do not truncate the SERP title. */
 export const DEFAULT_TITLE =
-  "Harsha Vedic | Ayurveda Clinic & Wellness Center in Medavakkam, Chennai";
+  "Harsha Vedic | Ayurvedic Clinic in Medavakkam, Chennai";
 
 export const SURROUNDING_AREAS = [
   "Tambaram",
@@ -20,33 +20,34 @@ export const LOCAL_AREAS =
 
 /** Keep ≤155 chars so search engines do not truncate the SERP snippet. */
 export const DEFAULT_DESCRIPTION =
-  "Ayurvedic Clinic & Wellness Center in Medavakkam, Chennai by Dr. Harsita Devi J.K. Kerala Panchakarma, pain care & women's health. Book in-person or online.";
+  "Ayurvedic clinic in Medavakkam by Dr. Harsita Devi J.K. Kerala Panchakarma, joint pain care, women's health & Ayurvedic massage. Book in-person or online.";
 
 export const SEO_KEYWORDS =
-  "Ayurvedic clinic in Medavakkam, Ayurveda clinic Medavakkam, Ayurvedic doctor Medavakkam, Ayurveda treatment Medavakkam, Panchakarma Medavakkam, Ayurvedic consultation Medavakkam, Ayurvedic wellness centre Medavakkam, Harsha Vedic, Chennai";
+  "Ayurvedic clinic in Medavakkam, Ayurveda doctor in Medavakkam, Panchakarma centre in Medavakkam, Kerala Ayurveda treatment Chennai, Shirodhara treatment Medavakkam, Ayurvedic massage Medavakkam, Ayurvedic treatment for joint pain, PCOS Ayurveda treatment Chennai, Harsha Vedic";
 
 /** Target local search themes — distribute naturally across pages, not in Business Profile description. */
 export const LOCAL_SEO_KEYWORDS = {
   core: [
     "Ayurvedic clinic in Medavakkam",
+    "Ayurveda doctor in Medavakkam",
     "Ayurveda clinic Medavakkam",
-    "Ayurvedic doctor Medavakkam",
     "Ayurveda treatment Medavakkam",
-    "Panchakarma Medavakkam",
+    "Panchakarma centre in Medavakkam",
     "Ayurvedic consultation Medavakkam",
   ],
   therapy: [
     "Abhyanga Medavakkam",
-    "Shirodhara Medavakkam",
+    "Shirodhara treatment Medavakkam",
     "Ayurvedic massage Medavakkam",
+    "Kerala Ayurveda treatment Chennai",
     "Panchakarma therapy Chennai",
     "Ayurvedic wellness centre Medavakkam",
   ],
   conditions: [
-    "PCOS Ayurveda Medavakkam",
+    "PCOS Ayurveda treatment Chennai",
+    "Ayurvedic treatment for joint pain",
     "PCOD Ayurveda Medavakkam",
     "Ayurvedic weight management Chennai",
-    "Ayurvedic joint pain care",
     "Ayurvedic skin and hair care",
     "women's wellness Ayurveda",
   ],
@@ -164,16 +165,25 @@ export const SERVICES = [
     name: "Therapeutic Massages",
     description:
       "Ayurvedic massage in Medavakkam — Abhyanga, Shirodhara, and traditional therapeutic bodywork",
+    url: "/ayurvedic-massage",
+  },
+  {
+    name: "Shirodhara Treatment",
+    description:
+      "Shirodhara treatment in Medavakkam — warm oil therapy for stress, migraine support, and nervous-system care",
+    url: "/shirodhara",
   },
   {
     name: "Stress Relief",
     description:
       "Ayurvedic therapies for stress relief, anxiety, and emotional balance through natural healing",
+    url: "/shirodhara",
   },
   {
     name: "Ayurvedic Consultation",
     description:
-      "Book an Ayurvedic consultation Medavakkam with Dr. Harsita Devi J.K. — in-person at our wellness centre or online",
+      "Book an Ayurvedic consultation with an Ayurveda doctor in Medavakkam — in-person at our wellness centre or online",
+    url: "/doctor",
   },
   {
     name: "Wellness Programs",
