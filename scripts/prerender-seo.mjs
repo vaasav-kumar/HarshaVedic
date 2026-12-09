@@ -130,7 +130,10 @@ function parseHomeFaq(seoContent) {
 }
 
 function splitObjects(content) {
-  return content.split(/\n  \{\n    slug:/).slice(1).map((p) => "slug:" + p);
+  return content
+    .split(/\n  \{\n    slug:/)
+    .slice(1)
+    .map((p) => "slug:" + p);
 }
 
 function parseServicePages(content) {
@@ -244,8 +247,7 @@ function faqHtml(faqs) {
   if (!faqs.length) return "";
   return `<section><h2>Frequently Asked Questions</h2>${faqs
     .map(
-      (f) =>
-        `<h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p>`,
+      (f) => `<h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p>`,
     )
     .join("")}</section>`;
 }
@@ -473,7 +475,9 @@ function writeRoute(relPath, html) {
 function main() {
   const templatePath = path.join(distDir, "index.html");
   if (!fs.existsSync(templatePath)) {
-    console.error("prerender-seo: dist/index.html not found. Run vite build first.");
+    console.error(
+      "prerender-seo: dist/index.html not found. Run vite build first.",
+    );
     process.exit(1);
   }
 
@@ -537,7 +541,7 @@ function main() {
   writeRoute(
     "/symptom-tracker",
     patchHtml(template, {
-      title: `Ayurveda Symptom Tracker Medavakkam | ${SITE_NAME}`,
+      title: `Ayurveda Symptom Tracker Chennai | ${SITE_NAME}`,
       description:
         "Free online Ayurveda symptom tracker in Medavakkam, Chennai. Chat your symptoms — Dr. Harsita Devi J.K. reviews and contacts you for consultation.",
       path: "/symptom-tracker",

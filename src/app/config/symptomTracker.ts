@@ -4,7 +4,7 @@ export const SYMPTOM_TRACKER_PATH = "/symptom-tracker";
 
 /** Keep ≤70 chars for SERP titles. */
 export const SYMPTOM_TRACKER_TITLE =
-  "Ayurveda Symptom Tracker Medavakkam | Harsha Vedic";
+  "Ayurveda Symptom Tracker Chennai | Harsha Vedic";
 
 /** Keep ≤155 chars for SERP snippets. */
 export const SYMPTOM_TRACKER_DESCRIPTION =
