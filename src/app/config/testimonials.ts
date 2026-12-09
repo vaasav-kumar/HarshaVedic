@@ -32,7 +32,7 @@ export const TESTIMONIALS: Testimonial[] = [
       "Recently my wife visited this clinic. Before visiting we never had faith in Ayurvedic treatment. But Dr. Harshita seems to be experienced and diagnosed the problem and provided solution. I strongly recommend to visit this clinic. More important as the medicines have no side effects",
   },
   {
-    author: "kamlesh mahadevan",
+    author: "Kamlesh Mahadevan",
     rating: 5,
     sourceLabel: "Google review",
     quote:
