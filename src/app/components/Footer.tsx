@@ -6,6 +6,8 @@ import {
   FORMATTED_ADDRESS,
   GOOGLE_MAPS_DIRECTIONS_URL,
   GOOGLE_MAPS_EMBED_URL,
+  GOOGLE_MAPS_LISTING_URL,
+  GOOGLE_REVIEW_URL,
 } from "../config/seo";
 import { SERVICE_PAGES } from "../config/servicePages";
 import { getAllBlogPosts } from "../config/blogPosts";
@@ -362,14 +364,32 @@ export function Footer() {
                     Harsha Vedic Ayurveda Clinic & Wellness Center
                   </p>
                   <p className="leading-relaxed">{FORMATTED_ADDRESS}</p>
-                  <a
-                    href={GOOGLE_MAPS_DIRECTIONS_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block mt-3 text-amber-300 hover:text-amber-200 font-medium transition"
-                  >
-                    Get Directions →
-                  </a>
+                  <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+                    <a
+                      href={GOOGLE_MAPS_LISTING_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-amber-300 hover:text-amber-200 font-medium transition"
+                    >
+                      View on Google Maps →
+                    </a>
+                    <a
+                      href={GOOGLE_MAPS_DIRECTIONS_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-amber-300 hover:text-amber-200 font-medium transition"
+                    >
+                      Get Directions →
+                    </a>
+                    <a
+                      href={GOOGLE_REVIEW_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-amber-300 hover:text-amber-200 font-medium transition"
+                    >
+                      Write a review →
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -396,7 +416,7 @@ export function Footer() {
               <span className="font-semibold text-amber-300">
                 Dr. Harsita Devi J.K.
               </span>{" "}
-              - Certified Ayurvedic Physician
+              — BAMS, DNHE · Reg. No. 2531/A
             </p>
           </div>
           <p className="text-sm mt-4 text-center text-green-300">

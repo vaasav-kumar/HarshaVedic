@@ -1,6 +1,8 @@
 import {
   BUSINESS,
+  DOCTOR_CREDENTIALS,
   FAQ_ITEMS,
+  GOOGLE_MAPS_LISTING_URL,
   SERVICES,
   SITE_NAME,
   SITE_URL,
@@ -46,6 +48,7 @@ const structuredData = {
         latitude: BUSINESS.geo.latitude,
         longitude: BUSINESS.geo.longitude,
       },
+      hasMap: GOOGLE_MAPS_LISTING_URL,
       areaServed: [
         { "@type": "Place", name: "Medavakkam, Chennai" },
         ...SURROUNDING_AREAS.map((area) => ({
@@ -59,8 +62,11 @@ const structuredData = {
         BUSINESS.social.youtube,
         BUSINESS.social.facebook,
         BUSINESS.social.linkedin,
+        GOOGLE_MAPS_LISTING_URL,
+        BUSINESS.citations.justdial,
       ],
       medicalSpecialty: "Ayurvedic medicine",
+      employee: { "@id": `${SITE_URL}/#physician` },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Ayurvedic Services",
@@ -82,11 +88,26 @@ const structuredData = {
       "@type": "Physician",
       "@id": `${SITE_URL}/#physician`,
       name: BUSINESS.doctor,
-      description:
-        "Ayurveda doctor in Medavakkam at Harsha Vedic, Chennai. In-person and online consultation.",
+      description: `${BUSINESS.doctor}, BAMS, DNHE — Ayurveda doctor in Medavakkam at Harsha Vedic. Registered with ${DOCTOR_CREDENTIALS.registrationBody} (${DOCTOR_CREDENTIALS.registrationNumber}).`,
       url: `${SITE_URL}/doctor`,
       medicalSpecialty: "Ayurvedic medicine",
       worksFor: { "@id": `${SITE_URL}/#organization` },
+      alumniOf: {
+        "@type": "EducationalOrganization",
+        name: DOCTOR_CREDENTIALS.college,
+      },
+      hasCredential: DOCTOR_CREDENTIALS.degrees.map((degree) => ({
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "degree",
+        name: degree.fullName,
+        alternateName: degree.name,
+      })),
+      identifier: {
+        "@type": "PropertyValue",
+        name: "Registration number",
+        propertyID: DOCTOR_CREDENTIALS.registrationBody,
+        value: DOCTOR_CREDENTIALS.registrationNumber,
+      },
     },
     {
       "@type": "WebSite",

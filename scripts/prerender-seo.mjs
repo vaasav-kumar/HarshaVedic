@@ -265,7 +265,8 @@ function homeBody(faqs, services) {
   <p>Harsha Vedic is a trusted Ayurvedic clinic in Medavakkam, Chennai, easily accessible from Tambaram, Pallikaranai, Velachery, and Perumbakkam. Led by ${escapeHtml(DOCTOR)}, an experienced Ayurveda doctor in Medavakkam, we offer authentic Kerala Ayurveda treatment in Chennai — Panchakarma, detox therapy, Ayurvedic treatment for joint pain, women's health care, Ayurvedic massage, Shirodhara, and personalized natural healing — in-person or through online Ayurvedic consultation.</p>
   <p>At our clinic we combine classical Ayurvedic wisdom with careful modern assessment. Every patient receives a Prakriti-based plan that addresses the root cause of imbalance rather than masking symptoms. Whether you need joint pain care, PCOS Ayurveda treatment in Chennai, metabolic and liver health, skin and hair rejuvenation, or a full programme at our Panchakarma centre in Medavakkam, our wellness centre is equipped for authentic therapies including Abhyanga, Shirodhara treatment in Medavakkam, and herbal steam.</p>
   <h2>About ${escapeHtml(DOCTOR)}</h2>
-  <p>${escapeHtml(DOCTOR)} is a certified Ayurvedic physician providing patient-centric care for families across South Chennai. Meet your <a href="/doctor">Ayurveda doctor in Medavakkam</a> for constitution-focused consultations covering digestion (Agni), lifestyle, and herbal protocols tailored to your goals. Online consultations are available for patients who cannot visit the clinic in person, with the same thoroughness as an in-clinic visit.</p>
+  <p>${escapeHtml(DOCTOR)} (BAMS, DNHE) is a registered Ayurvedic physician (Tamil Nadu Board of Indian Medicine, Reg. No. 2531/A) providing patient-centric care for families across South Chennai. She trained at Government Ayurveda Medical College and Hospital, Kottar, Nagercoil (2016–2021). Meet your <a href="/doctor">Ayurveda doctor in Medavakkam</a> for constitution-focused consultations covering digestion (Agni), lifestyle, and herbal protocols tailored to your goals. Online consultations are available for patients who cannot visit the clinic in person, with the same thoroughness as an in-clinic visit.</p>
+  <p><a href="https://www.google.com/maps?cid=1998399371317239064">View Harsha Vedic on Google Maps</a> · <a href="https://g.page/r/CRhduuajvbsbEBE/review">Write a Google review</a></p>
   <h2>Ayurvedic Treatments We Offer</h2>
   <ul>${serviceLinks}</ul>
   <h2>Visit Our Wellness Centre</h2>
@@ -280,7 +281,14 @@ function doctorBody() {
   return `
 <main id="seo-fallback">
   <h1>Ayurveda Doctor in Medavakkam, Chennai</h1>
-  <p>${escapeHtml(DOCTOR)} is the Ayurveda doctor in Medavakkam leading care at ${escapeHtml(SITE_NAME)}. Consultations focus on Prakriti (body constitution), digestion (Agni), lifestyle, and therapies suited to your goals — from Kerala Panchakarma and Ayurvedic massage to joint pain, women's wellness, and stress-related care. The clinic at ${escapeHtml(ADDRESS)} serves patients from ${escapeHtml(LOCAL_AREAS)}, and across Chennai. Online consultations are available when you cannot visit in person.</p>
+  <p>${escapeHtml(DOCTOR)} is the Ayurveda doctor in Medavakkam leading care at ${escapeHtml(SITE_NAME)}. She holds a BAMS degree from Government Ayurveda Medical College and Hospital, Kottar, Nagercoil (2016–2021), along with a DNHE, and is registered with the Tamil Nadu Board of Indian Medicine (Reg. No. 2531/A). Consultations focus on Prakriti (body constitution), digestion (Agni), lifestyle, and therapies suited to your goals — from Kerala Panchakarma and Ayurvedic massage to joint pain, women's wellness, and stress-related care. The clinic at ${escapeHtml(ADDRESS)} serves patients from ${escapeHtml(LOCAL_AREAS)}, and across Chennai. Online consultations are available when you cannot visit in person.</p>
+  <h2>Qualifications &amp; Registration</h2>
+  <ul>
+    <li>BAMS — Bachelor of Ayurvedic Medicine and Surgery (CCIM-recognised)</li>
+    <li>DNHE — Diploma in Nutrition and Health Education</li>
+    <li>College — Government Ayurveda Medical College and Hospital, Kottar, Nagercoil (2016–2021)</li>
+    <li>Registration — Tamil Nadu Board of Indian Medicine, Reg. No. 2531/A</li>
+  </ul>
   <h2>Consultation Approach</h2>
   <ul>
     <li>Detailed history and Prakriti assessment before recommending therapies</li>
@@ -307,7 +315,7 @@ function doctorBody() {
   </ul>
   <h2>Frequently Asked Questions</h2>
   <h3>Who is the Ayurveda doctor at Harsha Vedic?</h3>
-  <p>${escapeHtml(DOCTOR)} is the Ayurveda physician at Harsha Vedic in Medavakkam, Chennai. She plans consultations and therapies such as Panchakarma, Abhyanga, and Shirodhara after assessing your constitution and current concerns.</p>
+  <p>${escapeHtml(DOCTOR)} (BAMS, DNHE) is the Ayurveda physician at Harsha Vedic in Medavakkam, Chennai. She trained at Government Ayurveda Medical College and Hospital, Kottar, Nagercoil (2016–2021) and is registered with the Tamil Nadu Board of Indian Medicine (Reg. No. 2531/A). She plans consultations and therapies such as Panchakarma, Abhyanga, and Shirodhara after assessing your constitution and current concerns.</p>
   <h3>How do I book a consultation with an Ayurveda doctor in Medavakkam?</h3>
   <p>Request a consultation on this website, call +91-7904094949, or message on WhatsApp. Video consultations and in-person visits at the Medavakkam clinic are both available.</p>
   <h3>What should I bring to my first visit?</h3>

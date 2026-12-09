@@ -92,9 +92,43 @@ export const BUSINESS = {
     facebook: "https://www.facebook.com/profile.php?id=61592083238127",
     linkedin: "https://www.linkedin.com/in/dr-harsita-kamlesh-335a4b238/",
   },
+  /** Local directory / citation profiles (keep NAP matching Google). */
+  citations: {
+    justdial:
+      "https://wap.justdial.com/el?source=77&user_type=&docid=044PXX44.XX44.260827150245.N7K8&theme=light",
+  },
+} as const;
+
+/** Physician credentials shown on /doctor, About, and Physician schema. */
+export const DOCTOR_CREDENTIALS = {
+  degrees: [
+    {
+      name: "BAMS",
+      fullName: "Bachelor of Ayurvedic Medicine and Surgery",
+      note: "CCIM-recognised undergraduate Ayurveda degree",
+    },
+    {
+      name: "DNHE",
+      fullName: "Diploma in Nutrition and Health Education",
+    },
+  ],
+  college:
+    "Government Ayurveda Medical College and Hospital, Kottar, Nagercoil",
+  years: "2016–2021",
+  registrationBody: "Tamil Nadu Board of Indian Medicine",
+  registrationNumber: "2531/A",
 } as const;
 
 export const FORMATTED_ADDRESS = `${BUSINESS.address.street}, ${BUSINESS.address.city} - ${BUSINESS.address.postalCode}`;
+
+/** Stable Google Business listing (CID from GBP). Prefer this over short share links. */
+export const GOOGLE_MAPS_LISTING_URL =
+  "https://www.google.com/maps?cid=1998399371317239064";
+
+export const GOOGLE_MAPS_SHARE_URL = "https://share.google/1zzcS0B9ybZy1YMn1";
+
+export const GOOGLE_REVIEW_URL =
+  "https://g.page/r/CRhduuajvbsbEBE/review";
 
 export const GOOGLE_MAPS_EMBED_URL =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.851904383731!2d80.1872607763563!3d12.917238387393244!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d1df7440411%3A0x1bbbbda3e6ba5d18!2sHarsha%20Vedic%20Ayurveda%20Clinic%20%26%20Wellness%20Center!5e0!3m2!1sen!2sin!4v1787947168322!5m2!1sen!2sin";

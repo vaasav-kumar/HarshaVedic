@@ -1,4 +1,10 @@
-import { BUSINESS, SITE_NAME, SITE_URL } from "../config/seo";
+import {
+  BUSINESS,
+  DOCTOR_CREDENTIALS,
+  GOOGLE_MAPS_LISTING_URL,
+  SITE_NAME,
+  SITE_URL,
+} from "../config/seo";
 import { DOCTOR_PAGE, getDoctorPageUrl } from "../config/doctorPage";
 
 export function DoctorStructuredData() {
@@ -24,11 +30,28 @@ export function DoctorStructuredData() {
         description: DOCTOR_PAGE.overview,
         url: pageUrl,
         medicalSpecialty: "Ayurvedic medicine",
+        alumniOf: {
+          "@type": "EducationalOrganization",
+          name: DOCTOR_CREDENTIALS.college,
+        },
+        hasCredential: DOCTOR_CREDENTIALS.degrees.map((degree) => ({
+          "@type": "EducationalOccupationalCredential",
+          credentialCategory: "degree",
+          name: degree.fullName,
+          alternateName: degree.name,
+        })),
+        identifier: {
+          "@type": "PropertyValue",
+          name: "Registration number",
+          propertyID: DOCTOR_CREDENTIALS.registrationBody,
+          value: DOCTOR_CREDENTIALS.registrationNumber,
+        },
         worksFor: {
           "@type": ["MedicalBusiness", "MedicalClinic", "LocalBusiness"],
           name: SITE_NAME,
           url: SITE_URL,
           telephone: BUSINESS.phone,
+          hasMap: GOOGLE_MAPS_LISTING_URL,
           address: {
             "@type": "PostalAddress",
             streetAddress: BUSINESS.address.street,

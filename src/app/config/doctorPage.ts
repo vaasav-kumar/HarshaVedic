@@ -1,5 +1,6 @@
 import {
   BUSINESS,
+  DOCTOR_CREDENTIALS,
   FORMATTED_ADDRESS,
   LOCAL_AREAS,
   SITE_NAME,
@@ -11,11 +12,11 @@ export const DOCTOR_PAGE_PATH = "/doctor";
 export const DOCTOR_PAGE = {
   path: DOCTOR_PAGE_PATH,
   title: `Ayurveda Doctor in Medavakkam | ${SITE_NAME}`,
-  metaDescription: `Ayurveda doctor in Medavakkam — Dr. Harsita Devi J.K. at Harsha Vedic. Kerala Panchakarma, joint pain, PCOS & online consultation. Book today.`,
-  keywords: `Ayurveda doctor in Medavakkam, Ayurvedic doctor Medavakkam, Ayurvedic physician Chennai, Dr. Harsita Devi J.K., Ayurvedic clinic in Medavakkam, Ayurvedic consultation Medavakkam`,
+  metaDescription: `Ayurveda doctor in Medavakkam — Dr. Harsita Devi J.K., BAMS, DNHE (Reg. ${DOCTOR_CREDENTIALS.registrationNumber}). Kerala Panchakarma, joint pain, PCOS & online consultation.`,
+  keywords: `Ayurveda doctor in Medavakkam, Ayurvedic doctor Medavakkam, Ayurvedic physician Chennai, Dr. Harsita Devi J.K., BAMS, Ayurvedic clinic in Medavakkam, Ayurvedic consultation Medavakkam`,
   h1: "Ayurveda Doctor in Medavakkam, Chennai",
-  subtitle: `${BUSINESS.doctor} — Ayurveda physician at ${SITE_NAME}, offering in-person and online consultation`,
-  overview: `${BUSINESS.doctor} is the Ayurveda doctor in Medavakkam leading care at ${SITE_NAME}. Consultations focus on Prakriti (body constitution), digestion (Agni), lifestyle, and therapies suited to your goals — from Kerala Panchakarma and Ayurvedic massage to joint pain, women's wellness, and stress-related care. The clinic at ${FORMATTED_ADDRESS} serves patients from ${LOCAL_AREAS}, and across Chennai. Online consultations are available when you cannot visit in person.`,
+  subtitle: `${BUSINESS.doctor}, BAMS, DNHE — Ayurveda physician at ${SITE_NAME}, offering in-person and online consultation`,
+  overview: `${BUSINESS.doctor} is the Ayurveda doctor in Medavakkam leading care at ${SITE_NAME}. She holds a BAMS degree from ${DOCTOR_CREDENTIALS.college} (${DOCTOR_CREDENTIALS.years}), along with a DNHE, and is registered with the ${DOCTOR_CREDENTIALS.registrationBody} (Reg. No. ${DOCTOR_CREDENTIALS.registrationNumber}). Consultations focus on Prakriti (body constitution), digestion (Agni), lifestyle, and therapies suited to your goals — from Kerala Panchakarma and Ayurvedic massage to joint pain, women's wellness, and stress-related care. The clinic at ${FORMATTED_ADDRESS} serves patients from ${LOCAL_AREAS}, and across Chennai. Online consultations are available when you cannot visit in person.`,
   approach: [
     "Detailed history and Prakriti assessment before recommending therapies",
     "Plans that may include herbs, diet, Abhyanga, Shirodhara, or Panchakarma",
@@ -70,7 +71,7 @@ export const DOCTOR_PAGE = {
   faq: [
     {
       question: "Who is the Ayurveda doctor at Harsha Vedic?",
-      answer: `${BUSINESS.doctor} is the Ayurveda physician at Harsha Vedic in Medavakkam, Chennai. She plans consultations and therapies such as Panchakarma, Abhyanga, and Shirodhara after assessing your constitution and current concerns.`,
+      answer: `${BUSINESS.doctor} (BAMS, DNHE) is the Ayurveda physician at Harsha Vedic in Medavakkam, Chennai. She trained at ${DOCTOR_CREDENTIALS.college} (${DOCTOR_CREDENTIALS.years}) and is registered with the ${DOCTOR_CREDENTIALS.registrationBody} (Reg. No. ${DOCTOR_CREDENTIALS.registrationNumber}). She plans consultations and therapies such as Panchakarma, Abhyanga, and Shirodhara after assessing your constitution and current concerns.`,
     },
     {
       question: "How do I book a consultation with an Ayurveda doctor in Medavakkam?",

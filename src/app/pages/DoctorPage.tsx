@@ -1,7 +1,9 @@
 import { Link } from "react-router";
 import {
   ArrowRight,
+  Award,
   CheckCircle,
+  GraduationCap,
   MapPin,
   Phone,
   Sparkles,
@@ -27,7 +29,12 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "../components/ui/accordion";
-import { BUSINESS, FORMATTED_ADDRESS, SITE_NAME } from "../config/seo";
+import {
+  BUSINESS,
+  DOCTOR_CREDENTIALS,
+  FORMATTED_ADDRESS,
+  SITE_NAME,
+} from "../config/seo";
 import { DOCTOR_PAGE } from "../config/doctorPage";
 import Doctor from "../../assets/doctor-harsita-consultation.jpg";
 
@@ -120,13 +127,61 @@ export function DoctorPage() {
         <section className="py-12 md:py-16 bg-gradient-to-br from-green-50 to-amber-50">
           <div className="container mx-auto px-4 sm:px-6">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">
+              Qualifications & Registration
+            </h2>
+            <div className="grid sm:grid-cols-2 gap-4 max-w-4xl mx-auto">
+              <div className="bg-white p-5 rounded-xl shadow-sm flex gap-3">
+                <GraduationCap
+                  className="text-green-600 flex-shrink-0 mt-0.5"
+                  size={22}
+                />
+                <div>
+                  <p className="font-semibold text-gray-900 mb-1">Degrees</p>
+                  <ul className="text-gray-700 text-sm space-y-1">
+                    {DOCTOR_CREDENTIALS.degrees.map((degree) => (
+                      <li key={degree.name}>
+                        <span className="font-medium">{degree.name}</span> —{" "}
+                        {degree.fullName}
+                        {"note" in degree && degree.note
+                          ? ` (${degree.note})`
+                          : ""}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <div className="bg-white p-5 rounded-xl shadow-sm flex gap-3">
+                <Award
+                  className="text-green-600 flex-shrink-0 mt-0.5"
+                  size={22}
+                />
+                <div>
+                  <p className="font-semibold text-gray-900 mb-1">
+                    Education & registration
+                  </p>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    {DOCTOR_CREDENTIALS.college} ({DOCTOR_CREDENTIALS.years})
+                  </p>
+                  <p className="text-gray-700 text-sm leading-relaxed mt-2">
+                    {DOCTOR_CREDENTIALS.registrationBody} — Reg. No.{" "}
+                    {DOCTOR_CREDENTIALS.registrationNumber}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-12 md:py-16 bg-white">
+          <div className="container mx-auto px-4 sm:px-6">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">
               Consultation Approach
             </h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto">
               {DOCTOR_PAGE.approach.map((item) => (
                 <div
                   key={item}
-                  className="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm"
+                  className="flex items-start gap-3 bg-green-50/60 border border-green-100 p-4 rounded-xl shadow-sm"
                 >
                   <CheckCircle
                     className="text-green-600 flex-shrink-0 mt-0.5"
@@ -139,7 +194,7 @@ export function DoctorPage() {
           </div>
         </section>
 
-        <section className="py-12 md:py-16 bg-white">
+        <section className="py-12 md:py-16 bg-gradient-to-br from-green-50 to-amber-50">
           <div className="container mx-auto px-4 sm:px-6">
             <div className="text-center mb-10">
               <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
@@ -177,7 +232,7 @@ export function DoctorPage() {
           </div>
         </section>
 
-        <section className="py-12 md:py-16 bg-gradient-to-br from-green-50 to-amber-50">
+        <section className="py-12 md:py-16 bg-white">
           <div className="container mx-auto px-4 sm:px-6">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">
               Why Consult at {SITE_NAME}
@@ -186,7 +241,7 @@ export function DoctorPage() {
               {DOCTOR_PAGE.whyChoose.map((item) => (
                 <div
                   key={item}
-                  className="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm"
+                  className="flex items-start gap-3 bg-green-50/60 border border-green-100 p-4 rounded-xl shadow-sm"
                 >
                   <CheckCircle
                     className="text-green-600 flex-shrink-0 mt-0.5"

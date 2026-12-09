@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import Doctor from "../../assets/doctor-harsita-devi.webp";
 import { Button } from "./ui/button";
+import { DOCTOR_CREDENTIALS } from "../config/seo";
 
 export function About() {
   const features = [
@@ -97,13 +98,16 @@ export function About() {
             <p className="text-gray-600 leading-relaxed">
               Led by{" "}
               <span className="font-semibold text-green-700">
-                Dr. Harsita Devi J.K.
+                Dr. Harsita Devi J.K., BAMS, DNHE
               </span>
-              , an Ayurveda doctor in Medavakkam, we provide personalized
+              , an Ayurveda doctor in Medavakkam (Reg. No.{" "}
+              {DOCTOR_CREDENTIALS.registrationNumber},{" "}
+              {DOCTOR_CREDENTIALS.registrationBody}), we provide personalized
               treatment plans based on your unique body constitution (Prakriti).
-              Whether you visit our Medavakkam clinic or book an Ayurvedic
-              consultation online, you receive the same quality of care and
-              attention.
+              She trained at {DOCTOR_CREDENTIALS.college} (
+              {DOCTOR_CREDENTIALS.years}). Whether you visit our Medavakkam
+              clinic or book an Ayurvedic consultation online, you receive the
+              same quality of care and attention.
             </p>
             <Button
               asChild
