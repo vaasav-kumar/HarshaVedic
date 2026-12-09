@@ -121,6 +121,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       "benefits-of-panchakarma",
       "is-panchakarma-painful",
       "best-foods-after-panchakarma",
+      "ayurveda-for-sinus",
     ],
   },
   {
@@ -278,6 +279,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     relatedSlugs: ["panchakarma", "back-pain-treatment", "wellness-programs"],
     relatedBlogSlugs: [
       "ayurveda-for-migraine",
+      "ayurveda-for-sinus",
       "ayurveda-for-cervical-pain",
       "benefits-of-panchakarma",
     ],

@@ -5,6 +5,7 @@ import HerbalTreatments from "../../assets/herbal-treatments.webp";
 import TherapeuticMassages from "../../assets/therapeutic-massages.webp";
 import StressAndAnxietyRelief from "../../assets/stress-and-anxiety-relief.webp";
 import PCOSTreatment from "../../assets/pcos-treatment.webp";
+import NasyaAyurvedaTreatment from "../../assets/nasya-ayurveda-treatment.webp";
 import {
   BUSINESS,
   SITE_NAME,
@@ -584,6 +585,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
     relatedSlugs: [
+      "ayurveda-for-sinus",
       "benefits-of-panchakarma",
       "ayurveda-for-migraine",
       "home-remedies-for-acidity",
@@ -744,9 +746,98 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
     relatedSlugs: [
+      "ayurveda-for-sinus",
       "ayurveda-for-cervical-pain",
       "is-panchakarma-painful",
       "benefits-of-panchakarma",
+      "how-to-describe-symptoms-ayurveda",
+    ],
+    relatedServiceSlugs: [
+      "migraine-treatment",
+      "panchakarma",
+      "back-pain-treatment",
+      "wellness-programs",
+    ],
+  },
+  {
+    slug: "ayurveda-for-sinus",
+    title: `Ayurveda for Sinus: Nasya & Natural Care | ${SITE_NAME}`,
+    metaDescription:
+      "Ayurvedic notes on sinus congestion and chronic sinusitis: Kapha imbalance, Nasya, steam, diet, and lifestyle. General information — not a cure promise.",
+    keywords:
+      "Ayurveda for sinus, sinusitis Ayurvedic treatment, Nasya for sinus, Ayurvedic nasal drops, chronic sinus Chennai, Peenasa Ayurveda, Ayurvedic doctor Medavakkam",
+    h1: "Ayurveda for Sinus: How Congestion Is Approached",
+    excerpt:
+      "Ayurveda links many sinus complaints with Kapha congestion in the head channels. This guide covers Nasya, steam, diet, and when to see a physician.",
+    publishedAt: "2026-12-09",
+    author: BUSINESS.doctor,
+    category: "Chronic Conditions",
+    heroImage: NasyaAyurvedaTreatment,
+    sections: [
+      {
+        heading: "Sinus Complaints in Ayurveda",
+        paragraphs: [
+          "Recurring nasal block, facial pressure, post-nasal drip, and thick mucus are often described in Ayurveda as Kapha-dominant disorders of the head channels (Urdhwajatrugata), overlapping with classical ideas such as Peenasa and Pratishyaya. Cold exposure, damp weather, dairy-heavy or cold foods, irregular sleep, and unresolved Ama can worsen the pattern.",
+          "Assessment looks at whether symptoms are seasonal or year-round, associated headaches or neck stiffness, allergy history, current medicines, and Prakriti before any therapy is chosen. Response varies from person to person.",
+        ],
+      },
+      {
+        heading: "Therapies Commonly Discussed",
+        bullets: [
+          "Nasya — Medicated herbal oils or powders administered through the nostrils to clear sinus pathways; a classical therapy for head and neck Kapha congestion",
+          "Steam / Swedana — Herbal steam to the face and upper body to loosen mucus before or alongside Nasya, when the physician recommends it",
+          "Abhyanga and Shiro Abhyanga — Oil massage of the body and scalp to ease related Vata tension when headaches or neck stiffness accompany sinus issues",
+          "Herbal support — Classical formulations for Kapha clearance and digestion may be prescribed after assessment; do not self-dose strong herbs or nasal oils",
+          "Panchakarma — Selected cleansing procedures, including supervised Nasya courses, are sometimes considered for long-standing sinus patterns once digestion is stable",
+          "Diet and trigger review — Identifying cold drinks, curd at night, fried foods, and damp-weather habits that feed Kapha congestion",
+        ],
+      },
+      {
+        heading: "Lifestyle Tips That Support Sinus Care",
+        bullets: [
+          "Prefer warm, freshly cooked meals; reduce iced drinks, leftover cold food, and heavy dairy if they worsen congestion",
+          "Keep the head and neck warm in air-conditioning and during seasonal transitions",
+          "Sleep with the head slightly elevated when night-time drip or block is severe",
+          "Practice gentle Jala Neti only if a physician has taught the method and timing; stop if pain or bleeding occurs",
+          "Avoid smoking, strong chemical fumes, and dusty exposure when sinuses are flared",
+          "Maintain regular meal and sleep times — Kapha tends to settle when Agni and routine are steady",
+        ],
+      },
+      {
+        heading: "Working With Existing ENT or Allergy Care",
+        paragraphs: [
+          "Ayurvedic sinus care can often run alongside ENT, allergy, or general medical treatment. Do not stop prescribed antibiotics, steroid sprays, or antihistamines unless the prescribing doctor advises it. Share imaging reports, allergy tests, and all current medicines at the consultation so the plan stays coordinated.",
+          "Seek urgent medical care for high fever, severe facial swelling, vision changes, stiff neck, confusion, or breathing difficulty — these need emergency evaluation, not only Ayurvedic support.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Does Nasya clear sinusitis?",
+        answer:
+          "Nasya is a classical Ayurvedic therapy used for Kapha congestion in the head and sinus channels. Some people notice easier breathing or fewer flares when it is part of a fuller plan, but it is not a guaranteed cure and suitability is decided after assessment.",
+      },
+      {
+        question: "How many Nasya sessions are usually discussed?",
+        answer:
+          "A short supervised course is often reviewed after the first consultation, then adjusted based on response. The number is individual — not a fixed package that promises clearance.",
+      },
+      {
+        question: "Is sinus congestion linked to migraine or neck pain?",
+        answer:
+          "Sinus pressure can overlap with headaches, and neck tension can worsen the sense of facial fullness. When patterns overlap, therapies such as Nasya or local oil treatments may be considered together after examination.",
+      },
+      {
+        question: "Can I use over-the-counter nasal oils at home?",
+        answer:
+          "Home steam and simple warm fluids may help mild congestion for some people. Strong medicated Nasya oils should be used only under physician guidance, especially if you have polyps, recent surgery, frequent nosebleeds, or pregnancy.",
+      },
+    ],
+    relatedSlugs: [
+      "ayurveda-for-migraine",
+      "ayurveda-for-cervical-pain",
+      "benefits-of-panchakarma",
+      "is-panchakarma-painful",
       "how-to-describe-symptoms-ayurveda",
     ],
     relatedServiceSlugs: [
@@ -846,6 +937,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
     relatedSlugs: [
+      "ayurveda-for-sinus",
       "ayurveda-for-migraine",
       "ayurveda-for-pcos",
       "home-remedies-for-acidity",
