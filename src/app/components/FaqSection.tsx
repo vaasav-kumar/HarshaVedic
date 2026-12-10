@@ -6,6 +6,7 @@ import {
   AccordionTrigger,
 } from "./ui/accordion";
 import { FAQ_ITEMS } from "../config/seo";
+import { LeafDoctorDoodle } from "./LeafDoctorDoodle";
 
 export function FaqSection() {
   return (
@@ -14,8 +15,18 @@ export function FaqSection() {
       className="py-12 sm:py-16 md:py-20 bg-white relative overflow-hidden"
       aria-labelledby="faq-heading"
     >
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="text-center mb-10 md:mb-14">
+      <div className="hidden md:block absolute top-16 left-4 lg:left-12 opacity-80 pointer-events-none">
+        <LeafDoctorDoodle
+          character="vata"
+          float
+          className="w-20 lg:w-28 -rotate-12"
+        />
+      </div>
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
+        <div className="text-center mb-10 md:mb-14 relative">
+          <div className="hidden sm:block absolute -top-2 right-0 md:right-4 lg:right-24">
+            <LeafDoctorDoodle character="bottle" className="w-16 md:w-20" />
+          </div>
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-100 text-green-800 rounded-full text-sm mb-4 shadow-md">
             <HelpCircle size={16} className="text-green-600" />
             <span className="font-semibold">Common Questions</span>

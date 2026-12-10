@@ -1,9 +1,7 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import {
-  Bot,
   HelpCircle,
-  Leaf,
   Loader2,
   Send,
   Sparkles,
@@ -16,6 +14,7 @@ import { FloatingCTA } from "../components/FloatingCTA";
 import { SeoHead } from "../components/SeoHead";
 import { ConfirmationAlert } from "../components/ConfirmationAlert";
 import { SymptomTrackerStructuredData } from "../components/SymptomTrackerStructuredData";
+import { LeafDoctorDoodle } from "../components/LeafDoctorDoodle";
 import { Button } from "../components/ui/button";
 import {
   Accordion,
@@ -252,6 +251,13 @@ export function SymptomTrackerPage() {
           <div className="absolute inset-0 bg-gradient-to-br from-green-50 via-amber-50 to-green-100" />
           <div className="absolute top-20 right-10 w-64 h-64 bg-green-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30" />
           <div className="absolute bottom-0 left-10 w-64 h-64 bg-amber-200 rounded-full mix-blend-multiply filter blur-3xl opacity-25" />
+          <div className="hidden md:block absolute top-28 right-8 lg:right-20 opacity-90 pointer-events-none z-[1]">
+            <LeafDoctorDoodle
+              character="vata"
+              float
+              className="w-28 lg:w-36"
+            />
+          </div>
           <div className="container mx-auto px-4 sm:px-6 relative z-10">
             <nav aria-label="Breadcrumb" className="mb-4">
               <ol className="flex items-center gap-2 text-sm text-gray-600">
@@ -286,8 +292,12 @@ export function SymptomTrackerPage() {
             <div className="max-w-2xl mx-auto">
               <div className="rounded-3xl border border-green-100 bg-white/90 backdrop-blur-sm shadow-xl overflow-hidden flex flex-col min-h-[560px] max-h-[min(78vh,720px)]">
                 <div className="flex items-center gap-3 px-4 sm:px-5 py-4 border-b border-green-100 bg-gradient-to-r from-green-700 to-green-800 text-white">
-                  <div className="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center">
-                    <Bot size={22} />
+                  <div className="w-10 h-10 rounded-2xl bg-white overflow-hidden flex items-center justify-center shrink-0">
+                    <LeafDoctorDoodle
+                      character="leaf-doctor"
+                      className="w-10 h-10"
+                      alt=""
+                    />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold leading-tight">
@@ -319,8 +329,12 @@ export function SymptomTrackerPage() {
                       className={`flex gap-2.5 ${msg.role === "user" ? "justify-end" : "justify-start"}`}
                     >
                       {msg.role === "assistant" && (
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-green-600 to-green-700 flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
-                          <Leaf size={14} className="text-white" />
+                        <div className="w-8 h-8 rounded-full bg-white overflow-hidden flex items-center justify-center shrink-0 mt-0.5 shadow-sm border border-green-100">
+                          <LeafDoctorDoodle
+                            character="leaf-doctor"
+                            className="w-7 h-7"
+                            alt=""
+                          />
                         </div>
                       )}
                       <div
@@ -342,8 +356,12 @@ export function SymptomTrackerPage() {
 
                   {isTyping && (
                     <div className="flex gap-2.5 items-center">
-                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-green-600 to-green-700 flex items-center justify-center shrink-0">
-                        <Leaf size={14} className="text-white" />
+                      <div className="w-8 h-8 rounded-full bg-white overflow-hidden flex items-center justify-center shrink-0 border border-green-100">
+                        <LeafDoctorDoodle
+                          character="leaf-doctor"
+                          className="w-7 h-7"
+                          alt=""
+                        />
                       </div>
                       <div className="bg-white border border-green-100 rounded-2xl rounded-bl-md px-4 py-3 shadow-sm flex gap-1.5">
                         <span className="w-2 h-2 rounded-full bg-green-500 animate-bounce" />

@@ -13,6 +13,7 @@ import { Textarea } from "./ui/textarea";
 import { Label } from "./ui/label";
 import { ConfirmationAlert } from "./ConfirmationAlert";
 import { TiltCard } from "./TiltCard";
+import { LeafDoctorDoodle } from "./LeafDoctorDoodle";
 
 type AlertState = {
   open: boolean;
@@ -167,6 +168,20 @@ export function OnlineConsultation() {
         ></div>
         <div className="absolute top-20 right-10 w-72 h-72 bg-green-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
         <div className="absolute bottom-20 left-10 w-72 h-72 bg-amber-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div className="hidden md:block absolute top-28 right-6 lg:right-16 opacity-90 pointer-events-none z-[1]">
+          <LeafDoctorDoodle
+            character="leaf-doctor"
+            float
+            className="w-28 lg:w-36"
+          />
+        </div>
+        <div className="hidden lg:block absolute bottom-16 left-8 opacity-80 pointer-events-none z-[1]">
+          <LeafDoctorDoodle
+            character="bottle"
+            float
+            className="w-24 rotate-6 animation-delay-2000"
+          />
+        </div>
 
         <div className="container mx-auto px-4 sm:px-6 relative z-10">
           <div className="text-center mb-10 md:mb-16">

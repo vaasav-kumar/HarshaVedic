@@ -1,41 +1,44 @@
-import { ImageWithFallback } from "./figma/ImageWithFallback";
 import {
   ClipboardList,
-  Wind,
-  Flame,
-  Droplet,
   CheckCircle,
   ExternalLink,
   Sparkles,
 } from "lucide-react";
 import { Card, CardContent } from "./ui/card";
 import { Button } from "./ui/button";
+import {
+  LeafDoctorDoodle,
+  type DoodleCharacter,
+} from "./LeafDoctorDoodle";
 
 export function PrakritiAssessment() {
-  const doshas = [
+  const doshas: {
+    name: string;
+    element: string;
+    description: string;
+    bgColor: string;
+    doodle: DoodleCharacter;
+  }[] = [
     {
-      icon: Wind,
       name: "Vata",
       element: "Air & Space",
       description: "Movement, creativity, and flexibility",
-      color: "from-blue-500 to-cyan-600",
       bgColor: "bg-blue-50",
+      doodle: "vata",
     },
     {
-      icon: Flame,
       name: "Pitta",
       element: "Fire & Water",
       description: "Transformation, intelligence, and metabolism",
-      color: "from-orange-500 to-red-600",
       bgColor: "bg-orange-50",
+      doodle: "bottle",
     },
     {
-      icon: Droplet,
       name: "Kapha",
       element: "Earth & Water",
       description: "Structure, stability, and nourishment",
-      color: "from-green-500 to-emerald-600",
       bgColor: "bg-green-50",
+      doodle: "kapha",
     },
   ];
 
@@ -64,6 +67,13 @@ export function PrakritiAssessment() {
       {/* Decorative elements */}
       <div className="absolute top-20 right-10 w-72 h-72 bg-amber-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
       <div className="absolute bottom-20 left-10 w-72 h-72 bg-green-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+      <div className="hidden md:block absolute top-24 right-6 lg:right-16 opacity-80 pointer-events-none z-[1]">
+        <LeafDoctorDoodle
+          character="kapha"
+          float
+          className="w-24 lg:w-32"
+        />
+      </div>
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="text-center mb-10 md:mb-16">
@@ -128,12 +138,14 @@ export function PrakritiAssessment() {
                 >
                   <CardContent className="py-4 px-5">
                     <div className="flex items-center gap-4">
-                      <div
-                        className={`w-12 h-12 bg-gradient-to-r ${dosha.color} rounded-2xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform`}
-                      >
-                        <dosha.icon className="text-white" size={24} />
+                      <div className="w-14 h-14 shrink-0 flex items-center justify-center">
+                        <LeafDoctorDoodle
+                          character={dosha.doodle}
+                          className="w-14 h-14"
+                          alt=""
+                        />
                       </div>
-                      <div className="flex-1">
+                      <div className="flex-1 min-w-0">
                         <h4 className="font-body-heading font-bold text-gray-900 text-lg">
                           {dosha.name} Dosha
                         </h4>
@@ -228,7 +240,7 @@ export function PrakritiAssessment() {
               <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-cyan-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-md">
                 <span className="text-2xl">📋</span>
               </div>
-              <h4 className="font-bold text-gray-900 mb-2">
+              <h4 className="font-body-heading font-bold text-gray-900 mb-2">
                 Comprehensive Questions
               </h4>
               <p className="text-sm text-gray-600">
@@ -243,7 +255,7 @@ export function PrakritiAssessment() {
               <div className="w-12 h-12 bg-gradient-to-r from-amber-500 to-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-md">
                 <span className="text-2xl">🎯</span>
               </div>
-              <h4 className="font-bold text-gray-900 mb-2">
+              <h4 className="font-body-heading font-bold text-gray-900 mb-2">
                 Accurate Analysis
               </h4>
               <p className="text-sm text-gray-600">
@@ -258,7 +270,9 @@ export function PrakritiAssessment() {
               <div className="w-12 h-12 bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-md">
                 <span className="text-2xl">💚</span>
               </div>
-              <h4 className="font-bold text-gray-900 mb-2">Expert Review</h4>
+              <h4 className="font-body-heading font-bold text-gray-900 mb-2">
+                Expert Review
+              </h4>
               <p className="text-sm text-gray-600">
                 Dr. Harsita Devi J.K. will review your assessment and provide
                 personalized guidance

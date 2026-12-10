@@ -2,6 +2,7 @@ import { ExternalLink, Quote, Star } from "lucide-react";
 import { Button } from "./ui/button";
 import { GOOGLE_MAPS_LISTING_URL, GOOGLE_REVIEW_URL } from "../config/seo";
 import { TESTIMONIALS } from "../config/testimonials";
+import { LeafDoctorDoodle } from "./LeafDoctorDoodle";
 
 function Stars({ rating = 5 }: { rating?: number }) {
   return (
@@ -30,8 +31,18 @@ export function Testimonials() {
       className="py-12 sm:py-16 md:py-20 bg-gradient-to-br from-green-50 via-white to-amber-50 relative overflow-hidden"
       aria-labelledby="testimonials-heading"
     >
+      <div className="hidden md:block absolute bottom-10 right-6 lg:right-14 opacity-80 pointer-events-none">
+        <LeafDoctorDoodle
+          character="kapha"
+          float
+          className="w-24 lg:w-28 rotate-3"
+        />
+      </div>
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <div className="text-center mb-10 md:mb-14">
+        <div className="text-center mb-10 md:mb-14 relative">
+          <div className="hidden sm:block absolute -top-4 left-0 md:left-8 lg:left-24">
+            <LeafDoctorDoodle character="vata" className="w-16 md:w-20" />
+          </div>
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-100 text-green-800 rounded-full text-sm mb-4 shadow-md">
             <Quote size={16} className="text-green-600" />
             <span className="font-semibold">Patient Feedback</span>

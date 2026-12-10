@@ -10,6 +10,7 @@ import {
 import { Button } from "./ui/button";
 import { DOCTOR_CREDENTIALS } from "../config/seo";
 import { DoctorIdCard } from "./DoctorIdCard";
+import { LeafDoctorDoodle } from "./LeafDoctorDoodle";
 
 export function About() {
   const features = [
@@ -60,6 +61,13 @@ export function About() {
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
           <div className="relative flex justify-center md:justify-start">
             <DoctorIdCard />
+            <div className="hidden sm:block absolute -bottom-4 -right-2 md:-right-6 lg:-right-10 z-20">
+              <LeafDoctorDoodle
+                character="bottle"
+                float
+                className="w-20 md:w-24"
+              />
+            </div>
           </div>
 
           <div className="space-y-6">

@@ -30,7 +30,7 @@ export function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10 mb-10 md:mb-12">
           <div>
             <div className="flex items-center gap-3 mb-4 group">
-              <div className="w-14 h-14 bg-white/10 backdrop-blur-sm rounded-2xl p-2 flex items-center justify-center shadow-xl transform group-hover:rotate-6 transition-transform border border-white/20">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 bg-white/10 backdrop-blur-sm rounded-2xl p-1.5 flex items-center justify-center shadow-xl transform group-hover:rotate-6 transition-transform border border-white/20 shrink-0">
                 <img
                   src={logoIcon}
                   alt="Harsha Vedic Logo"

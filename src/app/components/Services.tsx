@@ -17,6 +17,7 @@ import {
   CardTitle,
 } from "./ui/card";
 import { TiltCard } from "./TiltCard";
+import { LeafDoctorDoodle } from "./LeafDoctorDoodle";
 import PanchakarmaDetox from "../../assets/panchakarma-detox.webp";
 import HerbalTreatments from "../../assets/herbal-treatments.webp";
 import TherapeuticMassages from "../../assets/therapeutic-massages.webp";
@@ -100,9 +101,19 @@ export function Services() {
           backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 30-30 30L0 30 30 0z' fill='%2316a34a' fill-opacity='0.4' fill-rule='evenodd'/%3E%3C/svg%3E")`,
         }}
       ></div>
+      <div className="hidden md:block absolute bottom-10 left-4 lg:left-10 opacity-80 pointer-events-none z-[1]">
+        <LeafDoctorDoodle
+          character="bottle"
+          float
+          className="w-24 lg:w-32 rotate-6"
+        />
+      </div>
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <div className="text-center mb-10 md:mb-16">
+        <div className="text-center mb-10 md:mb-16 relative">
+          <div className="hidden sm:block absolute -top-4 right-0 md:right-8 lg:right-20 opacity-90">
+            <LeafDoctorDoodle character="kapha" className="w-16 md:w-20" />
+          </div>
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-100 text-green-800 rounded-full text-sm mb-4 shadow-md">
             <Sparkles size={16} className="text-green-600" />
             <span className="font-semibold">Our Services</span>

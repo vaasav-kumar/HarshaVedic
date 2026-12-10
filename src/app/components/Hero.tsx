@@ -1,6 +1,7 @@
 import { Button } from "./ui/button";
-import { ArrowRight, Star, Leaf } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import PanchakarmaGif from "../../assets/doctor-patient-panchakarma-conversation.gif";
+import { LeafDoctorDoodle } from "./LeafDoctorDoodle";
 
 export function Hero() {
   const scrollToConsultation = () => {
@@ -21,12 +22,20 @@ export function Hero() {
       <div className="absolute top-40 left-10 w-40 h-40 md:w-72 md:h-72 bg-amber-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
       <div className="absolute -bottom-8 right-1/4 w-40 h-40 md:w-72 md:h-72 bg-green-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
 
-      {/* Floating leaf decorations - hidden on small screens to reduce clutter */}
-      <div className="hidden md:block absolute top-32 left-20 opacity-20 animate-float">
-        <Leaf className="text-green-600 w-16 h-16 rotate-45" />
+      {/* Floating doodle mascots */}
+      <div className="hidden md:block absolute top-28 left-8 lg:left-16 opacity-80 pointer-events-none">
+        <LeafDoctorDoodle
+          character="vata"
+          float
+          className="w-20 lg:w-28 -rotate-6"
+        />
       </div>
-      <div className="hidden md:block absolute bottom-32 right-32 opacity-20 animate-float animation-delay-2000">
-        <Leaf className="text-green-600 w-20 h-20 -rotate-12" />
+      <div className="hidden lg:block absolute bottom-24 right-8 opacity-80 pointer-events-none">
+        <LeafDoctorDoodle
+          character="kapha"
+          float
+          className="w-24 animation-delay-2000"
+        />
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
@@ -121,10 +130,14 @@ export function Hero() {
                   className="w-full h-auto block"
                 />
               </div>
-              <div className="mt-5 bg-gradient-to-br from-white to-green-50 p-4 sm:p-5 rounded-2xl sm:rounded-3xl shadow-xl border border-green-100">
+              <div className="mt-5 bg-gradient-to-br from-white to-green-50 p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-green-100">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 sm:w-14 sm:h-14 bg-gradient-to-br from-green-600 to-green-700 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-lg shrink-0">
-                    <span className="text-2xl sm:text-3xl">🌿</span>
+                  <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl overflow-hidden bg-white shrink-0 flex items-center justify-center">
+                    <LeafDoctorDoodle
+                      character="leaf-doctor"
+                      className="w-10 h-10 sm:w-12 sm:h-12"
+                      alt=""
+                    />
                   </div>
                   <div className="min-w-0">
                     <div className="font-bold text-gray-900 text-sm sm:text-base">
