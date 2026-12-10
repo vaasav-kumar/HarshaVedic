@@ -96,6 +96,8 @@ export const BUSINESS = {
   citations: {
     justdial:
       "https://wap.justdial.com/el?source=77&user_type=&docid=044PXX44.XX44.260827150245.N7K8&theme=light",
+    practo:
+      "https://www.practo.com/chennai/clinic/harsha-vedic-ayurveda-clinic-and-wellness-center-medavakkam",
   },
 } as const;
 

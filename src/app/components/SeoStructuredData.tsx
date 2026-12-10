@@ -64,6 +64,7 @@ const structuredData = {
         BUSINESS.social.linkedin,
         GOOGLE_MAPS_LISTING_URL,
         BUSINESS.citations.justdial,
+        BUSINESS.citations.practo,
       ],
       medicalSpecialty: "Ayurvedic medicine",
       employee: { "@id": `${SITE_URL}/#physician` },
