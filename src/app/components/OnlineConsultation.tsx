@@ -210,7 +210,7 @@ export function OnlineConsultation() {
                         >
                           <benefit.icon className="text-white" size={24} />
                         </div>
-                        <h4 className="font-semibold text-gray-900 mb-2">
+                        <h4 className="font-body-heading font-semibold text-gray-900 mb-2">
                           {benefit.title}
                         </h4>
                         <p className="text-gray-600 text-sm leading-relaxed">
@@ -224,7 +224,7 @@ export function OnlineConsultation() {
 
               <Card className="border-0 shadow-xl bg-gradient-to-br from-green-50 to-amber-50">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <CardTitle className="font-body-heading flex items-center gap-2">
                     <span className="w-8 h-8 bg-gradient-to-r from-green-600 to-green-700 rounded-full flex items-center justify-center">
                       <CheckCircle className="text-white" size={16} />
                     </span>
@@ -259,7 +259,7 @@ export function OnlineConsultation() {
                         {item.step}
                       </div>
                       <div className="flex-1">
-                        <p className="font-semibold text-gray-900">
+                        <p className="font-body-heading font-semibold text-gray-900">
                           {item.title}
                         </p>
                         <p className="text-sm text-gray-600 mt-1">
@@ -282,7 +282,7 @@ export function OnlineConsultation() {
                   }}
                 ></div>
                 <CardHeader className="relative text-white">
-                  <CardTitle className="text-2xl">
+                  <CardTitle className="font-body-heading text-2xl">
                     Book Your Consultation
                   </CardTitle>
                   <CardDescription className="text-green-50">

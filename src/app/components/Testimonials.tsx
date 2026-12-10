@@ -63,7 +63,9 @@ export function Testimonials() {
                   “{item.quote}”
                 </blockquote>
                 <figcaption>
-                  <p className="font-semibold text-gray-900">{item.author}</p>
+                  <p className="font-body-heading font-semibold text-gray-900">
+                    {item.author}
+                  </p>
                   <p className="text-sm text-gray-500">
                     {item.sourceLabel ?? "Google review"}
                   </p>

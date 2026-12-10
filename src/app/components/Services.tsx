@@ -152,7 +152,7 @@ export function Services() {
                   </div>
                 </div>
                 <CardHeader className="px-4 pt-3 pb-1">
-                  <CardTitle className="text-xl group-hover:text-green-700 transition-colors">
+                  <CardTitle className="font-body-heading text-xl group-hover:text-green-700 transition-colors">
                     {service.title}
                   </CardTitle>
                 </CardHeader>
@@ -207,7 +207,7 @@ export function Services() {
                 className="group flex items-center justify-between bg-white p-5 rounded-xl shadow-sm hover:shadow-lg transition-all border border-green-100 hover:border-green-300"
               >
                 <div className="min-w-0 pr-3">
-                  <h4 className="font-semibold text-gray-900 group-hover:text-green-700 transition-colors">
+                  <h4 className="font-body-heading font-semibold text-gray-900 group-hover:text-green-700 transition-colors">
                     {page.h1
                       .replace(" in Chennai", "")
                       .replace(" in Medavakkam, Chennai", "")}

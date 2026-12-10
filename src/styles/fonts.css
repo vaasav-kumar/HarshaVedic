@@ -1,0 +1,75 @@
+/**
+ * Harsha Vedic — Font design tokens
+ *
+ * Roles
+ * -----
+ * Main heading  → Eagle Lake        (brand / hero — use .font-heading)
+ * Sub heading   → Kaushan Script    (h1–h4 sitewide — .font-subheading)
+ * Body (default)→ Merriweather      (html/body sitewide — .font-body)
+ * Body heading  → Titillium Web     (card/box titles — .font-body-heading)
+ * Minimal text  → Lugrasimo         (accents — .font-minimal)
+ *
+ * Usage
+ * -----
+ * Tailwind:  font-heading | font-subheading | font-body | font-body-heading | font-minimal
+ *
+ * Fonts are loaded via <link> in index.html (not @import — Vite/Tailwind
+ * drops external CSS imports during bundling).
+ */
+
+:root {
+  --font-family-heading: "Eagle Lake", cursive;
+  --font-family-subheading: "Kaushan Script", cursive;
+  --font-family-body: "Merriweather", Georgia, "Times New Roman", serif;
+  --font-family-body-heading: "Titillium Web", system-ui, sans-serif;
+  --font-family-minimal: "Lugrasimo", cursive;
+}
+
+@theme inline {
+  --font-subheading: var(--font-family-subheading);
+  --font-body: var(--font-family-body);
+  --font-sans: var(--font-family-body);
+  --font-serif: var(--font-family-body);
+  --default-font-family: var(--font-family-body);
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-family-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-family-subheading);
+  }
+}
+
+/* Custom @utility so extra properties are not overwritten by Tailwind's
+   auto-generated font-* family-only utilities. */
+@utility font-heading {
+  font-family: var(--font-family-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+@utility font-subheading {
+  font-family: var(--font-family-subheading);
+}
+
+@utility font-body {
+  font-family: var(--font-family-body);
+}
+
+@utility font-body-heading {
+  font-family: var(--font-family-body-heading);
+  font-weight: 700;
+}
+
+@utility font-minimal {
+  font-family: var(--font-family-minimal);
+  font-style: normal;
+  line-height: 1.75;
+}

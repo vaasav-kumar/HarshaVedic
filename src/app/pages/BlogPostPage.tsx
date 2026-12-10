@@ -4,6 +4,7 @@ import {
   Calendar,
   CheckCircle,
   Clock,
+  HelpCircle,
   Phone,
   User,
 } from "lucide-react";
@@ -23,11 +24,12 @@ import {
   AccordionTrigger,
 } from "../components/ui/accordion";
 import {
+  getAllBlogPosts,
   getBlogPost,
   getReadingTimeMinutes,
   type BlogPost,
 } from "../config/blogPosts";
-import { getServicePage } from "../config/servicePages";
+import { getServicePage, SERVICE_PAGES } from "../config/servicePages";
 import { BUSINESS } from "../config/seo";
 
 type BlogPostPageProps = {
@@ -47,7 +49,7 @@ function ArticleBody({ post }: { post: BlogPost }) {
     <div className="space-y-10">
       {post.sections.map((section, i) => (
         <section key={i}>
-          <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
+          <h2 className="font-body-heading text-xl md:text-2xl font-bold text-gray-900 mb-4">
             {section.heading}
           </h2>
           {section.paragraphs?.map((paragraph, j) => (
@@ -97,13 +99,27 @@ export function BlogPostPageView({ slug }: BlogPostPageProps) {
     );
   }
 
-  const relatedPosts = post.relatedSlugs
+  const postsFromConfig = post.relatedSlugs
     .map((s) => getBlogPost(s))
     .filter(Boolean);
+  const relatedPosts = [
+    ...postsFromConfig,
+    ...getAllBlogPosts().filter(
+      (p) =>
+        p.slug !== post.slug &&
+        !postsFromConfig.some((r) => r?.slug === p.slug),
+    ),
+  ].slice(0, 4);
 
-  const relatedServices = post.relatedServiceSlugs
+  const servicesFromConfig = post.relatedServiceSlugs
     .map((s) => getServicePage(s))
     .filter(Boolean);
+  const relatedServices = [
+    ...servicesFromConfig,
+    ...SERVICE_PAGES.filter(
+      (s) => !servicesFromConfig.some((r) => r?.slug === s.slug),
+    ),
+  ].slice(0, 3);
 
   return (
     <div className="min-h-screen bg-white overflow-x-hidden">
@@ -187,7 +203,7 @@ export function BlogPostPageView({ slug }: BlogPostPageProps) {
         <section className="py-8 md:py-12 bg-gradient-to-br from-green-50 to-amber-50">
           <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
             <div className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-green-100 text-center">
-              <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-3">
+              <h2 className="font-body-heading text-xl md:text-2xl font-bold text-gray-900 mb-3">
                 Need Personalized Ayurvedic Care?
               </h2>
               <p className="text-gray-600 mb-6 leading-relaxed">
@@ -233,89 +249,113 @@ export function BlogPostPageView({ slug }: BlogPostPageProps) {
         </section>
 
         {post.faq.length > 0 && (
-          <section className="py-12 md:py-16 bg-white">
-            <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">
-                Frequently Asked Questions
-              </h2>
-              <Accordion type="single" collapsible className="w-full">
-                {post.faq.map((item, i) => (
-                  <AccordionItem key={i} value={`faq-${i}`}>
-                    <AccordionTrigger className="text-left text-gray-900">
-                      {item.question}
-                    </AccordionTrigger>
-                    <AccordionContent className="text-gray-600 leading-relaxed">
-                      {item.answer}
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
+          <section
+            className="py-12 sm:py-16 md:py-20 bg-white relative overflow-hidden"
+            aria-labelledby="blog-faq-heading"
+          >
+            <div className="container mx-auto px-4 sm:px-6">
+              <div className="text-center mb-10 md:mb-14">
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-100 text-green-800 rounded-full text-sm mb-4 shadow-md">
+                  <HelpCircle size={16} className="text-green-600" />
+                  <span className="font-semibold">Common Questions</span>
+                </div>
+                <h2
+                  id="blog-faq-heading"
+                  className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4"
+                >
+                  Frequently Asked{" "}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-green-800">
+                    Questions
+                  </span>
+                </h2>
+              </div>
+
+              <div className="max-w-3xl mx-auto">
+                <Accordion type="single" collapsible className="space-y-3">
+                  {post.faq.map((item, i) => (
+                    <AccordionItem
+                      key={i}
+                      value={`faq-${i}`}
+                      className="border border-green-100 rounded-2xl px-5 bg-green-50/30 shadow-sm"
+                    >
+                      <AccordionTrigger className="text-left font-semibold text-gray-900 hover:text-green-700 hover:no-underline py-5">
+                        {item.question}
+                      </AccordionTrigger>
+                      <AccordionContent className="text-gray-600 leading-relaxed pb-5">
+                        {item.answer}
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </div>
             </div>
           </section>
         )}
 
-        {relatedPosts.length > 0 && (
+        {(relatedPosts.length > 0 || relatedServices.length > 0) && (
           <section className="py-12 md:py-16 bg-gradient-to-br from-white via-green-50 to-amber-50">
-            <div className="container mx-auto px-4 sm:px-6">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">
-                Related Articles
-              </h2>
-              <div className="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
-                {relatedPosts.map(
-                  (related) =>
-                    related && (
-                      <Link
-                        key={related.slug}
-                        to={`/blog/${related.slug}`}
-                        className="group bg-white p-5 rounded-xl shadow-sm hover:shadow-lg transition-all border border-green-100 hover:border-green-300"
-                      >
-                        <Badge
-                          variant="outline"
-                          className="text-green-700 border-green-300 mb-2"
-                        >
-                          {related.category}
-                        </Badge>
-                        <h3 className="font-semibold text-gray-900 group-hover:text-green-700 transition-colors">
-                          {related.h1}
-                        </h3>
-                        <p className="text-sm text-gray-500 mt-2 line-clamp-2">
-                          {related.excerpt}
-                        </p>
-                      </Link>
-                    ),
-                )}
-              </div>
-            </div>
-          </section>
-        )}
+            <div className="container mx-auto px-4 sm:px-6 space-y-14 md:space-y-16">
+              {relatedPosts.length > 0 && (
+                <div>
+                  <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">
+                    Related Articles
+                  </h2>
+                  <div className="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
+                    {relatedPosts.map(
+                      (related) =>
+                        related && (
+                          <Link
+                            key={related.slug}
+                            to={`/blog/${related.slug}`}
+                            className="group bg-white p-5 rounded-xl shadow-sm hover:shadow-lg transition-all border border-green-100 hover:border-green-300"
+                          >
+                            <Badge
+                              variant="outline"
+                              className="text-green-700 border-green-300 mb-2"
+                            >
+                              {related.category}
+                            </Badge>
+                            <h3 className="font-body-heading font-semibold text-gray-900 group-hover:text-green-700 transition-colors">
+                              {related.h1}
+                            </h3>
+                            <p className="text-sm text-gray-500 mt-2 line-clamp-2">
+                              {related.excerpt}
+                            </p>
+                          </Link>
+                        ),
+                    )}
+                  </div>
+                </div>
+              )}
 
-        {relatedServices.length > 0 && (
-          <section className="py-12 md:py-16 bg-white">
-            <div className="container mx-auto px-4 sm:px-6">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">
-                Related Treatments at Harsha Vedic
-              </h2>
-              <div className="grid sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
-                {relatedServices.map(
-                  (service) =>
-                    service && (
-                      <Link
-                        key={service.slug}
-                        to={`/${service.slug}`}
-                        className="group bg-gradient-to-br from-green-50 to-amber-50 p-5 rounded-xl shadow-sm hover:shadow-lg transition-all border border-green-100 hover:border-green-300"
-                      >
-                        <h3 className="font-semibold text-gray-900 group-hover:text-green-700 transition-colors">
-                          {service.h1
-                            .replace(" in Chennai", "")
-                            .replace(" in Medavakkam, Chennai", "")}
-                        </h3>
-                        <p className="text-sm text-gray-500 mt-2 line-clamp-2">
-                          {service.subtitle}
-                        </p>
-                      </Link>
-                    ),
-                )}
-              </div>
+              {relatedServices.length > 0 && (
+                <div>
+                  <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">
+                    Related Treatments at Harsha Vedic
+                  </h2>
+                  <div className="grid sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+                    {relatedServices.map(
+                      (service) =>
+                        service && (
+                          <Link
+                            key={service.slug}
+                            to={`/${service.slug}`}
+                            className="group bg-white p-5 rounded-xl shadow-sm hover:shadow-lg transition-all border border-green-100 hover:border-green-300"
+                          >
+                            <h3 className="font-body-heading font-semibold text-gray-900 group-hover:text-green-700 transition-colors">
+                              {service.h1
+                                .replace(" in Chennai", "")
+                                .replace(" in Medavakkam, Chennai", "")}
+                            </h3>
+                            <p className="text-sm text-gray-500 mt-2 line-clamp-2">
+                              {service.subtitle}
+                            </p>
+                          </Link>
+                        ),
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
           </section>
         )}

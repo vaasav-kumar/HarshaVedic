@@ -94,7 +94,7 @@ export function PrakritiAssessment() {
                     <Sparkles className="text-white" size={28} />
                   </div>
                   <div>
-                    <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                    <h3 className="font-body-heading text-2xl font-bold text-gray-900 mb-2">
                       What is Prakriti?
                     </h3>
                     <p className="text-gray-600 leading-relaxed">
@@ -134,7 +134,7 @@ export function PrakritiAssessment() {
                         <dosha.icon className="text-white" size={24} />
                       </div>
                       <div className="flex-1">
-                        <h4 className="font-bold text-gray-900 text-lg">
+                        <h4 className="font-body-heading font-bold text-gray-900 text-lg">
                           {dosha.name} Dosha
                         </h4>
                         <p className="text-sm text-gray-600">
@@ -163,7 +163,7 @@ export function PrakritiAssessment() {
                   <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-3xl flex items-center justify-center mb-6 shadow-xl">
                     <ClipboardList className="text-white" size={32} />
                   </div>
-                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-4">
+                  <h3 className="font-body-heading text-xl sm:text-2xl md:text-3xl font-bold text-white mb-4">
                     Take Your Prakriti Assessment
                   </h3>
                   <p className="text-green-50 mb-6 leading-relaxed">

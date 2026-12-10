@@ -108,7 +108,7 @@ export function TreatmentsIndexPage() {
                   </Link>
                   <div className="flex flex-col flex-1 p-5 md:p-6">
                     <Link to={`/${page.slug}`}>
-                      <h2 className="text-lg font-bold text-gray-900 group-hover:text-green-700 transition-colors leading-snug mb-2">
+                      <h2 className="font-body-heading text-lg font-bold text-gray-900 group-hover:text-green-700 transition-colors leading-snug mb-2">
                         {page.h1}
                       </h2>
                     </Link>

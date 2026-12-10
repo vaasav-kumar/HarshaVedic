@@ -119,7 +119,7 @@ export function About() {
                     >
                       <feature.icon className="text-white" size={24} />
                     </div>
-                    <h3 className="font-semibold text-gray-900 mb-2">
+                    <h3 className="font-body-heading font-semibold text-gray-900 mb-2">
                       {feature.title}
                     </h3>
                     <p className="text-sm text-gray-600">

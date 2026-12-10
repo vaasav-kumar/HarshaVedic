@@ -444,7 +444,7 @@ export function SymptomTrackerPage() {
                   <p className="text-xs font-semibold text-green-700 mb-1">
                     Step {index + 1}
                   </p>
-                  <h3 className="font-semibold text-gray-900 mb-1">
+                  <h3 className="font-body-heading font-semibold text-gray-900 mb-1">
                     {step.title}
                   </h3>
                   <p className="text-sm text-gray-600 leading-relaxed">

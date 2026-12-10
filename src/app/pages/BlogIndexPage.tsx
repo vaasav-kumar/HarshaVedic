@@ -115,7 +115,7 @@ export function BlogIndexPage() {
                       </span>
                     </div>
                     <Link to={`/blog/${post.slug}`}>
-                      <h2 className="text-lg font-bold text-gray-900 group-hover:text-green-700 transition-colors leading-snug mb-2">
+                      <h2 className="font-body-heading text-lg font-bold text-gray-900 group-hover:text-green-700 transition-colors leading-snug mb-2">
                         {post.h1}
                       </h2>
                     </Link>

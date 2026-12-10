@@ -67,7 +67,7 @@ export function LatestArticles() {
                   </span>
                 </div>
                 <Link to={`/blog/${post.slug}`}>
-                  <h3 className="text-base font-bold text-gray-900 group-hover:text-green-700 transition-colors leading-snug mb-2 line-clamp-2">
+                  <h3 className="font-body-heading text-base font-bold text-gray-900 group-hover:text-green-700 transition-colors leading-snug mb-2 line-clamp-2">
                     {post.h1}
                   </h3>
                 </Link>

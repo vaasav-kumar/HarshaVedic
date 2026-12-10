@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import {
   ArrowRight,
   CheckCircle,
+  HelpCircle,
   MapPin,
   Phone,
   Sparkles,
@@ -28,8 +29,12 @@ import {
   AccordionTrigger,
 } from "../components/ui/accordion";
 import { BUSINESS, FORMATTED_ADDRESS } from "../config/seo";
-import { CLINIC_LOCATION_TEXT, getServicePage } from "../config/servicePages";
-import { getBlogPost } from "../config/blogPosts";
+import {
+  CLINIC_LOCATION_TEXT,
+  getServicePage,
+  SERVICE_PAGES,
+} from "../config/servicePages";
+import { getAllBlogPosts, getBlogPost } from "../config/blogPosts";
 import { Badge } from "../components/ui/badge";
 
 type ServicePageProps = {
@@ -54,13 +59,27 @@ export function ServicePageView({ slug }: ServicePageProps) {
     );
   }
 
-  const relatedPages = page.relatedSlugs
+  const relatedFromConfig = page.relatedSlugs
     .map((s) => getServicePage(s))
     .filter(Boolean);
+  const relatedPages = [
+    ...relatedFromConfig,
+    ...SERVICE_PAGES.filter(
+      (s) =>
+        s.slug !== page.slug &&
+        !relatedFromConfig.some((r) => r?.slug === s.slug),
+    ),
+  ].slice(0, 3);
 
-  const relatedArticles = page.relatedBlogSlugs
+  const articlesFromConfig = page.relatedBlogSlugs
     .map((s) => getBlogPost(s))
     .filter(Boolean);
+  const relatedArticles = [
+    ...articlesFromConfig,
+    ...getAllBlogPosts().filter(
+      (a) => !articlesFromConfig.some((r) => r?.slug === a.slug),
+    ),
+  ].slice(0, 4);
 
   return (
     <div className="min-h-screen bg-white overflow-x-hidden">
@@ -221,7 +240,7 @@ export function ServicePageView({ slug }: ServicePageProps) {
                       </span>
                     </div>
                     <CardHeader className="pb-2 pt-5">
-                      <CardTitle className="text-base sm:text-lg text-green-800 leading-snug group-hover:text-green-700 transition-colors">
+                      <CardTitle className="font-body-heading text-base sm:text-lg text-green-800 leading-snug group-hover:text-green-700 transition-colors">
                         {treatment.name}
                       </CardTitle>
                     </CardHeader>
@@ -235,14 +254,14 @@ export function ServicePageView({ slug }: ServicePageProps) {
                 ) : (
                   <Card
                     key={i}
-                    className="border-green-100 hover:shadow-lg transition-shadow"
+                    className="gap-2 border-green-100 hover:shadow-lg transition-shadow"
                   >
-                    <CardHeader>
-                      <CardTitle className="text-lg text-green-800">
+                    <CardHeader className="pb-0">
+                      <CardTitle className="font-body-heading text-lg text-green-800 leading-snug">
                         {treatment.name}
                       </CardTitle>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="pt-0">
                       <CardDescription className="text-gray-600 leading-relaxed">
                         {treatment.description}
                       </CardDescription>
@@ -299,103 +318,126 @@ export function ServicePageView({ slug }: ServicePageProps) {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="py-12 md:py-16 bg-white">
-          <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">
-              Frequently Asked Questions
-            </h2>
-            <Accordion type="single" collapsible className="w-full">
-              {page.faq.map((item, i) => (
-                <AccordionItem key={i} value={`faq-${i}`}>
-                  <AccordionTrigger className="text-left text-gray-900">
-                    {item.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-gray-600 leading-relaxed">
-                    {item.answer}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+        <section
+          id="faq"
+          className="py-12 sm:py-16 md:py-20 bg-white relative overflow-hidden"
+          aria-labelledby="service-faq-heading"
+        >
+          <div className="container mx-auto px-4 sm:px-6">
+            <div className="text-center mb-10 md:mb-14">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-100 text-green-800 rounded-full text-sm mb-4 shadow-md">
+                <HelpCircle size={16} className="text-green-600" />
+                <span className="font-semibold">Common Questions</span>
+              </div>
+              <h2
+                id="service-faq-heading"
+                className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4"
+              >
+                Frequently Asked{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-green-800">
+                  Questions
+                </span>
+              </h2>
+            </div>
+
+            <div className="max-w-3xl mx-auto">
+              <Accordion type="single" collapsible className="space-y-3">
+                {page.faq.map((item, i) => (
+                  <AccordionItem
+                    key={i}
+                    value={`faq-${i}`}
+                    className="border border-green-100 rounded-2xl px-5 bg-green-50/30 shadow-sm"
+                  >
+                    <AccordionTrigger className="text-left font-semibold text-gray-900 hover:text-green-700 hover:no-underline py-5">
+                      {item.question}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-gray-600 leading-relaxed pb-5">
+                      {item.answer}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
           </div>
         </section>
 
-        {/* Related Treatments */}
-        {relatedPages.length > 0 && (
+        {(relatedPages.length > 0 || relatedArticles.length > 0) && (
           <section className="py-12 md:py-16 bg-gradient-to-br from-white via-green-50 to-amber-50">
-            <div className="container mx-auto px-4 sm:px-6">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">
-                Related Ayurvedic Treatments
-              </h2>
-              <div className="grid sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
-                {relatedPages.map(
-                  (related) =>
-                    related && (
-                      <Link
-                        key={related.slug}
-                        to={`/${related.slug}`}
-                        className="group bg-white p-5 rounded-xl shadow-sm hover:shadow-lg transition-all border border-green-100 hover:border-green-300"
-                      >
-                        <h3 className="font-semibold text-gray-900 group-hover:text-green-700 transition-colors">
-                          {related.h1}
-                        </h3>
-                        <p className="text-sm text-gray-500 mt-2 line-clamp-2">
-                          {related.subtitle}
-                        </p>
-                      </Link>
-                    ),
-                )}
-              </div>
-            </div>
-          </section>
-        )}
+            <div className="container mx-auto px-4 sm:px-6 space-y-14 md:space-y-16">
+              {relatedPages.length > 0 && (
+                <div>
+                  <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">
+                    Related Ayurvedic Treatments
+                  </h2>
+                  <div className="grid sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+                    {relatedPages.map(
+                      (related) =>
+                        related && (
+                          <Link
+                            key={related.slug}
+                            to={`/${related.slug}`}
+                            className="group bg-white p-5 rounded-xl shadow-sm hover:shadow-lg transition-all border border-green-100 hover:border-green-300"
+                          >
+                            <h3 className="font-body-heading font-semibold text-gray-900 group-hover:text-green-700 transition-colors">
+                              {related.h1}
+                            </h3>
+                            <p className="text-sm text-gray-500 mt-2 line-clamp-2">
+                              {related.subtitle}
+                            </p>
+                          </Link>
+                        ),
+                    )}
+                  </div>
+                </div>
+              )}
 
-        {/* Related Articles — strengthens incoming internal links to blog content */}
-        {relatedArticles.length > 0 && (
-          <section className="py-12 md:py-16 bg-white">
-            <div className="container mx-auto px-4 sm:px-6">
-              <div className="text-center mb-8">
-                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
-                  Related Ayurveda Articles
-                </h2>
-                <p className="text-gray-600 max-w-2xl mx-auto">
-                  Learn more about this treatment and related health topics from
-                  Dr. Harsita Devi J.K.
-                </p>
-              </div>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
-                {relatedArticles.map(
-                  (article) =>
-                    article && (
-                      <Link
-                        key={article.slug}
-                        to={`/blog/${article.slug}`}
-                        className="group bg-gradient-to-br from-green-50 to-amber-50 p-5 rounded-xl shadow-sm hover:shadow-lg transition-all border border-green-100 hover:border-green-300"
-                      >
-                        <Badge
-                          variant="outline"
-                          className="text-green-700 border-green-300 mb-2"
-                        >
-                          {article.category}
-                        </Badge>
-                        <h3 className="font-semibold text-gray-900 group-hover:text-green-700 transition-colors">
-                          {article.h1}
-                        </h3>
-                        <p className="text-sm text-gray-500 mt-2 line-clamp-2">
-                          {article.excerpt}
-                        </p>
-                      </Link>
-                    ),
-                )}
-              </div>
-              <div className="text-center mt-8">
-                <Link
-                  to="/blog"
-                  className="inline-flex items-center gap-1 text-green-700 font-semibold hover:gap-2 transition-all"
-                >
-                  Browse all articles
-                  <ArrowRight size={16} />
-                </Link>
-              </div>
+              {relatedArticles.length > 0 && (
+                <div>
+                  <div className="text-center mb-8">
+                    <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
+                      Related Ayurveda Articles
+                    </h2>
+                    <p className="text-gray-600 max-w-2xl mx-auto">
+                      Learn more about this treatment and related health topics
+                      from Dr. Harsita Devi J.K.
+                    </p>
+                  </div>
+                  <div className="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
+                    {relatedArticles.map(
+                      (article) =>
+                        article && (
+                          <Link
+                            key={article.slug}
+                            to={`/blog/${article.slug}`}
+                            className="group bg-white p-5 rounded-xl shadow-sm hover:shadow-lg transition-all border border-green-100 hover:border-green-300"
+                          >
+                            <Badge
+                              variant="outline"
+                              className="text-green-700 border-green-300 mb-2"
+                            >
+                              {article.category}
+                            </Badge>
+                            <h3 className="font-body-heading font-semibold text-gray-900 group-hover:text-green-700 transition-colors">
+                              {article.h1}
+                            </h3>
+                            <p className="text-sm text-gray-500 mt-2 line-clamp-2">
+                              {article.excerpt}
+                            </p>
+                          </Link>
+                        ),
+                    )}
+                  </div>
+                  <div className="text-center mt-8">
+                    <Link
+                      to="/blog"
+                      className="inline-flex items-center gap-1 text-green-700 font-semibold hover:gap-2 transition-all"
+                    >
+                      Browse all articles
+                      <ArrowRight size={16} />
+                    </Link>
+                  </div>
+                </div>
+              )}
             </div>
           </section>
         )}

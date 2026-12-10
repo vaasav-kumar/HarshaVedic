@@ -38,7 +38,9 @@ export function Footer() {
                 />
               </div>
               <div>
-                <h3 className="font-bold text-xl text-white">Harsha Vedic</h3>
+                <h3 className="font-body-heading font-bold text-xl text-white">
+                  Harsha Vedic
+                </h3>
                 <p className="text-xs text-green-200">
                   Ayurveda Clinic & Wellness Center in Medavakkam, Chennai
                 </p>
