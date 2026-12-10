@@ -212,6 +212,16 @@
     }
   }
 
+  @keyframes hang-swing {
+    0%,
+    100% {
+      transform: rotate(-2.8deg);
+    }
+    50% {
+      transform: rotate(2.8deg);
+    }
+  }
+
   .animate-blob {
     animation: blob 7s infinite;
   }
@@ -222,6 +232,19 @@
 
   .animate-fade-in {
     animation: fade-in 0.8s ease-out;
+  }
+
+  .animate-hang-swing {
+    transform-origin: top center;
+    animation: hang-swing 4.5s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-hang-swing {
+      animation: none;
+      transform: rotate(-1.5deg);
+    }
   }
 
   .animation-delay-2000 {

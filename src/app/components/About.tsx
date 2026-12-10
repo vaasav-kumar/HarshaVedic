@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-import { ImageWithFallback } from "./figma/ImageWithFallback";
 import {
   Award,
   GraduationCap,
@@ -8,9 +7,9 @@ import {
   Sparkles,
   ArrowRight,
 } from "lucide-react";
-import Doctor from "../../assets/doctor-harsita-devi.webp";
 import { Button } from "./ui/button";
 import { DOCTOR_CREDENTIALS } from "../config/seo";
+import { DoctorIdCard } from "./DoctorIdCard";
 
 export function About() {
   const features = [
@@ -59,20 +58,8 @@ export function About() {
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-          <div className="relative group">
-            <div className="absolute -inset-4 bg-gradient-to-r from-green-600 to-amber-500 rounded-[4rem] blur-2xl opacity-20 group-hover:opacity-30 transition"></div>
-            <div className="relative rounded-2xl md:rounded-[3rem] overflow-hidden shadow-2xl transform group-hover:scale-105 transition-transform duration-500">
-              <div className="absolute inset-0 bg-gradient-to-br from-green-600/10 to-transparent z-10"></div>
-              <ImageWithFallback
-                src={Doctor}
-                alt="Dr. Harsita Devi J.K., Ayurvedic doctor at Harsha Vedic clinic in Medavakkam, Chennai"
-                className="w-full h-auto object-cover"
-              />
-            </div>
-            {/* <div className="absolute -top-6 -right-6 bg-gradient-to-br from-amber-400 to-amber-600 text-white p-8 rounded-3xl shadow-2xl transform rotate-3 hover:rotate-6 transition-transform">
-              <div className="text-5xl font-bold">15+</div>
-              <div className="text-sm font-semibold">Years of Excellence</div>
-            </div> */}
+          <div className="relative flex justify-center md:justify-start">
+            <DoctorIdCard />
           </div>
 
           <div className="space-y-6">
@@ -100,7 +87,7 @@ export function About() {
               <span className="font-semibold text-green-700">
                 Dr. Harsita Devi J.K., BAMS, DNHE
               </span>
-              , an Ayurveda doctor in Medavakkam (Reg. No.{" "}
+              , Founder &amp; Ayurveda Physician in Medavakkam (Reg. No.{" "}
               {DOCTOR_CREDENTIALS.registrationNumber},{" "}
               {DOCTOR_CREDENTIALS.registrationBody}), we provide personalized
               treatment plans based on your unique body constitution (Prakriti).
