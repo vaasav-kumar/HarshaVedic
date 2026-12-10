@@ -4,6 +4,8 @@
  * on this SPA and flag "less than 200 words".
  *
  * React replaces #root on mount for real users. Run after `vite build`.
+ * #seo-fallback is visually hidden via critical CSS in index.html so users
+ * do not see a flash of unstyled SEO text before the SPA mounts.
  */
 import fs from "node:fs";
 import path from "node:path";

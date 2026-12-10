@@ -87,6 +87,35 @@
     <meta name="apple-mobile-web-app-title" content="Harsha Vedic" />
     <meta name="format-detection" content="telephone=yes" />
 
+    <!--
+      Critical CSS: hide the crawlable #seo-fallback from sighted users until
+      React replaces #root. Without this, raw SEO text flashes for ~300–500ms
+      while the module CSS/JS loads. Content stays in the DOM for crawlers.
+    -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #ffffff;
+      }
+      #seo-fallback {
+        display: none !important;
+      }
+    </style>
+    <noscript>
+      <style>
+        #seo-fallback {
+          display: block !important;
+          max-width: 42rem;
+          margin: 0 auto;
+          padding: 1.5rem;
+          font-family: system-ui, sans-serif;
+          line-height: 1.6;
+          color: #14532d;
+        }
+      </style>
+    </noscript>
+
     <!-- Schema.org (crawlable without JS) -->
     <script type="application/ld+json">
       {
