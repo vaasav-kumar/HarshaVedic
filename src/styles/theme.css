@@ -240,10 +240,74 @@
     will-change: transform;
   }
 
+  /* Leaf doodle CTA guide — wave “hi” and point at the button */
+  @keyframes doodle-hi-wave {
+    0%,
+    100% {
+      transform: translateY(0) rotate(-4deg);
+    }
+    25% {
+      transform: translateY(-6px) rotate(6deg);
+    }
+    50% {
+      transform: translateY(-2px) rotate(-2deg);
+    }
+    75% {
+      transform: translateY(-8px) rotate(8deg);
+    }
+  }
+
+  @keyframes doodle-hi-bubble {
+    0%,
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      opacity: 0.92;
+      transform: translateY(-4px) scale(1.04);
+    }
+  }
+
+  @keyframes doodle-point {
+    0%,
+    100% {
+      transform: translate(-50%, 0);
+      opacity: 0.55;
+    }
+    50% {
+      transform: translate(-50%, 6px);
+      opacity: 1;
+    }
+  }
+
+  .animate-doodle-hi-wave {
+    transform-origin: bottom center;
+    animation: doodle-hi-wave 2.4s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .animate-doodle-hi-bubble {
+    position: relative;
+    animation: doodle-hi-bubble 2.4s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .animate-doodle-point {
+    animation: doodle-point 1.1s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .animate-hang-swing {
       animation: none;
       transform: rotate(-1.5deg);
+    }
+
+    .animate-doodle-hi-wave,
+    .animate-doodle-hi-bubble,
+    .animate-doodle-point {
+      animation: none;
     }
   }
 

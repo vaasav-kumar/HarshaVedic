@@ -10,6 +10,7 @@ import {
   LeafDoctorDoodle,
   type DoodleCharacter,
 } from "./LeafDoctorDoodle";
+import bottleDoorwayWelcomeGif from "../../assets/doodle-bottle-doorway-welcome.gif";
 
 export function PrakritiAssessment() {
   const doshas: {
@@ -162,6 +163,18 @@ export function PrakritiAssessment() {
           </div>
 
           <div className="space-y-6">
+            <div className="flex justify-center lg:justify-end">
+              <img
+                src={bottleDoorwayWelcomeGif}
+                alt="Friendly herbal bottle mascot welcoming you toward the Prakriti assessment"
+                width={320}
+                height={320}
+                decoding="async"
+                loading="lazy"
+                draggable={false}
+                className="w-44 sm:w-52 md:w-56 h-auto object-contain select-none pointer-events-none drop-shadow-md"
+              />
+            </div>
             <div className="relative group">
               <div className="absolute -inset-4 bg-gradient-to-r from-amber-500 to-green-600 rounded-[3rem] blur-2xl opacity-20 group-hover:opacity-30 transition"></div>
               <Card className="relative border-0 shadow-2xl overflow-hidden bg-gradient-to-br from-green-600 via-green-700 to-green-800">

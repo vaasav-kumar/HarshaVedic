@@ -1,0 +1,95 @@
+/**
+ * Harsha Vedic — Color design tokens
+ *
+ * Roles
+ * -----
+ * Brand (primary) → Forest herbal green   — CTAs, links, brand wordmark
+ * Accent          → Warm amber / gold     — secondary CTAs, stars, highlights
+ * Surface         → Mist greens & cream   — hero washes, soft panels
+ * Ink             → Near-black / slate    — headlines & body
+ *
+ * Usage
+ * -----
+ * CSS vars:   var(--brand), var(--accent), var(--surface), …
+ * Tailwind:   bg-brand | text-brand | border-brand-soft
+ *             bg-accent | text-accent | bg-surface | text-ink
+ *             from-brand to-brand-deep | bg-brand-mist
+ *
+ * Prefer these tokens over raw green-* / amber-* for brand UI.
+ */
+
+:root {
+  /* Brand green — primary actions & identity */
+  --brand-mist: #ecfdf5;
+  --brand-soft: #d1fae5;
+  --brand-muted: #86efac;
+  --brand: #15803d;
+  --brand-strong: #166534;
+  --brand-deep: #14532d;
+  --brand-ink: #052e16;
+
+  /* Accent amber — secondary CTAs & warmth */
+  --accent-mist: #fffbeb;
+  --accent-soft: #fde68a;
+  --accent: #d97706;
+  --accent-strong: #b45309;
+  --accent-deep: #92400e;
+
+  /* Surfaces & atmosphere */
+  --surface: #f7faf5;
+  --surface-elevated: rgba(255, 255, 255, 0.82);
+  --surface-glass: rgba(255, 255, 255, 0.72);
+
+  /* Ink / neutral text */
+  --ink: #111827;
+  --ink-muted: #4b5563;
+  --ink-subtle: #6b7280;
+
+  /* Semantic borders */
+  --brand-border: rgba(21, 128, 61, 0.22);
+  --accent-border: rgba(217, 119, 6, 0.35);
+
+  /* Luxury cinematic — hero / premium surfaces */
+  --lux-night: #061a12;
+  --lux-forest: #0c3b28;
+  --lux-emerald: #1a5c40;
+  --lux-gold: #c6a35a;
+  --lux-gold-bright: #e8d5a3;
+  --lux-ivory: #f4efe4;
+  --lux-mist: rgba(244, 239, 228, 0.72);
+}
+
+@theme inline {
+  --color-brand-mist: var(--brand-mist);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-muted: var(--brand-muted);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-ink: var(--brand-ink);
+
+  --color-accent-mist: var(--accent-mist);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-deep: var(--accent-deep);
+
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-glass: var(--surface-glass);
+
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+
+  --color-brand-border: var(--brand-border);
+  --color-accent-border: var(--accent-border);
+
+  --color-lux-night: var(--lux-night);
+  --color-lux-forest: var(--lux-forest);
+  --color-lux-emerald: var(--lux-emerald);
+  --color-lux-gold: var(--lux-gold);
+  --color-lux-gold-bright: var(--lux-gold-bright);
+  --color-lux-ivory: var(--lux-ivory);
+  --color-lux-mist: var(--lux-mist);
+}

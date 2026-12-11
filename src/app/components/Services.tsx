@@ -111,6 +111,13 @@ export function Services() {
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="text-center mb-10 md:mb-16 relative">
+          <div className="hidden sm:block absolute -top-2 left-0 md:left-8 lg:left-20 opacity-90">
+            <LeafDoctorDoodle
+              character="vata-thinking"
+              float
+              className="w-20 md:w-28 -rotate-6"
+            />
+          </div>
           <div className="hidden sm:block absolute -top-4 right-0 md:right-8 lg:right-20 opacity-90">
             <LeafDoctorDoodle character="kapha" className="w-16 md:w-20" />
           </div>

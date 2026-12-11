@@ -1,12 +1,14 @@
 import leafDoctorGif from "../../assets/leaf-doctor-doodle.gif";
 import kaphaEarthGif from "../../assets/doodle-kapha-earth.gif";
 import vataWindGif from "../../assets/doodle-vata-wind.gif";
+import vataThinkingGif from "../../assets/doodle-vata-thinking.gif";
 import herbalBottleGif from "../../assets/doodle-herbal-bottle.gif";
 
 export type DoodleCharacter =
   | "leaf-doctor"
   | "kapha"
   | "vata"
+  | "vata-thinking"
   | "bottle";
 
 const DOODLES: Record<
@@ -30,6 +32,12 @@ const DOODLES: Record<
     width: 300,
     height: 259,
     alt: "Vata wind spirit doodle",
+  },
+  "vata-thinking": {
+    src: vataThinkingGif,
+    width: 300,
+    height: 300,
+    alt: "Vata wind spirit thinking doodle",
   },
   bottle: {
     src: herbalBottleGif,

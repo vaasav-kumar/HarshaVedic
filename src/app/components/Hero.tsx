@@ -1,156 +1,271 @@
-import { Button } from "./ui/button";
-import { ArrowRight, Star } from "lucide-react";
+import { lazy, Suspense, useRef, type PointerEvent } from "react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "motion/react";
+import { ArrowRight } from "lucide-react";
+import heroAtmosphere from "../../assets/clinic-treatment-room.jpg";
 import PanchakarmaGif from "../../assets/doctor-patient-panchakarma-conversation.gif";
-import { LeafDoctorDoodle } from "./LeafDoctorDoodle";
+import { MagneticButton } from "./MagneticButton";
+
+const HeroThreeBackground = lazy(() =>
+  import("./HeroThreeBackground").then((m) => ({
+    default: m.HeroThreeBackground,
+  })),
+);
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
-  const scrollToConsultation = () => {
-    const element = document.getElementById("consultation");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+  const prefersReducedMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Resting 3/4 view — pointer adds extra tilt on top
+  const restTiltX = 10;
+  const restTiltY = -20;
+  const tiltXValue = useMotionValue(restTiltX);
+  const tiltYValue = useMotionValue(restTiltY);
+  const tiltX = useSpring(tiltXValue, { stiffness: 140, damping: 18 });
+  const tiltY = useSpring(tiltYValue, { stiffness: 140, damping: 18 });
+  const parallaxX = useSpring(0, { stiffness: 90, damping: 22 });
+  const parallaxY = useSpring(0, { stiffness: 90, damping: 22 });
+
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
+
+  const onPointerMove = (event: PointerEvent<HTMLElement>) => {
+    const el = sectionRef.current;
+    if (!el || prefersReducedMotion) return;
+    const rect = el.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width - 0.5;
+    const py = (event.clientY - rect.top) / rect.height - 0.5;
+    tiltYValue.set(restTiltY + px * 22);
+    tiltXValue.set(restTiltX - py * 16);
+    parallaxX.set(px * 24);
+    parallaxY.set(py * 16);
+  };
+
+  const onPointerLeave = () => {
+    tiltXValue.set(restTiltX);
+    tiltYValue.set(restTiltY);
+    parallaxX.set(0);
+    parallaxY.set(0);
+  };
+
+  const t = prefersReducedMotion ? { duration: 0 } : { duration: 1, ease };
 
   return (
     <section
+      ref={sectionRef}
       id="home"
-      className="relative pt-24 pb-12 md:pt-32 md:pb-20 overflow-hidden"
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
+      className="relative min-h-[100svh] flex items-center overflow-hidden bg-lux-night text-lux-ivory"
     >
-      {/* Decorative background elements */}
-      <div className="absolute inset-0 bg-gradient-to-br from-green-50 via-amber-50 to-green-100"></div>
-      <div className="absolute top-20 right-10 w-40 h-40 md:w-72 md:h-72 bg-green-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
-      <div className="absolute top-40 left-10 w-40 h-40 md:w-72 md:h-72 bg-amber-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
-      <div className="absolute -bottom-8 right-1/4 w-40 h-40 md:w-72 md:h-72 bg-green-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
-
-      {/* Floating doodle mascots */}
-      <div className="hidden md:block absolute top-28 left-8 lg:left-16 opacity-80 pointer-events-none">
-        <LeafDoctorDoodle
-          character="vata"
-          float
-          className="w-20 lg:w-28 -rotate-6"
+      {/* Full-bleed atmosphere */}
+      <motion.div
+        className="absolute inset-0 z-0"
+        style={
+          prefersReducedMotion
+            ? undefined
+            : { x: parallaxX, y: parallaxY, scale: 1.08 }
+        }
+      >
+        <img
+          src={heroAtmosphere}
+          alt=""
+          className="h-full w-full object-cover object-[center_35%]"
+          decoding="async"
+          fetchPriority="high"
         />
-      </div>
-      <div className="hidden lg:block absolute bottom-24 right-8 opacity-80 pointer-events-none">
-        <LeafDoctorDoodle
-          character="kapha"
-          float
-          className="w-24 animation-delay-2000"
-        />
-      </div>
+      </motion.div>
 
-      <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-          <div className="space-y-6 animate-fade-in">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/80 backdrop-blur-sm text-green-800 rounded-full text-sm shadow-lg border border-green-200">
-              <Star className="text-amber-500 fill-amber-500" size={16} />
-              <span className="font-semibold">Ancient Wisdom, Modern Care</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-gray-900 leading-tight">
-              Natural Healing at{" "}
-              <span className="font-heading text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-green-800">
-                Harsha Vedic
-              </span>
-              <span className="block font-minimal text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold leading-[1.75] text-gray-800 mt-2 md:mt-3">
-                Ayurvedic Clinic in Medavakkam, Chennai
-              </span>
-            </h1>
-            <p className="text-base sm:text-lg md:text-xl text-gray-700 leading-relaxed">
-              <span className="font-semibold text-green-700">
-                Ayurvedic clinic in Medavakkam, Chennai
-              </span>
-              , easily accessible from Tambaram, Pallikaranai, Velachery, and
-              Perumbakkam. Kerala Panchakarma, detox therapy, pain management,
-              and women's health care with{" "}
-              <span className="font-semibold text-green-700">
+      {/* Cinematic veil — open, not boxed */}
+      <div className="absolute inset-0 z-[1] bg-gradient-to-br from-lux-night/88 via-lux-forest/65 to-lux-night/40" />
+      <div className="absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_78%_30%,rgba(198,163,90,0.22)_0%,transparent_52%)]" />
+      <div className="absolute inset-0 z-[1] bg-gradient-to-t from-lux-night/90 via-transparent to-lux-night/35" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-[55%] bg-gradient-to-r from-lux-night/70 via-lux-night/25 to-transparent" />
+
+      <Suspense fallback={null}>
+        <HeroThreeBackground />
+      </Suspense>
+      {/* Soft readability wash only — keeps glass luxury, no solid card */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-[3] w-[50%] bg-gradient-to-r from-lux-night/45 via-transparent to-transparent" />
+
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 py-24 md:py-28 lg:pl-10 xl:pl-14">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8 xl:gap-12">
+          <div className="lg:col-span-7 xl:col-span-7 space-y-5 md:space-y-6">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ ...t, delay: 0.05 }}
+              className="flex items-center gap-4"
+            >
+              <span className="h-px w-12 bg-gradient-to-r from-lux-gold to-transparent" aria-hidden />
+              <p className="font-body-heading text-[11px] sm:text-xs tracking-[0.35em] uppercase text-lux-gold-bright [text-shadow:0_2px_16px_rgba(0,0,0,0.85)]">
+                Ayurveda · Medavakkam · Chennai
+              </p>
+            </motion.div>
+
+            <motion.h1
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ ...t, delay: 0.12 }}
+              className="font-heading text-[clamp(2.75rem,7.5vw,5.75rem)] leading-[0.94] tracking-tight text-white pr-[0.08em] [text-shadow:0_4px_28px_rgba(0,0,0,0.75)]"
+            >
+              Harsha Vedic
+            </motion.h1>
+
+            <motion.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ ...t, delay: 0.24 }}
+              className="font-minimal text-xl sm:text-2xl md:text-[1.85rem] text-lux-gold-bright leading-[1.65] max-w-xl [text-shadow:0_3px_18px_rgba(0,0,0,0.8)]"
+            >
+              Where Kerala tradition meets refined care.
+            </motion.p>
+
+            <motion.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ ...t, delay: 0.34 }}
+              className="font-body text-base sm:text-lg text-white leading-relaxed max-w-md [text-shadow:0_2px_14px_rgba(0,0,0,0.85)]"
+            >
+              Panchakarma, pulse diagnosis, and personalised healing with{" "}
+              <span className="text-lux-gold-bright font-medium">
                 Dr. Harsita Devi J.K.
-              </span>
-              . Ayurvedic consultation is available in-person or online.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <Button
-                onClick={scrollToConsultation}
-                className="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white px-8 py-7 text-lg shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all"
+              </span>{" "}
+              — in the clinic or online, on your terms.
+            </motion.p>
+
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ ...t, delay: 0.44 }}
+              className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 pt-1"
+            >
+              <MagneticButton
+                onClick={() => scrollTo("consultation")}
+                className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-lux-gold px-9 py-4 text-base font-semibold text-lux-night shadow-[0_20px_50px_-16px_rgba(198,163,90,0.75)] transition-colors hover:bg-lux-gold-bright"
               >
-                Book Online Consultation
-                <ArrowRight className="ml-2" size={20} />
-              </Button>
-              <Button
-                onClick={() => {
-                  const element = document.getElementById("prakriti");
-                  if (element) element.scrollIntoView({ behavior: "smooth" });
-                }}
-                variant="outline"
-                className="border-2 border-amber-600 text-amber-700 hover:bg-amber-600 hover:text-white px-8 py-7 text-lg shadow-lg backdrop-blur-sm bg-white/80 transform hover:-translate-y-1 transition-all"
-              >
-                Take Prakriti Test
-              </Button>
-            </div>
-            <div className="flex flex-wrap gap-3 sm:gap-4 md:gap-8 pt-6">
-              <div className="relative group min-w-0 flex-1 basis-[calc(50%-0.375rem)] sm:basis-auto">
-                <div className="absolute inset-0 bg-gradient-to-r from-green-600 to-amber-500 rounded-2xl blur opacity-25 group-hover:opacity-40 transition"></div>
-                <div className="relative bg-white/80 backdrop-blur-sm p-3 sm:p-4 rounded-2xl shadow-lg">
-                  <div className="text-2xl sm:text-3xl font-bold text-green-700">
-                    In-person
-                  </div>
-                  <div className="text-gray-600 text-xs sm:text-sm">
-                    & online consultation
-                  </div>
-                </div>
-              </div>
-              <div className="relative group min-w-0 flex-1 basis-[calc(50%-0.375rem)] sm:basis-auto">
-                <div className="absolute inset-0 bg-gradient-to-r from-green-600 to-amber-500 rounded-2xl blur opacity-25 group-hover:opacity-40 transition"></div>
-                <div className="relative bg-white/80 backdrop-blur-sm p-3 sm:p-4 rounded-2xl shadow-lg">
-                  <div className="text-2xl sm:text-3xl font-bold text-green-700">
-                    Chennai
-                  </div>
-                  <div className="text-gray-600 text-xs sm:text-sm">
-                    Medavakkam clinic
-                  </div>
-                </div>
-              </div>
-              <div className="relative group min-w-0 flex-1 basis-full sm:basis-auto">
-                <div className="absolute inset-0 bg-gradient-to-r from-green-600 to-amber-500 rounded-2xl blur opacity-25 group-hover:opacity-40 transition"></div>
-                <div className="relative bg-white/80 backdrop-blur-sm p-3 sm:p-4 rounded-2xl shadow-lg">
-                  <div className="text-2xl sm:text-3xl font-bold text-green-700">
-                    Mon–Sat
-                  </div>
-                  <div className="text-gray-600 text-xs sm:text-sm">
-                    10 AM – 8:30 PM
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="relative animate-fade-in animation-delay-500 flex justify-center md:justify-center lg:justify-end">
-            <div className="relative w-full max-w-[300px] sm:max-w-[340px] md:max-w-[400px] lg:max-w-[460px] xl:max-w-[480px]">
-              <div className="rounded-[2rem] md:rounded-[2.5rem] overflow-hidden shadow-2xl border-[6px] border-gray-800 bg-gray-800">
-                <img
-                  src={PanchakarmaGif}
-                  alt="Online consultation screen for Dr. Harsita at Harsha Vedic"
-                  className="w-full h-auto block"
+                <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                Reserve a consultation
+                <ArrowRight
+                  size={18}
+                  className="transition-transform group-hover:translate-x-0.5"
                 />
-              </div>
-              <div className="mt-5 bg-gradient-to-br from-white to-green-50 p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-green-100">
-                <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl overflow-hidden bg-white shrink-0 flex items-center justify-center">
-                    <LeafDoctorDoodle
-                      character="leaf-doctor"
-                      className="w-10 h-10 sm:w-12 sm:h-12"
-                      alt=""
+              </MagneticButton>
+
+              <MagneticButton
+                strength={0.18}
+                onClick={() => scrollTo("prakriti")}
+                className="inline-flex items-center justify-center rounded-full border border-white/35 bg-white/10 px-9 py-4 text-base font-semibold text-white backdrop-blur-xl transition-colors hover:border-lux-gold/70 hover:bg-white/15"
+              >
+                Discover your Prakriti
+              </MagneticButton>
+            </motion.div>
+
+            <motion.ul
+              initial={prefersReducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ ...t, delay: 0.58 }}
+              className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-[11px] sm:text-xs tracking-[0.2em] uppercase text-white/90 [text-shadow:0_2px_12px_rgba(0,0,0,0.8)]"
+            >
+              <li>In clinic &amp; online</li>
+              <li className="text-lux-gold" aria-hidden>
+                ◆
+              </li>
+              <li>Mon–Sat · 10–8:30</li>
+              <li className="text-lux-gold" aria-hidden>
+                ◆
+              </li>
+              <li>Medavakkam</li>
+            </motion.ul>
+          </div>
+
+          {/* Phone — layered 3D device with pointer tilt */}
+          <motion.div
+            className="lg:col-span-5 xl:col-span-5 relative flex justify-center lg:justify-end lg:pl-2 xl:pl-4 [perspective:1400px]"
+            initial={
+              prefersReducedMotion ? false : { opacity: 0, y: 56, scale: 0.94 }
+            }
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ ...t, delay: 0.3, duration: 1.15 }}
+          >
+            <div className="relative w-full max-w-[300px] sm:max-w-[340px] md:max-w-[380px] lg:max-w-[420px]">
+              <div
+                className="pointer-events-none absolute -inset-14 rounded-full bg-[radial-gradient(circle,rgba(198,163,90,0.4)_0%,transparent_65%)] blur-2xl"
+                aria-hidden
+              />
+
+              <motion.div
+                style={{
+                  rotateX: prefersReducedMotion ? restTiltX : tiltX,
+                  rotateY: prefersReducedMotion ? restTiltY : tiltY,
+                  transformPerspective: 1400,
+                }}
+                animate={
+                  prefersReducedMotion
+                    ? undefined
+                    : { y: [0, -12, 0] }
+                }
+                transition={
+                  prefersReducedMotion
+                    ? undefined
+                    : {
+                        y: {
+                          duration: 5.5,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        },
+                      }
+                }
+                className="relative will-change-transform [transform-style:preserve-3d]"
+              >
+                {/* Device thickness / side edge */}
+                <div
+                  aria-hidden
+                  className="absolute inset-y-2 -right-2 w-3 rounded-r-[1.6rem] bg-gradient-to-b from-zinc-600 via-zinc-800 to-zinc-950 [transform:translateZ(-12px)_rotateY(8deg)] opacity-90"
+                />
+                <div
+                  aria-hidden
+                  className="absolute inset-x-3 -bottom-3 h-4 rounded-[100%] bg-black/50 blur-md [transform:translateZ(-18px)]"
+                />
+
+                {/* Front face */}
+                <div className="relative [transform:translateZ(18px)]">
+                  <div className="absolute -inset-[1px] rounded-[2.2rem] bg-gradient-to-br from-lux-gold-bright via-lux-gold/50 to-zinc-700/40 opacity-90" />
+                  <div className="relative overflow-hidden rounded-[2rem] border border-lux-gold/35 bg-lux-night shadow-[20px_40px_80px_-20px_rgba(0,0,0,0.85),-8px_10px_30px_-12px_rgba(198,163,90,0.25)]">
+                    <img
+                      src={PanchakarmaGif}
+                      alt="Private online consultation with Dr. Harsita at Harsha Vedic"
+                      className="block h-auto w-full"
                     />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="font-bold text-gray-900 text-sm sm:text-base">
-                      Dr. Harsita Devi J.K.
-                    </div>
-                    <div className="text-xs sm:text-sm text-green-700">
-                      Ayurvedic Physician
-                    </div>
+                    {/* Specular glass sheen */}
+                    <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.22)_0%,rgba(255,255,255,0.05)_22%,transparent_42%)]" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-lux-night/45 via-transparent to-white/5" />
                   </div>
                 </div>
-              </div>
+              </motion.div>
+
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ ...t, delay: 0.7 }}
+                className="mt-8 text-center drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]"
+              >
+                <p className="font-body-heading text-sm text-white">
+                  Dr. Harsita Devi J.K.
+                </p>
+                <p className="mt-1 text-[10px] tracking-[0.28em] uppercase text-lux-gold-bright">
+                  Ayurvedic Physician
+                </p>
+              </motion.div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

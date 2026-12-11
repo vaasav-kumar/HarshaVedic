@@ -75,8 +75,17 @@ export function Header() {
     }
   };
 
-  const navLinkClass =
-    "cursor-pointer text-gray-600 hover:text-green-800 transition font-medium text-sm whitespace-nowrap";
+  // Home hero is cinematic dark — use ivory links; other pages keep ink on light glass
+  const onDark = isHome;
+  const navLinkClass = onDark
+    ? "cursor-pointer text-lux-ivory/90 hover:text-lux-gold-bright transition font-medium text-sm whitespace-nowrap"
+    : "cursor-pointer text-gray-700 hover:text-green-800 transition font-medium text-sm whitespace-nowrap";
+  const mobileLinkClass = onDark
+    ? "cursor-pointer text-lux-ivory hover:text-lux-gold-bright transition text-left py-2"
+    : "cursor-pointer text-gray-700 hover:text-green-700 transition text-left py-2";
+  const mobileSubLinkClass = onDark
+    ? "cursor-pointer text-lux-mist hover:text-lux-gold-bright transition text-left py-1 text-sm"
+    : "cursor-pointer text-gray-600 hover:text-green-700 transition text-left py-1 text-sm";
 
   return (
     <header
@@ -93,9 +102,11 @@ export function Header() {
         }`}
       >
         <div
-          className={`relative flex flex-col overflow-visible bg-white/35 backdrop-blur-xl border border-white/50 shadow-[0_8px_32px_rgba(22,101,52,0.12)] transition-all duration-300 ${
-            isMenuOpen ? "rounded-3xl" : "rounded-full"
-          }`}
+          className={`relative flex flex-col overflow-visible backdrop-blur-2xl transition-all duration-300 ${
+            onDark
+              ? "bg-white/12 border border-white/30 shadow-[0_8px_40px_rgba(0,0,0,0.28)] supports-[backdrop-filter]:bg-white/10"
+              : "bg-white/80 border border-white/60 shadow-[0_8px_32px_rgba(22,101,52,0.12)]"
+          } ${isMenuOpen ? "rounded-3xl" : "rounded-full"}`}
         >
           <div className="flex items-center justify-between gap-3 px-3 sm:px-4 py-2.5 sm:py-3">
             <Link
@@ -112,7 +123,11 @@ export function Header() {
                 alt="Harsha Vedic Logo"
                 className="h-9 w-9 sm:h-10 sm:w-10 rounded-full object-cover hover:scale-105 transition-transform shadow-sm"
               />
-              <span className="font-body-heading font-bold text-base sm:text-lg text-green-900 leading-tight">
+              <span
+                className={`font-body-heading font-bold text-base sm:text-lg leading-tight ${
+                  onDark ? "text-lux-ivory" : "text-green-900"
+                }`}
+              >
                 Harsha Vedic
               </span>
             </Link>
@@ -197,7 +212,11 @@ export function Header() {
             <div className="hidden md:flex items-center gap-2 shrink-0">
               <a
                 href="tel:7904094949"
-                className="flex items-center gap-1.5 text-green-800 bg-white/50 hover:bg-white/70 border border-white/60 px-3 py-1.5 rounded-full transition text-sm"
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition text-sm backdrop-blur-md ${
+                  onDark
+                    ? "text-white bg-white/15 hover:bg-white/25 border border-white/35"
+                    : "text-green-800 bg-white/50 hover:bg-white/70 border border-white/60"
+                }`}
               >
                 <Phone size={15} />
                 <span className="font-semibold">7904094949</span>
@@ -225,7 +244,11 @@ export function Header() {
             {/* Mobile / tablet menu button */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="lg:hidden cursor-pointer text-gray-700 p-1.5 rounded-full hover:bg-white/40 transition"
+              className={`lg:hidden cursor-pointer p-1.5 rounded-full transition ${
+                onDark
+                  ? "text-lux-ivory hover:bg-white/10"
+                  : "text-gray-700 hover:bg-white/40"
+              }`}
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             >
               {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -234,30 +257,34 @@ export function Header() {
 
           {/* Mobile Navigation */}
           {isMenuOpen && (
-            <nav className="lg:hidden px-4 pb-4 pt-1 flex flex-col gap-1 border-t border-white/40">
+            <nav
+              className={`lg:hidden px-4 pb-4 pt-1 flex flex-col gap-1 border-t ${
+                onDark ? "border-lux-gold/20" : "border-white/40"
+              }`}
+            >
               <button
                 onClick={() => goToSection("home")}
-                className="cursor-pointer text-gray-700 hover:text-green-700 transition text-left py-2"
+                className={mobileLinkClass}
               >
                 Home
               </button>
               <Link
                 to="/doctor"
-                className="cursor-pointer text-gray-700 hover:text-green-700 transition text-left py-2"
+                className={mobileLinkClass}
                 onClick={() => setIsMenuOpen(false)}
               >
                 About
               </Link>
               <button
                 onClick={() => goToSection("prakriti")}
-                className="cursor-pointer text-gray-700 hover:text-green-700 transition text-left py-2 relative inline-flex items-center gap-2 w-fit"
+                className={`${mobileLinkClass} relative inline-flex items-center gap-2 w-fit`}
               >
                 <NewTag className="-top-2.5 left-0 translate-x-0" />
                 Prakriti Test
               </button>
               <button
                 onClick={() => goToSection("services")}
-                className="cursor-pointer text-gray-700 hover:text-green-700 transition text-left py-2"
+                className={mobileLinkClass}
               >
                 Services
               </button>
@@ -265,7 +292,7 @@ export function Header() {
                 onClick={() => {
                   setIsMobileTreatmentsOpen(!isMobileTreatmentsOpen);
                 }}
-                className="cursor-pointer flex items-center justify-between text-gray-700 hover:text-green-700 transition text-left py-2"
+                className={`${mobileLinkClass} flex items-center justify-between`}
               >
                 Treatments
                 <ChevronDown
@@ -277,7 +304,7 @@ export function Header() {
                 <div className="pl-4 flex flex-col gap-1 pb-2">
                   <Link
                     to="/treatments"
-                    className="cursor-pointer text-gray-600 hover:text-green-700 transition text-left py-1 text-sm font-medium"
+                    className={`${mobileSubLinkClass} font-medium`}
                     onClick={() => setIsMenuOpen(false)}
                   >
                     All Treatments
@@ -286,7 +313,7 @@ export function Header() {
                     <Link
                       key={page.slug}
                       to={`/${page.slug}`}
-                      className="cursor-pointer text-gray-600 hover:text-green-700 transition text-left py-1 text-sm"
+                      className={mobileSubLinkClass}
                       onClick={() => setIsMenuOpen(false)}
                     >
                       {page.h1
@@ -298,24 +325,30 @@ export function Header() {
               )}
               <Link
                 to="/blog"
-                className="cursor-pointer text-gray-700 hover:text-green-700 transition text-left py-2"
+                className={mobileLinkClass}
                 onClick={() => setIsMenuOpen(false)}
               >
                 Articles
               </Link>
               <Link
                 to="/symptom-tracker"
-                className="cursor-pointer text-gray-700 hover:text-green-700 transition text-left py-2 relative inline-flex items-center gap-2 w-fit"
+                className={`${mobileLinkClass} relative inline-flex items-center gap-2 w-fit`}
                 onClick={() => setIsMenuOpen(false)}
               >
                 <NewTag className="-top-2.5 left-0 translate-x-0" />
                 Symptom Tracker
               </Link>
 
-              <div className="flex flex-col gap-2 pt-2 mt-1 border-t border-white/40">
+              <div
+                className={`flex flex-col gap-2 pt-2 mt-1 border-t ${
+                  onDark ? "border-lux-gold/20" : "border-white/40"
+                }`}
+              >
                 <a
                   href="tel:7904094949"
-                  className="flex items-center gap-2 text-green-700 py-2"
+                  className={`flex items-center gap-2 py-2 ${
+                    onDark ? "text-lux-gold-bright" : "text-green-700"
+                  }`}
                 >
                   <Phone size={18} />
                   <span className="font-semibold">7904094949</span>
