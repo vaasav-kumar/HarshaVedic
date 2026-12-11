@@ -57,17 +57,14 @@ export function About() {
         }}
       ></div>
 
+      <div className="hidden sm:block absolute top-6 left-4 md:top-10 md:left-8 lg:top-12 lg:left-12 z-20 pointer-events-none">
+        <LeafDoctorDoodle character="bottle" float className="w-20 md:w-24" />
+      </div>
+
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
           <div className="relative flex justify-center md:justify-start">
             <DoctorIdCard />
-            <div className="hidden sm:block absolute -bottom-4 -right-2 md:-right-6 lg:-right-10 z-20">
-              <LeafDoctorDoodle
-                character="bottle"
-                float
-                className="w-20 md:w-24"
-              />
-            </div>
           </div>
 
           <div className="space-y-6">

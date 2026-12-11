@@ -240,6 +240,20 @@
     will-change: transform;
   }
 
+  @keyframes ecg-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-ecg-scroll {
+    animation: ecg-scroll 9s linear infinite;
+    will-change: transform;
+  }
+
   /* Leaf doodle CTA guide — wave “hi” and point at the button */
   @keyframes doodle-hi-wave {
     0%,
@@ -302,6 +316,10 @@
     .animate-hang-swing {
       animation: none;
       transform: rotate(-1.5deg);
+    }
+
+    .animate-ecg-scroll {
+      animation: none;
     }
 
     .animate-doodle-hi-wave,
