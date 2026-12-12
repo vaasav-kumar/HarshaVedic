@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Link } from "react-router";
 import {
   motion,
@@ -15,15 +16,20 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { TiltCard } from "./TiltCard";
-import { SectionLightThreeBackground } from "./SectionLightThreeBackground";
 import PanchakarmaDetox from "../../assets/panchakarma-detox.webp";
 import HerbalTreatments from "../../assets/herbal-treatments.webp";
 import TherapeuticMassages from "../../assets/therapeutic-massages.webp";
 import ChronicDiseaseManagement from "../../assets/chronic-disease-management.webp";
 import StressAndAnxietyRelief from "../../assets/stress-and-anxiety-relief.webp";
 import DietManagement from "../../assets/diet-management.webp";
-import { SERVICE_PAGES } from "../config/servicePages";
+import { SERVICE_NAV } from "../config/serviceNav";
 import { ds } from "../designSystem";
+
+const SectionLightThreeBackground = lazy(() =>
+  import("./SectionLightThreeBackground").then((m) => ({
+    default: m.SectionLightThreeBackground,
+  })),
+);
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -127,7 +133,9 @@ export function Services() {
 
   return (
     <div className="relative overflow-hidden bg-transparent">
-      <SectionLightThreeBackground />
+      <Suspense fallback={null}>
+        <SectionLightThreeBackground />
+      </Suspense>
 
       <section id="services" className={panelShell}>
         <div className="container relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
@@ -244,7 +252,7 @@ export function Services() {
             viewport={{ once: true, amount: 0.12 }}
             variants={stagger}
           >
-            {SERVICE_PAGES.map((page, index) => (
+            {SERVICE_NAV.map((page, index) => (
               <motion.div key={page.slug} variants={cardIn}>
                 <Link
                   to={`/${page.slug}`}
@@ -261,9 +269,7 @@ export function Services() {
                   </div>
                   <div className="min-w-0 flex-1 pr-1">
                     <h3 className="font-body-heading text-base font-semibold text-ink transition-colors group-hover:text-brand sm:text-lg">
-                      {page.h1
-                        .replace(" in Chennai", "")
-                        .replace(" in Medavakkam, Chennai", "")}
+                      {page.label}
                     </h3>
                     <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-ink-muted">
                       {page.subtitle}

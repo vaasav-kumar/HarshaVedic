@@ -9,12 +9,12 @@ import {
   GOOGLE_MAPS_LISTING_URL,
   GOOGLE_REVIEW_URL,
 } from "../config/seo";
-import { SERVICE_PAGES } from "../config/servicePages";
-import { getAllBlogPosts } from "../config/blogPosts";
+import { SERVICE_NAV } from "../config/serviceNav";
+import { BLOG_NAV } from "../config/blogNav";
 import { NewTag } from "./NewTag";
 
 export function Footer() {
-  const featuredArticles = getAllBlogPosts().slice(0, 5);
+  const featuredArticles = BLOG_NAV.slice(0, 5);
 
   return (
     <footer id="contact" className="relative overflow-hidden">
@@ -273,16 +273,14 @@ export function Footer() {
               Our Services
             </h4>
             <ul className="space-y-3 text-white/85">
-              {SERVICE_PAGES.map((page) => (
+              {SERVICE_NAV.map((page) => (
                 <li key={page.slug}>
                   <Link
                     to={`/${page.slug}`}
                     className="flex items-center gap-2 text-white/85 transition hover:pl-1 hover:text-white"
                   >
                     <span className="w-1.5 h-1.5 bg-lux-gold rounded-full flex-shrink-0"></span>
-                    {page.h1
-                      .replace(" in Chennai", "")
-                      .replace(" in Medavakkam, Chennai", "")}
+                    {page.label}
                   </Link>
                 </li>
               ))}

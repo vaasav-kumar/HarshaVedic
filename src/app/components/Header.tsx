@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import logoIcon from "../../assets/logo.png";
-import { SERVICE_PAGES } from "../config/servicePages";
+import { SERVICE_NAV } from "../config/serviceNav";
 import { NewTag } from "./NewTag";
 
 export function Header() {
@@ -187,16 +187,14 @@ export function Header() {
                       All Treatments
                     </Link>
                     <div className="border-t border-green-100/80 my-1" />
-                    {SERVICE_PAGES.map((page) => (
+                    {SERVICE_NAV.map((page) => (
                       <Link
                         key={page.slug}
                         to={`/${page.slug}`}
                         className="block cursor-pointer px-4 py-2 text-sm text-gray-700 hover:bg-green-50/80 hover:text-green-700 transition"
                         onClick={() => setIsTreatmentsOpen(false)}
                       >
-                        {page.h1
-                          .replace(" in Chennai", "")
-                          .replace(" in Medavakkam, Chennai", "")}
+                        {page.label}
                       </Link>
                     ))}
                   </div>
@@ -319,16 +317,14 @@ export function Header() {
                   >
                     All Treatments
                   </Link>
-                  {SERVICE_PAGES.map((page) => (
+                  {SERVICE_NAV.map((page) => (
                     <Link
                       key={page.slug}
                       to={`/${page.slug}`}
                       className={mobileSubLinkClass}
                       onClick={() => setIsMenuOpen(false)}
                     >
-                      {page.h1
-                        .replace(" in Chennai", "")
-                        .replace(" in Medavakkam, Chennai", "")}
+                      {page.label}
                     </Link>
                   ))}
                 </div>

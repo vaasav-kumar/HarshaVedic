@@ -1,19 +1,53 @@
+import { lazy, Suspense } from "react";
 import { Header } from "../components/Header";
 import { Hero } from "../components/Hero";
-import { About } from "../components/About";
-import { PrakritiAssessment } from "../components/PrakritiAssessment";
-import { Services } from "../components/Services";
-import { ClinicFacilities } from "../components/ClinicFacilities";
-import { Testimonials } from "../components/Testimonials";
-import { LatestArticles } from "../components/LatestArticles";
-import { OnlineConsultation } from "../components/OnlineConsultation";
-import { Footer } from "../components/Footer";
-import { FloatingCTA } from "../components/FloatingCTA";
-import { SeoStructuredData } from "../components/SeoStructuredData";
-import { FaqSection } from "../components/FaqSection";
 import { SoftSectionEdges } from "../components/SoftSectionEdges";
+import { SeoStructuredData } from "../components/SeoStructuredData";
 import { SeoHead } from "../components/SeoHead";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SEO_KEYWORDS } from "../config/seo";
+
+const About = lazy(() =>
+  import("../components/About").then((m) => ({ default: m.About })),
+);
+const PrakritiAssessment = lazy(() =>
+  import("../components/PrakritiAssessment").then((m) => ({
+    default: m.PrakritiAssessment,
+  })),
+);
+const Services = lazy(() =>
+  import("../components/Services").then((m) => ({ default: m.Services })),
+);
+const ClinicFacilities = lazy(() =>
+  import("../components/ClinicFacilities").then((m) => ({
+    default: m.ClinicFacilities,
+  })),
+);
+const Testimonials = lazy(() =>
+  import("../components/Testimonials").then((m) => ({
+    default: m.Testimonials,
+  })),
+);
+const LatestArticles = lazy(() =>
+  import("../components/LatestArticles").then((m) => ({
+    default: m.LatestArticles,
+  })),
+);
+const FaqSection = lazy(() =>
+  import("../components/FaqSection").then((m) => ({ default: m.FaqSection })),
+);
+const OnlineConsultation = lazy(() =>
+  import("../components/OnlineConsultation").then((m) => ({
+    default: m.OnlineConsultation,
+  })),
+);
+const Footer = lazy(() =>
+  import("../components/Footer").then((m) => ({ default: m.Footer })),
+);
+const FloatingCTA = lazy(() =>
+  import("../components/FloatingCTA").then((m) => ({
+    default: m.FloatingCTA,
+  })),
+);
 
 export function HomePage() {
   return (
@@ -36,18 +70,22 @@ export function HomePage() {
         <Hero />
         <div className="relative overflow-x-clip bg-gradient-to-b from-surface via-lux-ivory to-brand-mist/40">
           <SoftSectionEdges />
-          <About />
-          <PrakritiAssessment />
-          <Services />
-          <ClinicFacilities />
-          <Testimonials />
-          <LatestArticles />
-          <FaqSection />
-          <OnlineConsultation />
+          <Suspense fallback={null}>
+            <About />
+            <PrakritiAssessment />
+            <Services />
+            <ClinicFacilities />
+            <Testimonials />
+            <LatestArticles />
+            <FaqSection />
+            <OnlineConsultation />
+          </Suspense>
         </div>
       </main>
-      <Footer />
-      <FloatingCTA />
+      <Suspense fallback={null}>
+        <Footer />
+        <FloatingCTA />
+      </Suspense>
     </div>
   );
 }

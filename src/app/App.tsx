@@ -1,16 +1,49 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router";
 import { Analytics } from "@vercel/analytics/react";
-import { HomePage } from "./pages/HomePage";
-import { ServicePageView } from "./pages/ServicePage";
-import { BlogIndexPage } from "./pages/BlogIndexPage";
-import { BlogPostPageView } from "./pages/BlogPostPage";
-import { TreatmentsIndexPage } from "./pages/TreatmentsIndexPage";
-import { SymptomTrackerPage } from "./pages/SymptomTrackerPage";
-import { DoctorPage } from "./pages/DoctorPage";
 import { ScrollToHash } from "./components/ScrollToHash";
 import { AssistantWidget } from "./components/AssistantWidget";
-import { SERVICE_PAGES } from "./config/servicePages";
-import { BLOG_POSTS } from "./config/blogPosts";
+import { SERVICE_SLUGS } from "./config/serviceNav";
+import { BLOG_SLUGS } from "./config/blogNav";
+
+const HomePage = lazy(() =>
+  import("./pages/HomePage").then((m) => ({ default: m.HomePage })),
+);
+const ServicePageView = lazy(() =>
+  import("./pages/ServicePage").then((m) => ({ default: m.ServicePageView })),
+);
+const BlogIndexPage = lazy(() =>
+  import("./pages/BlogIndexPage").then((m) => ({ default: m.BlogIndexPage })),
+);
+const BlogPostPageView = lazy(() =>
+  import("./pages/BlogPostPage").then((m) => ({
+    default: m.BlogPostPageView,
+  })),
+);
+const TreatmentsIndexPage = lazy(() =>
+  import("./pages/TreatmentsIndexPage").then((m) => ({
+    default: m.TreatmentsIndexPage,
+  })),
+);
+const SymptomTrackerPage = lazy(() =>
+  import("./pages/SymptomTrackerPage").then((m) => ({
+    default: m.SymptomTrackerPage,
+  })),
+);
+const DoctorPage = lazy(() =>
+  import("./pages/DoctorPage").then((m) => ({ default: m.DoctorPage })),
+);
+
+function RouteFallback() {
+  return (
+    <div
+      className="flex min-h-[40vh] items-center justify-center bg-surface text-ink-muted"
+      aria-busy="true"
+    >
+      <span className="sr-only">Loading</span>
+    </div>
+  );
+}
 
 export default function App() {
   return (
@@ -18,27 +51,29 @@ export default function App() {
       <ScrollToHash />
       <AssistantWidget />
       <Analytics />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/doctor" element={<DoctorPage />} />
-        <Route path="/treatments" element={<TreatmentsIndexPage />} />
-        <Route path="/blog" element={<BlogIndexPage />} />
-        <Route path="/symptom-tracker" element={<SymptomTrackerPage />} />
-        {BLOG_POSTS.map((post) => (
-          <Route
-            key={post.slug}
-            path={`/blog/${post.slug}`}
-            element={<BlogPostPageView slug={post.slug} />}
-          />
-        ))}
-        {SERVICE_PAGES.map((page) => (
-          <Route
-            key={page.slug}
-            path={`/${page.slug}`}
-            element={<ServicePageView slug={page.slug} />}
-          />
-        ))}
-      </Routes>
+      <Suspense fallback={<RouteFallback />}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/doctor" element={<DoctorPage />} />
+          <Route path="/treatments" element={<TreatmentsIndexPage />} />
+          <Route path="/blog" element={<BlogIndexPage />} />
+          <Route path="/symptom-tracker" element={<SymptomTrackerPage />} />
+          {BLOG_SLUGS.map((slug) => (
+            <Route
+              key={slug}
+              path={`/blog/${slug}`}
+              element={<BlogPostPageView slug={slug} />}
+            />
+          ))}
+          {SERVICE_SLUGS.map((slug) => (
+            <Route
+              key={slug}
+              path={`/${slug}`}
+              element={<ServicePageView slug={slug} />}
+            />
+          ))}
+        </Routes>
+      </Suspense>
     </>
   );
 }

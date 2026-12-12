@@ -1,31 +1,25 @@
-import type { ReactNode } from "react";
-import leafDoctorWavePointGif from "../../assets/leaf-doctor-wave-point.gif";
+import leafDoctorPng from "../../assets/leaf-doctor-doodle.png";
 
 type DoodleCtaGuideProps = {
-  children: ReactNode;
+  children: React.ReactNode;
   className?: string;
 };
 
-/**
- * Mascot stands to the left of a CTA and loops: face forward → look/point → hold → forward.
- */
+/** Optional CTA guide with a light static doodle (not used on the critical path). */
 export function DoodleCtaGuide({ children, className = "" }: DoodleCtaGuideProps) {
   return (
-    <div
-      className={`relative inline-flex flex-row items-end gap-2 sm:gap-3 ${className}`}
-    >
+    <div className={`relative ${className}`}>
       <img
-        src={leafDoctorWavePointGif}
+        src={leafDoctorPng}
         alt=""
-        width={160}
-        height={160}
+        width={128}
+        height={114}
+        loading="lazy"
         decoding="async"
-        loading="eager"
-        draggable={false}
-        aria-hidden="true"
-        className="w-16 sm:w-20 h-auto object-contain shrink-0 select-none pointer-events-none"
+        className="pointer-events-none absolute -left-2 -top-10 w-16 select-none opacity-90 sm:w-20"
+        aria-hidden
       />
-      <div className="min-w-0 flex-1 sm:flex-initial">{children}</div>
+      {children}
     </div>
   );
 }

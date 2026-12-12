@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef, type PointerEvent } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type PointerEvent } from "react";
 import {
   motion,
   useMotionValue,
@@ -7,7 +7,7 @@ import {
 } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import heroAtmosphere from "../../assets/clinic-treatment-room.jpg";
-import PanchakarmaGif from "../../assets/doctor-patient-panchakarma-conversation.gif";
+import { HeroConsultationMedia } from "./HeroConsultationMedia";
 import { MagneticButton } from "./MagneticButton";
 import { PrimaryButton } from "./PrimaryButton";
 
@@ -22,6 +22,26 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
+  const [showThree, setShowThree] = useState(false);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    let idleId = 0;
+    const start = () => setShowThree(true);
+    const ric = window.requestIdleCallback;
+    if (typeof ric === "function") {
+      idleId = ric(start, { timeout: 2200 });
+    } else {
+      idleId = window.setTimeout(start, 1200) as unknown as number;
+    }
+    return () => {
+      if (typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      } else {
+        window.clearTimeout(idleId);
+      }
+    };
+  }, [prefersReducedMotion]);
 
   // Resting 3/4 view — pointer adds extra tilt on top
   const restTiltX = 10;
@@ -90,9 +110,11 @@ export function Hero() {
       <div className="absolute inset-0 z-[1] bg-gradient-to-t from-lux-night/90 via-transparent to-lux-night/35" />
       <div className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-[55%] bg-gradient-to-r from-lux-night/70 via-lux-night/25 to-transparent" />
 
-      <Suspense fallback={null}>
-        <HeroThreeBackground />
-      </Suspense>
+      {showThree ? (
+        <Suspense fallback={null}>
+          <HeroThreeBackground />
+        </Suspense>
+      ) : null}
       {/* Soft readability wash only — keeps glass luxury, no solid card */}
       <div className="pointer-events-none absolute inset-y-0 left-0 z-[3] w-[50%] bg-gradient-to-r from-lux-night/45 via-transparent to-transparent" />
 
@@ -236,8 +258,7 @@ export function Hero() {
                 <div className="relative [transform:translateZ(18px)]">
                   <div className="absolute -inset-[1px] rounded-[2.2rem] bg-gradient-to-br from-lux-gold-bright via-lux-gold/50 to-zinc-700/40 opacity-90" />
                   <div className="relative overflow-hidden rounded-[2rem] border border-lux-gold/35 bg-lux-night shadow-[20px_40px_80px_-20px_rgba(0,0,0,0.85),-8px_10px_30px_-12px_rgba(198,163,90,0.25)]">
-                    <img
-                      src={PanchakarmaGif}
+                    <HeroConsultationMedia
                       alt="Private online consultation with Dr. Harsita at Harsha Vedic"
                       className="block h-auto w-full"
                     />
