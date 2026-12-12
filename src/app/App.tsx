@@ -2,9 +2,14 @@ import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router";
 import { Analytics } from "@vercel/analytics/react";
 import { ScrollToHash } from "./components/ScrollToHash";
-import { AssistantWidget } from "./components/AssistantWidget";
 import { SERVICE_SLUGS } from "./config/serviceNav";
 import { BLOG_SLUGS } from "./config/blogNav";
+
+const AssistantWidget = lazy(() =>
+  import("./components/AssistantWidget").then((m) => ({
+    default: m.AssistantWidget,
+  })),
+);
 
 const HomePage = lazy(() =>
   import("./pages/HomePage").then((m) => ({ default: m.HomePage })),
@@ -49,7 +54,9 @@ export default function App() {
   return (
     <>
       <ScrollToHash />
-      <AssistantWidget />
+      <Suspense fallback={null}>
+        <AssistantWidget />
+      </Suspense>
       <Analytics />
       <Suspense fallback={<RouteFallback />}>
         <Routes>

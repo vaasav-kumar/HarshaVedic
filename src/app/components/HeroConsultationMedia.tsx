@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import posterSrc from "../../assets/hero-consultation-poster.webp";
-import animatedSrc from "../../assets/hero-consultation.webp";
+import consultationGif from "../../assets/doctor-patient-panchakarma-conversation.gif";
 
 type HeroConsultationMediaProps = {
   alt: string;
@@ -9,8 +9,8 @@ type HeroConsultationMediaProps = {
 };
 
 /**
- * LCP-friendly phone media: tiny WebP poster first, animated WebP only when
- * visible and the browser is idle (skipped when reduced motion is preferred).
+ * Luxury animated consultation GIF with a tiny WebP poster for LCP.
+ * GIF loads only after the phone is visible and the browser is idle.
  */
 export function HeroConsultationMedia({
   alt,
@@ -29,22 +29,22 @@ export function HeroConsultationMedia({
     let idleId = 0;
     let cancelled = false;
 
-    const loadAnimated = () => {
+    const loadGif = () => {
       if (cancelled) return;
       const img = new Image();
       img.decoding = "async";
       img.onload = () => {
-        if (!cancelled) setSrc(animatedSrc);
+        if (!cancelled) setSrc(consultationGif);
       };
-      img.src = animatedSrc;
+      img.src = consultationGif;
     };
 
     const schedule = () => {
       const ric = window.requestIdleCallback;
       if (typeof ric === "function") {
-        idleId = ric(() => loadAnimated(), { timeout: 2500 });
+        idleId = ric(() => loadGif(), { timeout: 2800 });
       } else {
-        idleId = window.setTimeout(loadAnimated, 900) as unknown as number;
+        idleId = window.setTimeout(loadGif, 1100) as unknown as number;
       }
     };
 
@@ -54,7 +54,7 @@ export function HeroConsultationMedia({
         observer.disconnect();
         schedule();
       },
-      { rootMargin: "120px" },
+      { rootMargin: "160px" },
     );
     observer.observe(el);
 
@@ -75,8 +75,8 @@ export function HeroConsultationMedia({
       src={src}
       alt={alt}
       className={className}
-      width={360}
-      height={640}
+      width={480}
+      height={850}
       decoding="async"
       fetchPriority="low"
     />

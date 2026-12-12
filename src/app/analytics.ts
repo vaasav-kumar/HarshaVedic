@@ -1,44 +1,20 @@
 import { track as vercelTrack } from "@vercel/analytics";
 
-const FIREBASE_VERSION = "12.12.0";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyChVfU7SO4y7fiu1colHQvKlTDv4OPkVzg",
-  authDomain: "harshavedic-c0f7c.firebaseapp.com",
-  projectId: "harshavedic-c0f7c",
-  storageBucket: "harshavedic-c0f7c.firebasestorage.app",
-  messagingSenderId: "837589964615",
-  appId: "1:837589964615:web:04e6da89362c3b45a69e62",
-  measurementId: "G-LP7M2X30F4",
-};
+const GA_MEASUREMENT_ID = "G-LP7M2X30F4";
 
 type AnalyticsParams = Record<string, string | number | boolean | undefined>;
 
-type FirebaseLogEvent = (
-  analytics: unknown,
-  eventName: string,
-  params?: AnalyticsParams,
-) => void;
-
 type QueuedEvent = { name: string; params?: AnalyticsParams };
 
-let firebaseReady = false;
-let firebaseAnalytics: unknown = null;
-let firebaseLogEvent: FirebaseLogEvent | null = null;
-const queue: QueuedEvent[] = [];
-
-function flushQueue() {
-  if (!firebaseReady || !firebaseLogEvent || !firebaseAnalytics) return;
-  while (queue.length > 0) {
-    const next = queue.shift();
-    if (!next) break;
-    try {
-      firebaseLogEvent(firebaseAnalytics, next.name, next.params);
-    } catch {
-      // Ignore individual event failures.
-    }
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
   }
 }
+
+let gtagReady = false;
+const queue: QueuedEvent[] = [];
 
 function cleanParams(params?: AnalyticsParams) {
   if (!params) return undefined;
@@ -49,7 +25,20 @@ function cleanParams(params?: AnalyticsParams) {
   return Object.keys(cleaned).length > 0 ? cleaned : undefined;
 }
 
-/** Fire a custom event to Firebase + Vercel Analytics (non-blocking). */
+function flushQueue() {
+  if (!gtagReady || typeof window.gtag !== "function") return;
+  while (queue.length > 0) {
+    const next = queue.shift();
+    if (!next) break;
+    try {
+      window.gtag("event", next.name, next.params);
+    } catch {
+      // Ignore individual event failures.
+    }
+  }
+}
+
+/** Fire a custom event to GA4 + Vercel Analytics (non-blocking). */
 export function trackEvent(name: string, params?: AnalyticsParams) {
   if (typeof window === "undefined") return;
 
@@ -61,11 +50,11 @@ export function trackEvent(name: string, params?: AnalyticsParams) {
     // Vercel Analytics is optional.
   }
 
-  if (firebaseReady && firebaseLogEvent && firebaseAnalytics) {
+  if (gtagReady && typeof window.gtag === "function") {
     try {
-      firebaseLogEvent(firebaseAnalytics, name, cleaned);
+      window.gtag("event", name, cleaned);
     } catch {
-      // Ignore Firebase failures.
+      // Ignore GA failures.
     }
     return;
   }
@@ -73,43 +62,66 @@ export function trackEvent(name: string, params?: AnalyticsParams) {
   queue.push({ name, params: cleaned });
 }
 
-/** Load analytics after the app mounts so CDN failures never block rendering. */
+function loadGtag() {
+  if (typeof window === "undefined" || gtagReady) return;
+  if (document.getElementById("ga4-gtag")) {
+    gtagReady = true;
+    flushQueue();
+    return;
+  }
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag(...args: unknown[]) {
+    window.dataLayer?.push(args);
+  };
+  window.gtag("js", new Date());
+  window.gtag("config", GA_MEASUREMENT_ID, {
+    send_page_view: true,
+    anonymize_ip: true,
+  });
+
+  const script = document.createElement("script");
+  script.id = "ga4-gtag";
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+  script.onload = () => {
+    gtagReady = true;
+    flushQueue();
+  };
+  document.head.appendChild(script);
+}
+
+/**
+ * Load analytics after idle / first interaction so third-party JS never
+ * blocks first paint. Uses minified gtag (passes minify audits) instead of
+ * Firebase modular ESM.
+ */
 export function initAnalytics() {
   if (typeof window === "undefined") return;
 
-  void (async () => {
-    try {
-      const [{ initializeApp }, { getAnalytics, logEvent }] = await Promise.all(
-        [
-          import(
-            /* @vite-ignore */
-            `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/firebase-app.js`
-          ),
-          import(
-            /* @vite-ignore */
-            `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/firebase-analytics.js`
-          ),
-        ],
-      );
+  let started = false;
+  const start = () => {
+    if (started) return;
+    started = true;
+    cleanup();
+    loadGtag();
+  };
 
-      const app = initializeApp(firebaseConfig);
-      firebaseAnalytics = getAnalytics(app);
-      firebaseLogEvent = logEvent as FirebaseLogEvent;
-      firebaseReady = true;
-      flushQueue();
+  const onInteract = () => start();
+  const cleanup = () => {
+    window.removeEventListener("pointerdown", onInteract);
+    window.removeEventListener("keydown", onInteract);
+    window.removeEventListener("scroll", onInteract);
+  };
 
-      // Keep page_view Firebase-only; Vercel already auto-tracks pageviews.
-      window.setTimeout(() => {
-        try {
-          firebaseLogEvent?.(firebaseAnalytics, "page_view", {
-            page_path: window.location.pathname || "/",
-          });
-        } catch {
-          // Ignore.
-        }
-      }, 3000);
-    } catch {
-      // Analytics is optional; ignore blocked CDN/network failures.
-    }
-  })();
+  window.addEventListener("pointerdown", onInteract, { once: true, passive: true });
+  window.addEventListener("keydown", onInteract, { once: true });
+  window.addEventListener("scroll", onInteract, { once: true, passive: true });
+
+  const ric = window.requestIdleCallback;
+  if (typeof ric === "function") {
+    ric(() => start(), { timeout: 8000 });
+  } else {
+    window.setTimeout(start, 5000);
+  }
 }

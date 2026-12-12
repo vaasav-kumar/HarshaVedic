@@ -12,6 +12,7 @@ import {
 import { SERVICE_NAV } from "../config/serviceNav";
 import { BLOG_NAV } from "../config/blogNav";
 import { NewTag } from "./NewTag";
+import { LazyMapEmbed } from "./LazyMapEmbed";
 
 export function Footer() {
   const featuredArticles = BLOG_NAV.slice(0, 5);
@@ -390,16 +391,11 @@ export function Footer() {
                 </div>
               </div>
             </div>
-            <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-white/15 shadow-xl">
-              <iframe
-                src={GOOGLE_MAPS_EMBED_URL}
-                className="absolute inset-0 w-full h-full border-0"
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                title="Harsha Vedic Ayurveda Clinic location on Google Maps"
-              />
-            </div>
+            <LazyMapEmbed
+              src={GOOGLE_MAPS_EMBED_URL}
+              title="Harsha Vedic Ayurveda Clinic location on Google Maps"
+              className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/15 shadow-xl"
+            />
           </div>
         </div>
 

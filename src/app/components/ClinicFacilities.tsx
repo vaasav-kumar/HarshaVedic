@@ -8,9 +8,9 @@ import {
 } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { DoodleUnderline } from "./DoodleUnderline";
-import ClinicTreatmentRoom from "../../assets/clinic-treatment-room.jpg";
-import ClinicExterior from "../../assets/clinic-exterior.jpg";
-import ClinicSteamTherapy from "../../assets/clinic-steam-therapy.jpg";
+import ClinicTreatmentRoom from "../../assets/clinic-treatment-room.webp";
+import ClinicExterior from "../../assets/clinic-exterior.webp";
+import ClinicSteamTherapy from "../../assets/clinic-steam-therapy.webp";
 import { ClinicRibbon } from "./ClinicRibbon";
 import { GOOGLE_MAPS_LISTING_URL } from "../config/seo";
 import { ds } from "../designSystem";

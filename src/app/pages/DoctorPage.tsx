@@ -37,7 +37,7 @@ import {
   SITE_NAME,
 } from "../config/seo";
 import { DOCTOR_PAGE } from "../config/doctorPage";
-import Doctor from "../../assets/doctor-harsita-consultation.jpg";
+import Doctor from "../../assets/doctor-harsita-consultation.webp";
 
 export function DoctorPage() {
   return (

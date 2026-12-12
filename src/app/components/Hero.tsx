@@ -6,7 +6,7 @@ import {
   useSpring,
 } from "motion/react";
 import { ArrowRight } from "lucide-react";
-import heroAtmosphere from "../../assets/clinic-treatment-room.jpg";
+import heroAtmosphere from "../../assets/clinic-treatment-room.webp";
 import { HeroConsultationMedia } from "./HeroConsultationMedia";
 import { MagneticButton } from "./MagneticButton";
 import { PrimaryButton } from "./PrimaryButton";
@@ -115,6 +115,7 @@ export function Hero() {
           <HeroThreeBackground />
         </Suspense>
       ) : null}
+
       {/* Soft readability wash only — keeps glass luxury, no solid card */}
       <div className="pointer-events-none absolute inset-y-0 left-0 z-[3] w-[50%] bg-gradient-to-r from-lux-night/45 via-transparent to-transparent" />
 

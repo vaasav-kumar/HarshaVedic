@@ -97,15 +97,27 @@ export default defineConfig({
 
   build: {
     target: "es2020",
+    minify: "esbuild",
+    cssMinify: true,
     cssCodeSplit: true,
+    sourcemap: false,
+    modulePreload: {
+      // Avoid injecting dozens of modulepreload hints (inflates request count).
+      resolveDependencies: (_filename, deps) => deps.slice(0, 4),
+    },
     rollupOptions: {
       output: {
         manualChunks(id) {
           if (id.includes("node_modules/three")) return "three";
-          if (id.includes("node_modules/motion")) return "motion";
-          if (id.includes("node_modules/lucide-react")) return "icons";
-          if (id.includes("node_modules/react-dom")) return "react-vendor";
+          if (
+            id.includes("node_modules/react-dom") ||
+            id.includes("node_modules/react/") ||
+            id.includes("node_modules/scheduler")
+          ) {
+            return "react-vendor";
+          }
           if (id.includes("node_modules/react-router")) return "router";
+          if (id.includes("node_modules/motion")) return "motion";
         },
       },
     },

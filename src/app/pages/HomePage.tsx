@@ -1,14 +1,13 @@
 import { lazy, Suspense } from "react";
 import { Header } from "../components/Header";
 import { Hero } from "../components/Hero";
+import { About } from "../components/About";
 import { SoftSectionEdges } from "../components/SoftSectionEdges";
 import { SeoStructuredData } from "../components/SeoStructuredData";
 import { SeoHead } from "../components/SeoHead";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SEO_KEYWORDS } from "../config/seo";
 
-const About = lazy(() =>
-  import("../components/About").then((m) => ({ default: m.About })),
-);
+/** Heavier below-fold sections — keep request count down by not splitting every block. */
 const PrakritiAssessment = lazy(() =>
   import("../components/PrakritiAssessment").then((m) => ({
     default: m.PrakritiAssessment,
@@ -70,8 +69,8 @@ export function HomePage() {
         <Hero />
         <div className="relative overflow-x-clip bg-gradient-to-b from-surface via-lux-ivory to-brand-mist/40">
           <SoftSectionEdges />
+          <About />
           <Suspense fallback={null}>
-            <About />
             <PrakritiAssessment />
             <Services />
             <ClinicFacilities />

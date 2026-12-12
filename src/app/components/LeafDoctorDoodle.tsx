@@ -1,8 +1,8 @@
-import leafDoctorPng from "../../assets/leaf-doctor-doodle.png";
-import kaphaEarthWebp from "../../assets/doodle-kapha-earth.webp";
-import vataWindWebp from "../../assets/doodle-vata-wind.webp";
-import vataThinkingWebp from "../../assets/doodle-vata-thinking.webp";
-import herbalBottleWebp from "../../assets/doodle-herbal-bottle.webp";
+import leafDoctorGif from "../../assets/leaf-doctor-doodle.gif";
+import kaphaEarthGif from "../../assets/doodle-kapha-earth.gif";
+import vataWindGif from "../../assets/doodle-vata-wind.gif";
+import vataThinkingGif from "../../assets/doodle-vata-thinking.gif";
+import herbalBottleGif from "../../assets/doodle-herbal-bottle.gif";
 
 export type DoodleCharacter =
   | "leaf-doctor"
@@ -16,33 +16,33 @@ const DOODLES: Record<
   { src: string; width: number; height: number; alt: string }
 > = {
   "leaf-doctor": {
-    src: leafDoctorPng,
-    width: 256,
-    height: 228,
+    src: leafDoctorGif,
+    width: 320,
+    height: 284,
     alt: "Harsha Vedic leaf doctor doodle",
   },
   kapha: {
-    src: kaphaEarthWebp,
-    width: 220,
-    height: 192,
+    src: kaphaEarthGif,
+    width: 300,
+    height: 262,
     alt: "Kapha earth buddy doodle",
   },
   vata: {
-    src: vataWindWebp,
-    width: 220,
-    height: 190,
+    src: vataWindGif,
+    width: 300,
+    height: 259,
     alt: "Vata wind spirit doodle",
   },
   "vata-thinking": {
-    src: vataThinkingWebp,
-    width: 220,
-    height: 220,
+    src: vataThinkingGif,
+    width: 300,
+    height: 300,
     alt: "Vata wind spirit thinking doodle",
   },
   bottle: {
-    src: herbalBottleWebp,
-    width: 220,
-    height: 194,
+    src: herbalBottleGif,
+    width: 300,
+    height: 264,
     alt: "Herbal bottle doodle",
   },
 };
@@ -55,8 +55,7 @@ type LeafDoctorDoodleProps = {
 };
 
 /**
- * Decorative doodle mascots. Leaf doctor uses a static PNG; others use
- * compressed animated WebP. All load lazily off the critical path.
+ * Animated doodle mascots (GIF). Lazy-loaded so they stay off the LCP path.
  */
 export function LeafDoctorDoodle({
   character = "leaf-doctor",
