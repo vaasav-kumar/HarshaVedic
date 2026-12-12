@@ -32,6 +32,7 @@ export function Header() {
 
   useEffect(() => {
     lastScrollY.current = window.scrollY;
+    let raf = 0;
 
     const syncTheme = () => {
       if (!isHome) {
@@ -47,21 +48,20 @@ export function Header() {
       setOnDark(hero.getBoundingClientRect().bottom > 96);
     };
 
-    const onScroll = () => {
+    const applyScroll = () => {
+      raf = 0;
       const y = Math.max(0, window.scrollY);
       const delta = y - lastScrollY.current;
       const nearTop = y < 48;
 
       if (nearTop) {
         setIsHeaderVisible(true);
-      } else if (delta > 6) {
-        // Scrolling down — fade/slide header away
+      } else if (delta > 8) {
         setIsHeaderVisible(false);
         setIsMenuOpen(false);
         setIsTreatmentsOpen(false);
         setIsMobileTreatmentsOpen(false);
-      } else if (delta < -6) {
-        // Scrolling up — bring header back with fade
+      } else if (delta < -8) {
         setIsHeaderVisible(true);
       }
 
@@ -69,11 +69,17 @@ export function Header() {
       syncTheme();
     };
 
+    const onScroll = () => {
+      if (raf) return;
+      raf = window.requestAnimationFrame(applyScroll);
+    };
+
     syncTheme();
-    onScroll();
+    applyScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", syncTheme);
     return () => {
+      if (raf) window.cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", syncTheme);
     };

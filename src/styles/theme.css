@@ -354,10 +354,87 @@
     will-change: transform, opacity;
   }
 
+  /* Services / treatments soft orbs — GPU-friendly, pausable via parent */
+  @keyframes section-orb-a {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    33% {
+      transform: translate3d(40px, -50px, 0) scale(1.12);
+    }
+    66% {
+      transform: translate3d(-20px, 30px, 0) scale(0.94);
+    }
+  }
+  @keyframes section-orb-b {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    33% {
+      transform: translate3d(-45px, 35px, 0) scale(0.92);
+    }
+    66% {
+      transform: translate3d(25px, -40px, 0) scale(1.1);
+    }
+  }
+  @keyframes section-orb-c {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(30px, -25px, 0) scale(1.08);
+    }
+  }
+  @keyframes section-orb-d {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(-25px, 30px, 0) scale(1.06);
+    }
+  }
+  @keyframes section-orb-e {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(40px, -30px, 0) scale(1.15);
+    }
+  }
+
+  .animate-section-orb-a {
+    animation: section-orb-a 14s ease-in-out infinite;
+  }
+  .animate-section-orb-b {
+    animation: section-orb-b 16s ease-in-out infinite;
+  }
+  .animate-section-orb-c {
+    animation: section-orb-c 15s ease-in-out infinite;
+  }
+  .animate-section-orb-d {
+    animation: section-orb-d 12s ease-in-out infinite;
+  }
+  .animate-section-orb-e {
+    animation: section-orb-e 18s ease-in-out infinite;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .animate-hang-swing {
       animation: none;
       transform: rotate(-1.5deg);
+    }
+
+    .animate-section-orb-a,
+    .animate-section-orb-b,
+    .animate-section-orb-c,
+    .animate-section-orb-d,
+    .animate-section-orb-e {
+      animation: none;
     }
 
     .animate-ecg-scroll {

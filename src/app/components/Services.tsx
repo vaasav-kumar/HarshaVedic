@@ -15,6 +15,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { TiltCard } from "./TiltCard";
+import { SectionLightBackground } from "./SectionLightBackground";
 import PanchakarmaDetox from "../../assets/panchakarma-detox.webp";
 import HerbalTreatments from "../../assets/herbal-treatments.webp";
 import TherapeuticMassages from "../../assets/therapeutic-massages.webp";
@@ -121,11 +122,14 @@ export function Services() {
     },
   ];
 
+  // Natural height (not forced 100svh) — stacked full-viewport panels make upward scroll feel stuck
   const panelShell =
-    "relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center py-16 sm:py-20 md:py-24";
+    "relative z-10 flex scroll-mt-24 flex-col justify-center py-16 sm:py-20 md:py-24";
 
   return (
-    <div className="relative overflow-hidden bg-transparent">
+    <div className="relative overflow-x-clip bg-transparent [overflow-anchor:none]">
+      <SectionLightBackground />
+
       <section id="services" className={panelShell}>
         <div className="container relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
           <motion.div
@@ -245,7 +249,7 @@ export function Services() {
               <motion.div key={page.slug} variants={cardIn}>
                 <Link
                   to={`/${page.slug}`}
-                  className="group relative flex h-full cursor-pointer items-start gap-4 overflow-hidden rounded-3xl border border-brand-border/45 bg-white/80 p-5 shadow-[0_14px_36px_-22px_rgba(21,128,61,0.28)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-brand/35 hover:bg-white hover:shadow-[0_22px_48px_-20px_rgba(21,128,61,0.35)]"
+                  className="group relative flex h-full cursor-pointer items-start gap-4 overflow-hidden rounded-3xl border border-brand-border/45 bg-white/90 p-5 shadow-[0_14px_36px_-22px_rgba(21,128,61,0.28)] transition-all duration-300 hover:-translate-y-1 hover:border-brand/35 hover:bg-white hover:shadow-[0_22px_48px_-20px_rgba(21,128,61,0.35)]"
                 >
                   <div
                     className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-sm font-bold text-white shadow-md ${

@@ -1,4 +1,11 @@
-import { lazy, Suspense, useEffect, useRef, useState, type PointerEvent } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent,
+} from "react";
 import {
   motion,
   useMotionValue,
@@ -128,7 +135,10 @@ export function Hero() {
               transition={{ ...t, delay: 0.05 }}
               className="flex items-center gap-4"
             >
-              <span className="h-px w-12 bg-gradient-to-r from-lux-gold to-transparent" aria-hidden />
+              <span
+                className="h-px w-12 bg-gradient-to-r from-lux-gold to-transparent"
+                aria-hidden
+              />
               <p className="font-body-heading text-[11px] sm:text-xs tracking-[0.35em] uppercase text-lux-gold-bright [text-shadow:0_2px_16px_rgba(0,0,0,0.85)]">
                 Ayurveda · Medavakkam · Chennai
               </p>
@@ -198,11 +208,11 @@ export function Hero() {
               <li className="text-lux-gold" aria-hidden>
                 ◆
               </li>
-              <li>Mon–Sat · 10–8:30</li>
+              <li>Mon–Sat · 10AM - 8:30PM</li>
               <li className="text-lux-gold" aria-hidden>
                 ◆
               </li>
-              <li>Medavakkam</li>
+              <li>Chennai</li>
             </motion.ul>
           </div>
 
@@ -227,11 +237,7 @@ export function Hero() {
                   rotateY: prefersReducedMotion ? restTiltY : tiltY,
                   transformPerspective: 1400,
                 }}
-                animate={
-                  prefersReducedMotion
-                    ? undefined
-                    : { y: [0, -12, 0] }
-                }
+                animate={prefersReducedMotion ? undefined : { y: [0, -12, 0] }}
                 transition={
                   prefersReducedMotion
                     ? undefined
@@ -258,14 +264,13 @@ export function Hero() {
                 {/* Front face */}
                 <div className="relative [transform:translateZ(18px)]">
                   <div className="absolute -inset-[1px] rounded-[2.2rem] bg-gradient-to-br from-lux-gold-bright via-lux-gold/50 to-zinc-700/40 opacity-90" />
-                  <div className="relative overflow-hidden rounded-[2rem] border border-lux-gold/35 bg-lux-night shadow-[20px_40px_80px_-20px_rgba(0,0,0,0.85),-8px_10px_30px_-12px_rgba(198,163,90,0.25)]">
+                  <div className="relative overflow-hidden rounded-[2rem] border border-lux-gold/35 bg-white shadow-[20px_40px_80px_-20px_rgba(0,0,0,0.85),-8px_10px_30px_-12px_rgba(198,163,90,0.25)]">
                     <HeroConsultationMedia
-                      alt="Private online consultation with Dr. Harsita at Harsha Vedic"
+                      alt="Instagram chat consultation with Dr. Harsita at Harsha Vedic"
                       className="block h-auto w-full"
                     />
-                    {/* Specular glass sheen */}
-                    <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.22)_0%,rgba(255,255,255,0.05)_22%,transparent_42%)]" />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-lux-night/45 via-transparent to-white/5" />
+                    {/* Light specular sheen — keep chat readable */}
+                    <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.18)_0%,rgba(255,255,255,0.04)_18%,transparent_38%)]" />
                   </div>
                 </div>
               </motion.div>

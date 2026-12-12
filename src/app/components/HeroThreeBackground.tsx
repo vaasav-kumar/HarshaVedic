@@ -155,14 +155,24 @@ function CssFallbackBackground() {
 export function HeroThreeBackground() {
   const mountRef = useRef<HTMLDivElement>(null);
   const [useFallback, setUseFallback] = useState(false);
+  const inViewRef = useRef(true);
 
   useEffect(() => {
     const mount = mountRef.current;
     if (!mount) return;
 
+    const root = mount.parentElement ?? mount;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inViewRef.current = Boolean(entry?.isIntersecting);
+      },
+      { rootMargin: "80px", threshold: 0.05 },
+    );
+    io.observe(root);
+
     if (!canCreateWebGL()) {
       setUseFallback(true);
-      return;
+      return () => io.disconnect();
     }
 
     const reducedMotion = window.matchMedia(
@@ -179,7 +189,7 @@ export function HeroThreeBackground() {
       });
     } catch {
       setUseFallback(true);
-      return;
+      return () => io.disconnect();
     }
 
     // Some environments construct the renderer but still have a lost/null context
@@ -187,7 +197,7 @@ export function HeroThreeBackground() {
     if (!gl) {
       renderer.dispose();
       setUseFallback(true);
-      return;
+      return () => io.disconnect();
     }
 
     const scene = new THREE.Scene();
@@ -289,6 +299,10 @@ export function HeroThreeBackground() {
     const animate = () => {
       if (disposed) return;
       frameId = requestAnimationFrame(animate);
+
+      // Skip WebGL work while hero is off-screen — keeps upward scroll smooth
+      if (!inViewRef.current) return;
+
       const t = clock.getElapsedTime();
 
       pointer.x += (pointer.tx - pointer.x) * 0.07;
@@ -348,6 +362,7 @@ export function HeroThreeBackground() {
     return () => {
       disposed = true;
       cancelAnimationFrame(frameId);
+      io.disconnect();
       ro.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
