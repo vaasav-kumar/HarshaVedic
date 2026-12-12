@@ -9,11 +9,13 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isTreatmentsOpen, setIsTreatmentsOpen] = useState(false);
   const [isMobileTreatmentsOpen, setIsMobileTreatmentsOpen] = useState(false);
-  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
-  const treatmentsRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const navigate = useNavigate();
   const isHome = location.pathname === "/";
+  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
+  const [onDark, setOnDark] = useState(isHome);
+  const treatmentsRef = useRef<HTMLDivElement>(null);
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -29,40 +31,51 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    const updateVisibility = () => {
-      if (isHome) {
-        const secondSection = document.getElementById("about");
-        if (secondSection) {
-          const shouldShow = secondSection.getBoundingClientRect().top > 72;
-          setIsHeaderVisible(shouldShow);
-          if (!shouldShow) {
-            setIsMenuOpen(false);
-            setIsTreatmentsOpen(false);
-          }
-          return;
-        }
-      }
+    lastScrollY.current = window.scrollY;
 
-      const firstSection = document.querySelector<HTMLElement>("main section");
-      if (firstSection) {
-        const shouldShow = firstSection.getBoundingClientRect().bottom > 96;
-        setIsHeaderVisible(shouldShow);
-        if (!shouldShow) {
-          setIsMenuOpen(false);
-          setIsTreatmentsOpen(false);
-        }
+    const syncTheme = () => {
+      if (!isHome) {
+        setOnDark(false);
         return;
       }
-
-      setIsHeaderVisible(window.scrollY < 80);
+      const hero = document.getElementById("home");
+      if (!hero) {
+        setOnDark(window.scrollY < 80);
+        return;
+      }
+      // Dark glass while hero still covers the header band
+      setOnDark(hero.getBoundingClientRect().bottom > 96);
     };
 
-    updateVisibility();
-    window.addEventListener("scroll", updateVisibility, { passive: true });
-    window.addEventListener("resize", updateVisibility);
+    const onScroll = () => {
+      const y = Math.max(0, window.scrollY);
+      const delta = y - lastScrollY.current;
+      const nearTop = y < 48;
+
+      if (nearTop) {
+        setIsHeaderVisible(true);
+      } else if (delta > 6) {
+        // Scrolling down — fade/slide header away
+        setIsHeaderVisible(false);
+        setIsMenuOpen(false);
+        setIsTreatmentsOpen(false);
+        setIsMobileTreatmentsOpen(false);
+      } else if (delta < -6) {
+        // Scrolling up — bring header back with fade
+        setIsHeaderVisible(true);
+      }
+
+      lastScrollY.current = y;
+      syncTheme();
+    };
+
+    syncTheme();
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", syncTheme);
     return () => {
-      window.removeEventListener("scroll", updateVisibility);
-      window.removeEventListener("resize", updateVisibility);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", syncTheme);
     };
   }, [isHome, location.pathname]);
 
@@ -74,9 +87,6 @@ export function Header() {
       navigate(`/#${id}`);
     }
   };
-
-  // Home hero is cinematic dark — use ivory links; other pages keep ink on light glass
-  const onDark = isHome;
   const navLinkClass = onDark
     ? "cursor-pointer text-lux-ivory/90 hover:text-lux-gold-bright transition font-medium text-sm whitespace-nowrap"
     : "cursor-pointer text-gray-700 hover:text-green-800 transition font-medium text-sm whitespace-nowrap";
@@ -89,10 +99,10 @@ export function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 pointer-events-none transition-all duration-300 ease-out ${
+      className={`fixed top-0 left-0 right-0 z-50 pointer-events-none transition-[opacity,transform] duration-500 ease-out ${
         isHeaderVisible
           ? "opacity-100 translate-y-0"
-          : "opacity-0 -translate-y-full pointer-events-none"
+          : "pointer-events-none -translate-y-full opacity-0"
       }`}
       aria-hidden={!isHeaderVisible}
     >
@@ -277,10 +287,10 @@ export function Header() {
               </Link>
               <button
                 onClick={() => goToSection("prakriti")}
-                className={`${mobileLinkClass} relative inline-flex items-center gap-2 w-fit`}
+                className={`${mobileLinkClass} inline-flex w-fit items-center gap-2`}
               >
-                <NewTag className="-top-2.5 left-0 translate-x-0" />
                 Prakriti Test
+                <NewTag variant="inline" />
               </button>
               <button
                 onClick={() => goToSection("services")}
@@ -332,11 +342,11 @@ export function Header() {
               </Link>
               <Link
                 to="/symptom-tracker"
-                className={`${mobileLinkClass} relative inline-flex items-center gap-2 w-fit`}
+                className={`${mobileLinkClass} inline-flex w-fit items-center gap-2`}
                 onClick={() => setIsMenuOpen(false)}
               >
-                <NewTag className="-top-2.5 left-0 translate-x-0" />
                 Symptom Tracker
+                <NewTag variant="inline" />
               </Link>
 
               <div

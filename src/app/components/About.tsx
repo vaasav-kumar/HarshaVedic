@@ -91,7 +91,10 @@ export function About() {
   ];
 
   return (
-    <section id="about" className={ds.sectionSurface}>
+    <section
+      id="about"
+      className="relative flex min-h-[100svh] scroll-mt-24 flex-col justify-center overflow-hidden bg-transparent py-16 sm:py-20 md:py-24"
+    >
       <div className="pointer-events-none absolute top-6 left-4 z-20 hidden sm:block md:top-10 md:left-8 lg:top-12 lg:left-12">
         <LeafDoctorDoodle character="bottle" float className="w-20 md:w-24" />
       </div>

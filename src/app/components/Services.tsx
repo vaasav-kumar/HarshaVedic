@@ -126,7 +126,7 @@ export function Services() {
     "relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center py-16 sm:py-20 md:py-24";
 
   return (
-    <div className="relative overflow-hidden bg-gradient-to-b from-brand-mist via-surface to-lux-ivory">
+    <div className="relative overflow-hidden bg-transparent">
       <SectionLightThreeBackground />
 
       <section id="services" className={panelShell}>
@@ -175,7 +175,7 @@ export function Services() {
                     to={service.to}
                     className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border border-brand-border/40 bg-white shadow-[0_12px_32px_-20px_rgba(21,128,61,0.2)] transition-colors duration-300 hover:border-brand/40"
                   >
-                    <div className="relative aspect-[5/3] overflow-hidden">
+                    <div className="relative aspect-[2/1] overflow-hidden sm:aspect-[5/3]">
                       <ImageWithFallback
                         src={service.image}
                         alt={service.title}

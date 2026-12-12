@@ -254,6 +254,48 @@
     will-change: transform;
   }
 
+  /* Clinic ribbon — infinite left → right marquee */
+  @keyframes marquee-ltr {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  .animate-marquee-ltr {
+    animation: marquee-ltr 42s linear infinite;
+    will-change: transform;
+  }
+
+  /* Consultation form — slow paper-like 3D drift */
+  @keyframes paper-drift {
+    0%,
+    100% {
+      transform: perspective(1400px) rotateX(2.2deg) rotateY(-3.8deg)
+        translate3d(0, 0, 0);
+    }
+    25% {
+      transform: perspective(1400px) rotateX(-1.4deg) rotateY(2.6deg)
+        translate3d(0, -10px, 12px);
+    }
+    50% {
+      transform: perspective(1400px) rotateX(1.6deg) rotateY(3.4deg)
+        translate3d(4px, -4px, 6px);
+    }
+    75% {
+      transform: perspective(1400px) rotateX(-0.8deg) rotateY(-2.2deg)
+        translate3d(-3px, -12px, 10px);
+    }
+  }
+
+  .animate-paper-drift {
+    transform-style: preserve-3d;
+    animation: paper-drift 14s ease-in-out infinite;
+    will-change: transform;
+  }
+
   /* Leaf doodle CTA guide — wave “hi” and point at the button */
   @keyframes doodle-hi-wave {
     0%,
@@ -320,6 +362,16 @@
 
     .animate-ecg-scroll {
       animation: none;
+    }
+
+    .animate-marquee-ltr {
+      animation: none;
+      transform: translateX(0);
+    }
+
+    .animate-paper-drift {
+      animation: none;
+      transform: none;
     }
 
     .animate-doodle-hi-wave,

@@ -18,15 +18,12 @@ export function Footer() {
 
   return (
     <footer id="contact" className="relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-lux-night via-lux-forest to-brand-deep"></div>
-      <div
-        className="absolute inset-0 opacity-10"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 30-30 30L0 30 30 0z' fill='%23ffffff' fill-opacity='1' fill-rule='evenodd'/%3E%3C/svg%3E")`,
-        }}
-      ></div>
+      <div className="absolute inset-0 bg-gradient-to-b from-lux-night via-[#062818] to-lux-forest" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_15%_0%,rgba(198,163,90,0.14)_0%,transparent_45%),radial-gradient(ellipse_at_90%_80%,rgba(21,128,61,0.25)_0%,transparent_50%)]" />
+      <div className="pointer-events-none absolute -left-[10%] top-1/4 h-72 w-72 rounded-full bg-lux-gold/10 blur-3xl" />
+      <div className="pointer-events-none absolute -right-[8%] bottom-1/4 h-80 w-80 rounded-full bg-brand/20 blur-3xl" />
 
-      <div className="container mx-auto px-4 sm:px-6 py-12 md:py-16 relative z-10">
+      <div className="container relative z-10 mx-auto px-4 py-12 sm:px-6 md:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10 mb-10 md:mb-12">
           <div>
             <div className="flex items-center gap-3 mb-4 group">
@@ -41,12 +38,12 @@ export function Footer() {
                 <h3 className="font-body-heading font-bold text-xl text-white">
                   Harsha Vedic
                 </h3>
-                <p className="text-xs text-lux-mist">
+                <p className="text-xs text-white/75">
                   Ayurveda Clinic & Wellness Center in Medavakkam, Chennai
                 </p>
               </div>
             </div>
-            <p className="text-lux-mist mb-6 leading-relaxed">
+            <p className="mb-6 leading-relaxed text-white/80">
               Harsha Vedic brings Kerala Panchakarma, detox therapy, pain
               management, women's health, and stress relief from our Medavakkam
               clinic — serving Tambaram, Pallikaranai, Velachery, Perumbakkam,
@@ -154,15 +151,15 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-bold text-lg mb-4 text-white flex items-center gap-2">
-              <span className="w-1 h-6 bg-gradient-to-b from-lux-gold to-brand rounded-full"></span>
+            <h4 className="font-body-heading mb-4 flex items-center gap-2 text-lg font-bold text-lux-gold-bright">
+              <span className="h-6 w-1 rounded-full bg-gradient-to-b from-lux-gold to-brand" />
               Quick Links
             </h4>
             <ul className="space-y-3">
               <li>
                 <Link
                   to="/"
-                  className="text-lux-mist hover:text-white transition hover:pl-2 inline-block"
+                  className="inline-block text-white/85 transition hover:pl-2 hover:text-white"
                 >
                   → Home
                 </Link>
@@ -170,7 +167,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/doctor"
-                  className="text-lux-mist hover:text-white transition hover:pl-2 inline-block"
+                  className="inline-block text-white/85 transition hover:pl-2 hover:text-white"
                 >
                   → Ayurveda Doctor
                 </Link>
@@ -178,7 +175,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/#prakriti"
-                  className="text-lux-mist hover:text-white transition hover:pl-2 inline-flex items-center gap-2"
+                  className="inline-flex items-center gap-2 text-white/85 transition hover:pl-2 hover:text-white"
                 >
                   → Prakriti Test
                   <NewTag variant="inline" />
@@ -187,7 +184,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/#services"
-                  className="text-lux-mist hover:text-white transition hover:pl-2 inline-block"
+                  className="inline-block text-white/85 transition hover:pl-2 hover:text-white"
                 >
                   → Services
                 </Link>
@@ -195,7 +192,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/#clinic"
-                  className="text-lux-mist hover:text-white transition hover:pl-2 inline-block"
+                  className="inline-block text-white/85 transition hover:pl-2 hover:text-white"
                 >
                   → Our Clinic
                 </Link>
@@ -203,7 +200,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/treatments"
-                  className="text-lux-mist hover:text-white transition hover:pl-2 inline-block"
+                  className="inline-block text-white/85 transition hover:pl-2 hover:text-white"
                 >
                   → Treatments
                 </Link>
@@ -211,7 +208,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/wellness-programs"
-                  className="text-lux-mist hover:text-white transition hover:pl-2 inline-block"
+                  className="inline-block text-white/85 transition hover:pl-2 hover:text-white"
                 >
                   → Wellness Programs
                 </Link>
@@ -219,7 +216,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/blog"
-                  className="text-lux-mist hover:text-white transition hover:pl-2 inline-block"
+                  className="inline-block text-white/85 transition hover:pl-2 hover:text-white"
                 >
                   → Articles
                 </Link>
@@ -227,7 +224,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/symptom-tracker"
-                  className="text-lux-mist hover:text-white transition hover:pl-2 inline-flex items-center gap-2"
+                  className="inline-flex items-center gap-2 text-white/85 transition hover:pl-2 hover:text-white"
                 >
                   → Symptom Tracker
                   <NewTag variant="inline" />
@@ -237,7 +234,7 @@ export function Footer() {
                 <li key={post.slug}>
                   <Link
                     to={`/blog/${post.slug}`}
-                    className="text-lux-mist hover:text-white transition hover:pl-2 inline-block text-sm"
+                    className="inline-block text-sm text-white/85 transition hover:pl-2 hover:text-white"
                   >
                     → {post.h1.split(":")[0]}
                   </Link>
@@ -246,7 +243,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/#faq"
-                  className="text-lux-mist hover:text-white transition hover:pl-2 inline-block"
+                  className="inline-block text-white/85 transition hover:pl-2 hover:text-white"
                 >
                   → FAQ
                 </Link>
@@ -254,7 +251,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/#consultation"
-                  className="text-lux-mist hover:text-white transition hover:pl-2 inline-block"
+                  className="inline-block text-white/85 transition hover:pl-2 hover:text-white"
                 >
                   → Book Appointment
                 </Link>
@@ -262,7 +259,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/#contact"
-                  className="text-lux-mist hover:text-white transition hover:pl-2 inline-block"
+                  className="inline-block text-white/85 transition hover:pl-2 hover:text-white"
                 >
                   → Contact
                 </Link>
@@ -271,18 +268,18 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-bold text-lg mb-4 text-white flex items-center gap-2">
-              <span className="w-1 h-6 bg-gradient-to-b from-lux-gold to-brand rounded-full"></span>
+            <h4 className="font-body-heading mb-4 flex items-center gap-2 text-lg font-bold text-lux-gold-bright">
+              <span className="h-6 w-1 rounded-full bg-gradient-to-b from-lux-gold to-brand" />
               Our Services
             </h4>
-            <ul className="space-y-3 text-lux-mist">
+            <ul className="space-y-3 text-white/85">
               {SERVICE_PAGES.map((page) => (
                 <li key={page.slug}>
                   <Link
                     to={`/${page.slug}`}
-                    className="flex items-center gap-2 hover:text-white transition hover:pl-1"
+                    className="flex items-center gap-2 text-white/85 transition hover:pl-1 hover:text-white"
                   >
-                    <span className="w-1.5 h-1.5 bg-amber-400 rounded-full flex-shrink-0"></span>
+                    <span className="w-1.5 h-1.5 bg-lux-gold rounded-full flex-shrink-0"></span>
                     {page.h1
                       .replace(" in Chennai", "")
                       .replace(" in Medavakkam, Chennai", "")}
@@ -293,12 +290,12 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-bold text-lg mb-4 text-white flex items-center gap-2">
-              <span className="w-1 h-6 bg-gradient-to-b from-lux-gold to-brand rounded-full"></span>
+            <h4 className="font-body-heading mb-4 flex items-center gap-2 text-lg font-bold text-lux-gold-bright">
+              <span className="h-6 w-1 rounded-full bg-gradient-to-b from-lux-gold to-brand" />
               Contact Info
             </h4>
             <ul className="space-y-4">
-              <li className="flex gap-3 text-lux-mist group">
+              <li className="flex gap-3 text-white/85 group">
                 <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-brand transition">
                   <Phone size={18} className="text-white" />
                 </div>
@@ -309,7 +306,7 @@ export function Footer() {
                   +91-7904094949
                 </a>
               </li>
-              <li className="flex gap-3 text-lux-mist group">
+              <li className="flex gap-3 text-white/85 group">
                 <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-brand transition">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -331,13 +328,13 @@ export function Footer() {
                   WhatsApp: +91-7904094949
                 </a>
               </li>
-              <li className="flex gap-3 text-lux-mist group">
+              <li className="flex gap-3 text-white/85 group">
                 <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-brand transition">
                   <Mail size={18} className="text-white" />
                 </div>
                 <span className="pt-2">harshavedic@gmail.com</span>
               </li>
-              <li className="flex gap-3 text-lux-mist group">
+              <li className="flex gap-3 text-white/85 group">
                 <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-brand transition">
                   <Clock size={18} className="text-white" />
                 </div>
@@ -351,13 +348,13 @@ export function Footer() {
         </div>
 
         <div className="mb-10 md:mb-12">
-          <h4 className="font-bold text-lg mb-4 text-white flex items-center gap-2">
-            <span className="w-1 h-6 bg-gradient-to-b from-lux-gold to-brand rounded-full"></span>
+          <h4 className="font-body-heading mb-4 flex items-center gap-2 text-lg font-bold text-lux-gold-bright">
+            <span className="h-6 w-1 rounded-full bg-gradient-to-b from-lux-gold to-brand" />
             Visit Us
           </h4>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start">
             <div className="space-y-4">
-              <div className="flex gap-3 text-lux-mist">
+              <div className="flex gap-3 text-white/85">
                 <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center flex-shrink-0">
                   <MapPin size={18} className="text-white" />
                 </div>
@@ -371,7 +368,7 @@ export function Footer() {
                       href={GOOGLE_MAPS_LISTING_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-amber-300 hover:text-amber-200 font-medium transition"
+                      className="text-lux-gold-bright hover:text-lux-gold font-medium transition"
                     >
                       View on Google Maps →
                     </a>
@@ -379,7 +376,7 @@ export function Footer() {
                       href={GOOGLE_MAPS_DIRECTIONS_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-amber-300 hover:text-amber-200 font-medium transition"
+                      className="text-lux-gold-bright hover:text-lux-gold font-medium transition"
                     >
                       Get Directions →
                     </a>
@@ -387,7 +384,7 @@ export function Footer() {
                       href={GOOGLE_REVIEW_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-amber-300 hover:text-amber-200 font-medium transition"
+                      className="text-lux-gold-bright hover:text-lux-gold font-medium transition"
                     >
                       Write a review →
                     </a>
@@ -410,18 +407,18 @@ export function Footer() {
 
         <div className="border-t border-white/15 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-center sm:text-left">
-            <p className="text-lux-mist text-center md:text-left">
+            <p className="text-white/75 text-center md:text-left">
               © 2026 Harsha Vedic Ayurvedic Clinic. All rights reserved.
             </p>
-            <p className="text-sm text-lux-mist/80 text-center md:text-right">
+            <p className="text-sm text-white/70 text-center md:text-right">
               Led by{" "}
-              <span className="font-semibold text-amber-300">
+              <span className="font-semibold text-lux-gold-bright">
                 Dr. Harsita Devi J.K.
               </span>{" "}
               — BAMS, DNHE · Reg. No. 2531/A
             </p>
           </div>
-          <p className="text-sm mt-4 text-center text-lux-mist/80">
+          <p className="text-sm mt-4 text-center text-white/70">
             Disclaimer: Results may vary from person to person. Consult with our
             doctor for personalized treatment.
           </p>

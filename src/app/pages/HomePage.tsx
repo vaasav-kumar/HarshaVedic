@@ -11,6 +11,7 @@ import { Footer } from "../components/Footer";
 import { FloatingCTA } from "../components/FloatingCTA";
 import { SeoStructuredData } from "../components/SeoStructuredData";
 import { FaqSection } from "../components/FaqSection";
+import { SoftSectionEdges } from "../components/SoftSectionEdges";
 import { SeoHead } from "../components/SeoHead";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SEO_KEYWORDS } from "../config/seo";
 
@@ -33,14 +34,17 @@ export function HomePage() {
       <Header />
       <main id="main-content" className="min-w-0">
         <Hero />
-        <About />
-        <PrakritiAssessment />
-        <Services />
-        <ClinicFacilities />
-        <Testimonials />
-        <LatestArticles />
-        <FaqSection />
-        <OnlineConsultation />
+        <div className="relative overflow-x-clip bg-gradient-to-b from-surface via-lux-ivory to-brand-mist/40">
+          <SoftSectionEdges />
+          <About />
+          <PrakritiAssessment />
+          <Services />
+          <ClinicFacilities />
+          <Testimonials />
+          <LatestArticles />
+          <FaqSection />
+          <OnlineConsultation />
+        </div>
       </main>
       <Footer />
       <FloatingCTA />

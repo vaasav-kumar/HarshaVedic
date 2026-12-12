@@ -65,7 +65,7 @@ export function PrakritiAssessment() {
   return (
     <section
       id="prakriti"
-      className={`${ds.sectionBlendWarm} !py-10 sm:!py-12 md:!py-14`}
+      className="relative flex min-h-[100svh] scroll-mt-24 flex-col justify-center overflow-hidden bg-transparent !py-10 sm:!py-12 md:!py-14"
     >
       <div className="absolute top-16 right-10 h-56 w-56 animate-blob rounded-full bg-accent-soft/40 opacity-40 mix-blend-multiply blur-3xl filter" />
       <div className="absolute bottom-16 left-10 h-56 w-56 animate-blob animation-delay-2000 rounded-full bg-brand-soft/50 opacity-40 mix-blend-multiply blur-3xl filter" />
