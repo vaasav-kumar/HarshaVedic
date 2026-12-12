@@ -32,15 +32,20 @@
     <link rel="apple-touch-icon" href="/logo.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Performance hints -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="dns-prefetch" href="https://www.gstatic.com" />
-
-    <!-- Brand fonts — fixed weights only (variable Merriweather was multi‑MB) -->
+    <!-- Self-hosted fonts (see src/styles/fonts.css) — fewer requests than Google Fonts -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Eagle+Lake&family=Kaushan+Script&family=Lugrasimo&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Titillium+Web:wght@400;600;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="/fonts/merriweather-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/eagle-lake-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
 
     <!-- Open Graph / Facebook -->

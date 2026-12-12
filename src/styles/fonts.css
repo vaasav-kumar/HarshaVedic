@@ -1,21 +1,71 @@
 /**
- * Harsha Vedic — Font design tokens
- *
- * Roles
- * -----
- * Main heading  → Eagle Lake        (brand / hero — use .font-heading)
- * Sub heading   → Kaushan Script    (h1–h4 sitewide — .font-subheading)
- * Body (default)→ Merriweather      (html/body sitewide — .font-body)
- * Body heading  → Titillium Web     (card/box titles — .font-body-heading)
- * Minimal text  → Lugrasimo         (accents — .font-minimal)
- *
- * Usage
- * -----
- * Tailwind:  font-heading | font-subheading | font-body | font-body-heading | font-minimal
- *
- * Fonts are loaded via <link> in index.html (not @import — Vite/Tailwind
- * drops external CSS imports during bundling).
+ * Harsha Vedic — self-hosted fonts (latin only) + design tokens.
+ * Self-hosting cuts ~10–20 Google Fonts requests from the critical path.
  */
+
+@font-face {
+  font-family: "Eagle Lake";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/eagle-lake-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Kaushan Script";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/kaushan-script-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Lugrasimo";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/lugrasimo-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Merriweather";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/merriweather-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Merriweather";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/merriweather-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/titillium-web-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/titillium-web-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/titillium-web-700.woff2") format("woff2");
+}
 
 :root {
   --font-family-heading: "Eagle Lake", cursive;
@@ -44,14 +94,11 @@
   h3,
   h4 {
     font-family: var(--font-family-subheading);
-    /* Script glyphs overhang the em-box — keep ends from clipping */
     padding-inline-end: 0.14em;
     overflow: visible;
   }
 }
 
-/* Custom @utility so extra properties are not overwritten by Tailwind's
-   auto-generated font-* family-only utilities. */
 @utility font-heading {
   font-family: var(--font-family-heading);
   font-weight: 700;

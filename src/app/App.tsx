@@ -1,6 +1,5 @@
 import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router";
-import { Analytics } from "@vercel/analytics/react";
 import { ScrollToHash } from "./components/ScrollToHash";
 import { SERVICE_SLUGS } from "./config/serviceNav";
 import { BLOG_SLUGS } from "./config/blogNav";
@@ -57,7 +56,6 @@ export default function App() {
       <Suspense fallback={null}>
         <AssistantWidget />
       </Suspense>
-      <Analytics />
       <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route path="/" element={<HomePage />} />

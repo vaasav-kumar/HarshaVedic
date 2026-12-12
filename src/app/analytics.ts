@@ -1,5 +1,3 @@
-import { track as vercelTrack } from "@vercel/analytics";
-
 const GA_MEASUREMENT_ID = "G-LP7M2X30F4";
 
 type AnalyticsParams = Record<string, string | number | boolean | undefined>;
@@ -10,10 +8,12 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
+    va?: (...args: unknown[]) => void;
+    vaq?: unknown[];
   }
 }
 
-let gtagReady = false;
+let analyticsReady = false;
 const queue: QueuedEvent[] = [];
 
 function cleanParams(params?: AnalyticsParams) {
@@ -26,49 +26,53 @@ function cleanParams(params?: AnalyticsParams) {
 }
 
 function flushQueue() {
-  if (!gtagReady || typeof window.gtag !== "function") return;
   while (queue.length > 0) {
     const next = queue.shift();
     if (!next) break;
-    try {
-      window.gtag("event", next.name, next.params);
-    } catch {
-      // Ignore individual event failures.
-    }
+    dispatch(next.name, next.params);
+  }
+}
+
+function dispatch(name: string, params?: AnalyticsParams) {
+  try {
+    window.va?.("event", { name, data: params });
+  } catch {
+    // Vercel optional
+  }
+  try {
+    window.gtag?.("event", name, params);
+  } catch {
+    // GA optional
   }
 }
 
 /** Fire a custom event to GA4 + Vercel Analytics (non-blocking). */
 export function trackEvent(name: string, params?: AnalyticsParams) {
   if (typeof window === "undefined") return;
-
   const cleaned = cleanParams(params);
-
-  try {
-    vercelTrack(name, cleaned);
-  } catch {
-    // Vercel Analytics is optional.
-  }
-
-  if (gtagReady && typeof window.gtag === "function") {
-    try {
-      window.gtag("event", name, cleaned);
-    } catch {
-      // Ignore GA failures.
-    }
+  if (!analyticsReady) {
+    queue.push({ name, params: cleaned });
     return;
   }
+  dispatch(name, cleaned);
+}
 
-  queue.push({ name, params: cleaned });
+function loadVercelInsights() {
+  if (document.getElementById("vercel-insights")) return;
+  window.va =
+    window.va ||
+    function (...args: unknown[]) {
+      (window.vaq = window.vaq || []).push(args);
+    };
+  const script = document.createElement("script");
+  script.id = "vercel-insights";
+  script.defer = true;
+  script.src = "/_vercel/insights/script.js";
+  document.head.appendChild(script);
 }
 
 function loadGtag() {
-  if (typeof window === "undefined" || gtagReady) return;
-  if (document.getElementById("ga4-gtag")) {
-    gtagReady = true;
-    flushQueue();
-    return;
-  }
+  if (document.getElementById("ga4-gtag")) return;
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag(...args: unknown[]) {
@@ -84,17 +88,12 @@ function loadGtag() {
   script.id = "ga4-gtag";
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
-  script.onload = () => {
-    gtagReady = true;
-    flushQueue();
-  };
   document.head.appendChild(script);
 }
 
 /**
  * Load analytics after idle / first interaction so third-party JS never
- * blocks first paint. Uses minified gtag (passes minify audits) instead of
- * Firebase modular ESM.
+ * blocks first paint. Injects only minified production scripts.
  */
 export function initAnalytics() {
   if (typeof window === "undefined") return;
@@ -104,7 +103,10 @@ export function initAnalytics() {
     if (started) return;
     started = true;
     cleanup();
+    loadVercelInsights();
     loadGtag();
+    analyticsReady = true;
+    flushQueue();
   };
 
   const onInteract = () => start();
@@ -114,7 +116,10 @@ export function initAnalytics() {
     window.removeEventListener("scroll", onInteract);
   };
 
-  window.addEventListener("pointerdown", onInteract, { once: true, passive: true });
+  window.addEventListener("pointerdown", onInteract, {
+    once: true,
+    passive: true,
+  });
   window.addEventListener("keydown", onInteract, { once: true });
   window.addEventListener("scroll", onInteract, { once: true, passive: true });
 

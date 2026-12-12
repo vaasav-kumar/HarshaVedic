@@ -101,10 +101,8 @@ export default defineConfig({
     cssMinify: true,
     cssCodeSplit: true,
     sourcemap: false,
-    modulePreload: {
-      // Avoid injecting dozens of modulepreload hints (inflates request count).
-      resolveDependencies: (_filename, deps) => deps.slice(0, 4),
-    },
+    // Disable modulepreload — HubSpot counts every preload as a request.
+    modulePreload: false,
     rollupOptions: {
       output: {
         manualChunks(id) {

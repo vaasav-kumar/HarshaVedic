@@ -1,4 +1,3 @@
-import { lazy, Suspense } from "react";
 import { Link } from "react-router";
 import {
   motion,
@@ -24,12 +23,6 @@ import StressAndAnxietyRelief from "../../assets/stress-and-anxiety-relief.webp"
 import DietManagement from "../../assets/diet-management.webp";
 import { SERVICE_NAV } from "../config/serviceNav";
 import { ds } from "../designSystem";
-
-const SectionLightThreeBackground = lazy(() =>
-  import("./SectionLightThreeBackground").then((m) => ({
-    default: m.SectionLightThreeBackground,
-  })),
-);
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -133,10 +126,6 @@ export function Services() {
 
   return (
     <div className="relative overflow-hidden bg-transparent">
-      <Suspense fallback={null}>
-        <SectionLightThreeBackground />
-      </Suspense>
-
       <section id="services" className={panelShell}>
         <div className="container relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
           <motion.div

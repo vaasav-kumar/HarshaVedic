@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import posterSrc from "../../assets/hero-consultation-poster.webp";
-import consultationGif from "../../assets/doctor-patient-panchakarma-conversation.gif";
+import animatedSrc from "../../assets/hero-consultation.webp";
 
 type HeroConsultationMediaProps = {
   alt: string;
@@ -9,8 +9,8 @@ type HeroConsultationMediaProps = {
 };
 
 /**
- * Luxury animated consultation GIF with a tiny WebP poster for LCP.
- * GIF loads only after the phone is visible and the browser is idle.
+ * Luxury animated consultation (animated WebP — same motion as the GIF,
+ * ~3× smaller). Tiny poster for LCP; animation after idle + visibility.
  */
 export function HeroConsultationMedia({
   alt,
@@ -29,22 +29,22 @@ export function HeroConsultationMedia({
     let idleId = 0;
     let cancelled = false;
 
-    const loadGif = () => {
+    const loadAnimated = () => {
       if (cancelled) return;
       const img = new Image();
       img.decoding = "async";
       img.onload = () => {
-        if (!cancelled) setSrc(consultationGif);
+        if (!cancelled) setSrc(animatedSrc);
       };
-      img.src = consultationGif;
+      img.src = animatedSrc;
     };
 
     const schedule = () => {
       const ric = window.requestIdleCallback;
       if (typeof ric === "function") {
-        idleId = ric(() => loadGif(), { timeout: 2800 });
+        idleId = ric(() => loadAnimated(), { timeout: 2800 });
       } else {
-        idleId = window.setTimeout(loadGif, 1100) as unknown as number;
+        idleId = window.setTimeout(loadAnimated, 1100) as unknown as number;
       }
     };
 
@@ -75,8 +75,8 @@ export function HeroConsultationMedia({
       src={src}
       alt={alt}
       className={className}
-      width={480}
-      height={850}
+      width={360}
+      height={640}
       decoding="async"
       fetchPriority="low"
     />
