@@ -1,6 +1,23 @@
+const FIREBASE_VERSION = "12.12.0";
 const GA_MEASUREMENT_ID = "G-LP7M2X30F4";
 
+const firebaseConfig = {
+  apiKey: "AIzaSyChVfU7SO4y7fiu1colHQvKlTDv4OPkVzg",
+  authDomain: "harshavedic-c0f7c.firebaseapp.com",
+  projectId: "harshavedic-c0f7c",
+  storageBucket: "harshavedic-c0f7c.firebasestorage.app",
+  messagingSenderId: "837589964615",
+  appId: "1:837589964615:web:04e6da89362c3b45a69e62",
+  measurementId: GA_MEASUREMENT_ID,
+};
+
 type AnalyticsParams = Record<string, string | number | boolean | undefined>;
+
+type FirebaseLogEvent = (
+  analytics: unknown,
+  eventName: string,
+  params?: AnalyticsParams,
+) => void;
 
 type QueuedEvent = { name: string; params?: AnalyticsParams };
 
@@ -14,6 +31,8 @@ declare global {
 }
 
 let analyticsReady = false;
+let firebaseAnalytics: unknown = null;
+let firebaseLogEvent: FirebaseLogEvent | null = null;
 const queue: QueuedEvent[] = [];
 
 function cleanParams(params?: AnalyticsParams) {
@@ -39,6 +58,16 @@ function dispatch(name: string, params?: AnalyticsParams) {
   } catch {
     // Vercel optional
   }
+
+  if (firebaseLogEvent && firebaseAnalytics) {
+    try {
+      firebaseLogEvent(firebaseAnalytics, name, params);
+      return;
+    } catch {
+      // Fall through to gtag
+    }
+  }
+
   try {
     window.gtag?.("event", name, params);
   } catch {
@@ -46,7 +75,7 @@ function dispatch(name: string, params?: AnalyticsParams) {
   }
 }
 
-/** Fire a custom event to GA4 + Vercel Analytics (non-blocking). */
+/** Fire a custom event to Firebase / GA4 + Vercel (non-blocking). */
 export function trackEvent(name: string, params?: AnalyticsParams) {
   if (typeof window === "undefined") return;
   const cleaned = cleanParams(params);
@@ -55,6 +84,48 @@ export function trackEvent(name: string, params?: AnalyticsParams) {
     return;
   }
   dispatch(name, cleaned);
+}
+
+/** SPA page view for Realtime + engagement reports. */
+export function trackPageView(path?: string) {
+  if (typeof window === "undefined") return;
+  const pagePath = path ?? (window.location.pathname || "/");
+  const pageLocation = window.location.href;
+  const pageTitle = document.title;
+
+  if (!analyticsReady) {
+    queue.push({
+      name: "page_view",
+      params: {
+        page_path: pagePath,
+        page_location: pageLocation,
+        page_title: pageTitle,
+      },
+    });
+    return;
+  }
+
+  try {
+    window.gtag?.("event", "page_view", {
+      page_path: pagePath,
+      page_location: pageLocation,
+      page_title: pageTitle,
+    });
+  } catch {
+    // ignore
+  }
+
+  if (firebaseLogEvent && firebaseAnalytics) {
+    try {
+      firebaseLogEvent(firebaseAnalytics, "page_view", {
+        page_path: pagePath,
+        page_location: pageLocation,
+        page_title: pageTitle,
+      });
+    } catch {
+      // ignore
+    }
+  }
 }
 
 function loadVercelInsights() {
@@ -71,29 +142,60 @@ function loadVercelInsights() {
   document.head.appendChild(script);
 }
 
+/**
+ * Inject the official gtag stub as raw classic JS so the bundler cannot
+ * rewrite `arguments` into a rest-array push (which GA silently ignores).
+ * That rewrite is why Realtime showed 0 after the optimize pass.
+ */
 function loadGtag() {
-  if (document.getElementById("ga4-gtag")) return;
+  if (document.getElementById("ga4-gtag-inline")) return;
 
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag(...args: unknown[]) {
-    window.dataLayer?.push(args);
-  };
-  window.gtag("js", new Date());
-  window.gtag("config", GA_MEASUREMENT_ID, {
-    send_page_view: true,
-    anonymize_ip: true,
-  });
+  const inline = document.createElement("script");
+  inline.id = "ga4-gtag-inline";
+  inline.textContent = [
+    "window.dataLayer=window.dataLayer||[];",
+    "function gtag(){dataLayer.push(arguments);}",
+    "window.gtag=gtag;",
+    "gtag('js',new Date());",
+    `gtag('config','${GA_MEASUREMENT_ID}',{send_page_view:true});`,
+  ].join("");
+  document.head.appendChild(inline);
 
-  const script = document.createElement("script");
-  script.id = "ga4-gtag";
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
-  document.head.appendChild(script);
+  if (!document.getElementById("ga4-gtag")) {
+    const script = document.createElement("script");
+    script.id = "ga4-gtag";
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+    document.head.appendChild(script);
+  }
+}
+
+async function loadFirebaseAnalytics() {
+  if (firebaseAnalytics) return;
+
+  const [{ initializeApp }, { getAnalytics, logEvent, isSupported }] =
+    await Promise.all([
+      import(
+        /* @vite-ignore */
+        `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/firebase-app.js`
+      ),
+      import(
+        /* @vite-ignore */
+        `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/firebase-analytics.js`
+      ),
+    ]);
+
+  const supported = await isSupported().catch(() => false);
+  if (!supported) return;
+
+  const app = initializeApp(firebaseConfig);
+  firebaseAnalytics = getAnalytics(app);
+  firebaseLogEvent = logEvent as FirebaseLogEvent;
 }
 
 /**
- * Load analytics after idle / first interaction so third-party JS never
- * blocks first paint. Injects only minified production scripts.
+ * Load analytics after a short idle / first interaction.
+ * gtag covers the GA4 Realtime dashboard; Firebase SDK layers on when CDN allows.
  */
 export function initAnalytics() {
   if (typeof window === "undefined") return;
@@ -107,6 +209,9 @@ export function initAnalytics() {
     loadGtag();
     analyticsReady = true;
     flushQueue();
+    void loadFirebaseAnalytics().catch(() => {
+      // Firebase CDN optional — gtag already covers the same GA4 property.
+    });
   };
 
   const onInteract = () => start();
@@ -125,8 +230,8 @@ export function initAnalytics() {
 
   const ric = window.requestIdleCallback;
   if (typeof ric === "function") {
-    ric(() => start(), { timeout: 8000 });
+    ric(() => start(), { timeout: 2000 });
   } else {
-    window.setTimeout(start, 5000);
+    window.setTimeout(start, 1200);
   }
 }

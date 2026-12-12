@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router";
+import { AnalyticsPageViews } from "./components/AnalyticsPageViews";
 import { ScrollToHash } from "./components/ScrollToHash";
 import { DeferredAssistant } from "./components/DeferredAssistant";
 import { HomePage } from "./pages/HomePage";
@@ -46,6 +47,7 @@ function RouteFallback() {
 export default function App() {
   return (
     <>
+      <AnalyticsPageViews />
       <ScrollToHash />
       <DeferredAssistant />
       <Suspense fallback={<RouteFallback />}>

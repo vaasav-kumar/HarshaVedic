@@ -38,6 +38,6 @@ Advanced SEO lives in:
 5. **Core Web Vitals** — Run [PageSpeed Insights](https://pagespeed.web.dev/) and fix LCP/CLS issues (compress images, lazy-load below-fold content).
 6. **Rich results test** — Validate structured data at [Google Rich Results Test](https://search.google.com/test/rich-results).
 7. **Local citations** — List the clinic consistently on Justdial, Practo, and health directories using the same NAP (name, address, phone).
-8. **Analytics** — Firebase Analytics is wired in `index.html`; monitor traffic and conversion from the consultation form.
+8. **Analytics** — Firebase Analytics (`G-LP7M2X30F4`) loads deferred from `src/app/analytics.ts`; check the Firebase / GA4 Realtime view after deploy.
 9. **Custom domain** — Primary domain is `https://harshavedic.in`. In Vercel → Project → Settings → Domains, add `harshavedic.in` and `www.harshavedic.in` (www redirects to apex via `vercel.json`).
 10. **Content** — Keep FAQ answers and service descriptions in `seo.ts` aligned with on-page copy; add blog or condition-specific pages for long-tail keywords when ready.
