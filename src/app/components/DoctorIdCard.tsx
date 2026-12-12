@@ -1,6 +1,6 @@
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import Doctor from "../../assets/doctor-harsita-devi.webp";
-import logoIcon from "../../assets/logo.png";
+import logoIcon from "../../assets/logo-mark.webp";
 import { BUSINESS, DOCTOR_CREDENTIALS } from "../config/seo";
 
 const CARD_STATS = [

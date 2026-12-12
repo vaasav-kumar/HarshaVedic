@@ -1,6 +1,6 @@
 /**
- * Harsha Vedic — self-hosted fonts (latin only) + design tokens.
- * Self-hosting cuts ~10–20 Google Fonts requests from the critical path.
+ * Harsha Vedic — self-hosted fonts (latin only, minimal set).
+ * Four files only to keep HubSpot / request counts down.
  */
 
 @font-face {
@@ -20,14 +20,6 @@
 }
 
 @font-face {
-  font-family: "Lugrasimo";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/lugrasimo-400.woff2") format("woff2");
-}
-
-@font-face {
   font-family: "Merriweather";
   font-style: normal;
   font-weight: 400;
@@ -43,36 +35,13 @@
   src: url("/fonts/merriweather-700.woff2") format("woff2");
 }
 
-@font-face {
-  font-family: "Titillium Web";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/titillium-web-400.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Titillium Web";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/fonts/titillium-web-600.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Titillium Web";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/titillium-web-700.woff2") format("woff2");
-}
-
 :root {
   --font-family-heading: "Eagle Lake", cursive;
   --font-family-subheading: "Kaushan Script", cursive;
   --font-family-body: "Merriweather", Georgia, "Times New Roman", serif;
-  --font-family-body-heading: "Titillium Web", system-ui, sans-serif;
-  --font-family-minimal: "Lugrasimo", cursive;
+  /* System UI for UI chrome — avoids extra Titillium / Lugrasimo requests */
+  --font-family-body-heading: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-family-minimal: "Kaushan Script", cursive;
 }
 
 @theme inline {

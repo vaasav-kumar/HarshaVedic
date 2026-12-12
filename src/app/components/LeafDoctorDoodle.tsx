@@ -1,4 +1,8 @@
-import { useEffect, useState } from "react";
+import leafDoctorGif from "../../assets/leaf-doctor-doodle.gif";
+import kaphaEarthGif from "../../assets/doodle-kapha-earth.gif";
+import vataWindGif from "../../assets/doodle-vata-wind.gif";
+import vataThinkingGif from "../../assets/doodle-vata-thinking.gif";
+import herbalBottleGif from "../../assets/doodle-herbal-bottle.gif";
 
 export type DoodleCharacter =
   | "leaf-doctor"
@@ -7,44 +11,39 @@ export type DoodleCharacter =
   | "vata-thinking"
   | "bottle";
 
-const DOODLE_META: Record<
+const DOODLES: Record<
   DoodleCharacter,
-  { width: number; height: number; alt: string; load: () => Promise<string> }
+  { src: string; width: number; height: number; alt: string }
 > = {
   "leaf-doctor": {
-    width: 220,
-    height: 196,
+    src: leafDoctorGif,
+    width: 180,
+    height: 160,
     alt: "Harsha Vedic leaf doctor doodle",
-    load: () =>
-      import("../../assets/leaf-doctor-doodle.gif").then((m) => m.default),
   },
   kapha: {
+    src: kaphaEarthGif,
     width: 180,
     height: 157,
     alt: "Kapha earth buddy doodle",
-    load: () =>
-      import("../../assets/doodle-kapha-earth.gif").then((m) => m.default),
   },
   vata: {
+    src: vataWindGif,
     width: 180,
     height: 155,
     alt: "Vata wind spirit doodle",
-    load: () =>
-      import("../../assets/doodle-vata-wind.gif").then((m) => m.default),
   },
   "vata-thinking": {
+    src: vataThinkingGif,
     width: 180,
     height: 180,
     alt: "Vata wind spirit thinking doodle",
-    load: () =>
-      import("../../assets/doodle-vata-thinking.gif").then((m) => m.default),
   },
   bottle: {
+    src: herbalBottleGif,
     width: 180,
     height: 158,
     alt: "Herbal bottle doodle",
-    load: () =>
-      import("../../assets/doodle-herbal-bottle.gif").then((m) => m.default),
   },
 };
 
@@ -55,45 +54,20 @@ type LeafDoctorDoodleProps = {
   float?: boolean;
 };
 
-/**
- * Animated GIF doodles — each character is a separate dynamic import so
- * unused GIFs are not pulled into the first paint bundle.
- */
 export function LeafDoctorDoodle({
   character = "leaf-doctor",
   className = "w-28",
   alt,
   float = false,
 }: LeafDoctorDoodleProps) {
-  const meta = DOODLE_META[character];
-  const [src, setSrc] = useState<string | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    DOODLE_META[character].load().then((url) => {
-      if (!cancelled) setSrc(url);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [character]);
-
-  if (!src) {
-    return (
-      <span
-        aria-hidden
-        className={["inline-block", className].filter(Boolean).join(" ")}
-        style={{ aspectRatio: `${meta.width} / ${meta.height}` }}
-      />
-    );
-  }
+  const doodle = DOODLES[character];
 
   return (
     <img
-      src={src}
-      alt={alt ?? meta.alt}
-      width={meta.width}
-      height={meta.height}
+      src={doodle.src}
+      alt={alt ?? doodle.alt}
+      width={doodle.width}
+      height={doodle.height}
       decoding="async"
       loading="lazy"
       draggable={false}

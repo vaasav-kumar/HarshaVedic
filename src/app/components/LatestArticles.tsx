@@ -50,7 +50,7 @@ function formatDate(dateStr: string): string {
 }
 
 export function LatestArticles() {
-  const posts = getAllBlogPosts().slice(0, 6);
+  const posts = getAllBlogPosts().slice(0, 3);
   const prefersReducedMotion = useReducedMotion();
 
   return (

@@ -1,53 +1,21 @@
-import { lazy, Suspense } from "react";
 import { Header } from "../components/Header";
 import { Hero } from "../components/Hero";
 import { About } from "../components/About";
+import { PrakritiAssessment } from "../components/PrakritiAssessment";
+import { Services } from "../components/Services";
+import { ClinicFacilities } from "../components/ClinicFacilities";
+import { Testimonials } from "../components/Testimonials";
+import { LatestArticles } from "../components/LatestArticles";
+import { FaqSection } from "../components/FaqSection";
+import { OnlineConsultation } from "../components/OnlineConsultation";
+import { Footer } from "../components/Footer";
+import { FloatingCTA } from "../components/FloatingCTA";
 import { SoftSectionEdges } from "../components/SoftSectionEdges";
 import { SeoStructuredData } from "../components/SeoStructuredData";
 import { SeoHead } from "../components/SeoHead";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SEO_KEYWORDS } from "../config/seo";
 
-/** Heavier below-fold sections — keep request count down by not splitting every block. */
-const PrakritiAssessment = lazy(() =>
-  import("../components/PrakritiAssessment").then((m) => ({
-    default: m.PrakritiAssessment,
-  })),
-);
-const Services = lazy(() =>
-  import("../components/Services").then((m) => ({ default: m.Services })),
-);
-const ClinicFacilities = lazy(() =>
-  import("../components/ClinicFacilities").then((m) => ({
-    default: m.ClinicFacilities,
-  })),
-);
-const Testimonials = lazy(() =>
-  import("../components/Testimonials").then((m) => ({
-    default: m.Testimonials,
-  })),
-);
-const LatestArticles = lazy(() =>
-  import("../components/LatestArticles").then((m) => ({
-    default: m.LatestArticles,
-  })),
-);
-const FaqSection = lazy(() =>
-  import("../components/FaqSection").then((m) => ({ default: m.FaqSection })),
-);
-const OnlineConsultation = lazy(() =>
-  import("../components/OnlineConsultation").then((m) => ({
-    default: m.OnlineConsultation,
-  })),
-);
-const Footer = lazy(() =>
-  import("../components/Footer").then((m) => ({ default: m.Footer })),
-);
-const FloatingCTA = lazy(() =>
-  import("../components/FloatingCTA").then((m) => ({
-    default: m.FloatingCTA,
-  })),
-);
-
+/** Single homepage module — fewer HTTP requests than many lazy section chunks. */
 export function HomePage() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-surface">
@@ -70,21 +38,17 @@ export function HomePage() {
         <div className="relative overflow-x-clip bg-gradient-to-b from-surface via-lux-ivory to-brand-mist/40">
           <SoftSectionEdges />
           <About />
-          <Suspense fallback={null}>
-            <PrakritiAssessment />
-            <Services />
-            <ClinicFacilities />
-            <Testimonials />
-            <LatestArticles />
-            <FaqSection />
-            <OnlineConsultation />
-          </Suspense>
+          <PrakritiAssessment />
+          <Services />
+          <ClinicFacilities />
+          <Testimonials />
+          <LatestArticles />
+          <FaqSection />
+          <OnlineConsultation />
         </div>
       </main>
-      <Suspense fallback={null}>
-        <Footer />
-        <FloatingCTA />
-      </Suspense>
+      <Footer />
+      <FloatingCTA />
     </div>
   );
 }

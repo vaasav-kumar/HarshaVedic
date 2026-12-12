@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
-import logoIcon from "../../assets/logo.png";
+import logoIcon from "../../assets/logo-mark.webp";
 import {
   BUSINESS,
   FORMATTED_ADDRESS,

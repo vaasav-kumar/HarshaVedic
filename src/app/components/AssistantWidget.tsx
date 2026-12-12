@@ -5,7 +5,7 @@ import {
   OPEN_ASSISTANT_EVENT,
   type OpenAssistantDetail,
 } from "../lib/assistantEvents";
-import logoMark from "../../assets/logo.png";
+import logoMark from "../../assets/logo-mark.webp";
 
 type ChatTurn = { role: "user" | "assistant"; content: string };
 

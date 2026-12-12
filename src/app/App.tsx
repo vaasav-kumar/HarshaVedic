@@ -1,18 +1,12 @@
 import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router";
 import { ScrollToHash } from "./components/ScrollToHash";
+import { DeferredAssistant } from "./components/DeferredAssistant";
+import { HomePage } from "./pages/HomePage";
 import { SERVICE_SLUGS } from "./config/serviceNav";
 import { BLOG_SLUGS } from "./config/blogNav";
 
-const AssistantWidget = lazy(() =>
-  import("./components/AssistantWidget").then((m) => ({
-    default: m.AssistantWidget,
-  })),
-);
-
-const HomePage = lazy(() =>
-  import("./pages/HomePage").then((m) => ({ default: m.HomePage })),
-);
+/** Non-home routes stay lazy so homepage visit does not need them to render. */
 const ServicePageView = lazy(() =>
   import("./pages/ServicePage").then((m) => ({ default: m.ServicePageView })),
 );
@@ -53,9 +47,7 @@ export default function App() {
   return (
     <>
       <ScrollToHash />
-      <Suspense fallback={null}>
-        <AssistantWidget />
-      </Suspense>
+      <DeferredAssistant />
       <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route path="/" element={<HomePage />} />

@@ -29,25 +29,10 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
-  const [showThree, setShowThree] = useState(false);
+  const [showThree, setShowThree] = useState(() => !prefersReducedMotion);
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
-    let idleId = 0;
-    const start = () => setShowThree(true);
-    const ric = window.requestIdleCallback;
-    if (typeof ric === "function") {
-      idleId = ric(start, { timeout: 2200 });
-    } else {
-      idleId = window.setTimeout(start, 1200) as unknown as number;
-    }
-    return () => {
-      if (typeof window.cancelIdleCallback === "function") {
-        window.cancelIdleCallback(idleId);
-      } else {
-        window.clearTimeout(idleId);
-      }
-    };
+    setShowThree(!prefersReducedMotion);
   }, [prefersReducedMotion]);
 
   // Resting 3/4 view — pointer adds extra tilt on top
@@ -144,14 +129,10 @@ export function Hero() {
               </p>
             </motion.div>
 
-            <motion.h1
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ ...t, delay: 0.12 }}
-              className="font-heading text-[clamp(2.75rem,7.5vw,5.75rem)] leading-[0.94] tracking-tight text-white pr-[0.08em] [text-shadow:0_4px_28px_rgba(0,0,0,0.75)]"
-            >
+            {/* Plain h1 — no opacity:0 animation (LCP element must paint immediately) */}
+            <h1 className="font-heading text-[clamp(2.75rem,7.5vw,5.75rem)] leading-[0.94] tracking-tight text-white pr-[0.08em] [text-shadow:0_4px_28px_rgba(0,0,0,0.75)]">
               Harsha Vedic
-            </motion.h1>
+            </h1>
 
             <motion.p
               initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}

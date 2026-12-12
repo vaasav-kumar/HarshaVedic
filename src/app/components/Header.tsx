@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
-import logoIcon from "../../assets/logo.png";
+import logoIcon from "../../assets/logo-mark.webp";
 import { SERVICE_NAV } from "../config/serviceNav";
 import { NewTag } from "./NewTag";
 
@@ -240,7 +240,7 @@ export function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat on WhatsApp"
-                className="flex items-center gap-1.5 text-white bg-[#25D366] px-3 py-1.5 rounded-full hover:bg-[#20bd5a] transition text-sm"
+                className="flex items-center gap-1.5 rounded-full bg-[#128C7E] px-3 py-1.5 text-sm text-white transition hover:bg-[#0f7a6e]"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -369,7 +369,7 @@ export function Header() {
                   href="https://wa.me/917904094949"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-[#25D366] py-2"
+                  className="flex items-center gap-2 py-2 text-[#0f7a6e]"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"

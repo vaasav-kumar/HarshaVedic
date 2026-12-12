@@ -47,11 +47,16 @@ const view = { once: true, amount: 0.25 } as const;
 
 function Stars({ rating = 5 }: { rating?: number }) {
   return (
-    <div className="flex gap-0.5" aria-label={`${rating} out of 5 stars`}>
+    <div
+      className="flex gap-0.5"
+      role="img"
+      aria-label={`${rating} out of 5 stars`}
+    >
       {Array.from({ length: 5 }, (_, i) => (
         <Star
           key={i}
           size={16}
+          aria-hidden
           style={
             i < rating
               ? { fill: GOOGLE_STAR, color: GOOGLE_STAR }
@@ -83,6 +88,7 @@ function GenderFace({
           ? "border-[#9f1239]/25 bg-[#fff1f2]"
           : "border-[#1d4ed8]/25 bg-[#eff6ff]"
       }`}
+      role="img"
       aria-label={label}
       title={label}
     >
