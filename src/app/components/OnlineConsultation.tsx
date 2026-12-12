@@ -7,13 +7,14 @@ import {
   CardHeader,
   CardTitle,
 } from "./ui/card";
-import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Label } from "./ui/label";
 import { ConfirmationAlert } from "./ConfirmationAlert";
 import { TiltCard } from "./TiltCard";
 import { LeafDoctorDoodle } from "./LeafDoctorDoodle";
+import { PrimaryButton } from "./PrimaryButton";
+import { ds } from "../designSystem";
 
 type AlertState = {
   open: boolean;
@@ -79,6 +80,7 @@ export function OnlineConsultation() {
         }
         throw new Error("Invalid response from server");
       }
+      void result;
       showAlert(
         "Consultation Scheduled!",
         "Your consultation has been scheduled successfully. We'll contact you shortly to confirm the details.",
@@ -118,29 +120,29 @@ export function OnlineConsultation() {
       icon: Video,
       title: "Video Consultation",
       description: "Face-to-face consultation via secure video call",
-      color: "from-blue-500 to-cyan-600",
-      glowColor: "rgba(59, 130, 246, 0.4)",
+      color: "from-brand to-brand-strong",
+      glowColor: "rgba(21, 128, 61, 0.35)",
     },
     {
       icon: Clock,
       title: "Flexible Timing",
       description: "Book appointments at your convenient time",
-      color: "from-purple-500 to-pink-600",
-      glowColor: "rgba(168, 85, 247, 0.4)",
+      color: "from-accent to-accent-strong",
+      glowColor: "rgba(217, 119, 6, 0.35)",
     },
     {
       icon: CheckCircle,
       title: "Expert Guidance",
       description: "Get personalized treatment plans from certified doctors",
-      color: "from-green-500 to-emerald-600",
-      glowColor: "rgba(34, 197, 94, 0.4)",
+      color: "from-brand-strong to-lux-forest",
+      glowColor: "rgba(20, 83, 45, 0.35)",
     },
     {
       icon: Calendar,
       title: "Follow-up Support",
       description: "Ongoing care and monitoring of your progress",
-      color: "from-amber-500 to-orange-600",
-      glowColor: "rgba(245, 158, 11, 0.4)",
+      color: "from-accent-strong to-accent-deep",
+      glowColor: "rgba(180, 83, 9, 0.35)",
     },
   ];
 
@@ -155,27 +157,18 @@ export function OnlineConsultation() {
       />
       <section
         id="consultation"
-        className="scroll-mt-24 py-12 sm:py-16 md:py-20 bg-white relative overflow-x-clip"
+        className={ds.sectionBlendForest}
       >
-        {/* Decorative elements */}
-        <div
-          className="absolute top-0 left-0 w-full h-full opacity-5"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 2px 2px, #16a34a 1px, transparent 0)",
-            backgroundSize: "40px 40px",
-          }}
-        ></div>
-        <div className="absolute top-20 right-10 w-72 h-72 bg-green-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
-        <div className="absolute bottom-20 left-10 w-72 h-72 bg-amber-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
-        <div className="hidden md:block absolute top-28 right-6 lg:right-16 opacity-90 pointer-events-none z-[1]">
+        <div className="absolute top-20 right-10 h-72 w-72 animate-blob rounded-full bg-brand-soft/40 opacity-30 mix-blend-multiply blur-3xl filter" />
+        <div className="absolute bottom-20 left-10 h-72 w-72 animate-blob animation-delay-2000 rounded-full bg-accent-soft/40 opacity-30 mix-blend-multiply blur-3xl filter" />
+        <div className="pointer-events-none absolute top-28 right-6 z-[1] hidden opacity-90 md:block lg:right-16">
           <LeafDoctorDoodle
             character="leaf-doctor"
             float
             className="w-28 lg:w-36"
           />
         </div>
-        <div className="hidden lg:block absolute bottom-16 left-8 opacity-80 pointer-events-none z-[1]">
+        <div className="pointer-events-none absolute bottom-16 left-8 z-[1] hidden opacity-80 lg:block">
           <LeafDoctorDoodle
             character="bottle"
             float
@@ -183,22 +176,20 @@ export function OnlineConsultation() {
           />
         </div>
 
-        <div className="container mx-auto px-4 sm:px-6 relative z-10">
-          <div className="text-center mb-10 md:mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-100 text-green-800 rounded-full text-sm mb-4 shadow-md">
-              <Video size={16} className="text-green-600" />
+        <div className="container relative z-10 mx-auto px-4 sm:px-6">
+          <div className={ds.sectionIntro}>
+            <div className={ds.badge}>
+              <Video size={16} className="text-brand" />
               <span className="font-semibold">Online Consultations</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+            <h2 className={ds.h2}>
               Ayurvedic Consultation from{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-green-800">
-                Anywhere
-              </span>
+              <span className={ds.h2Accent}>Anywhere</span>
             </h2>
-            <p className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto px-2">
+            <p className={ds.lead}>
               Can't visit our Medavakkam clinic? Book an Ayurvedic consultation
               with{" "}
-              <span className="font-semibold text-green-700">
+              <span className="font-semibold text-brand">
                 Dr. Harsita Devi J.K.
               </span>
               , your Ayurveda doctor in Chennai — for pain management, women's
@@ -206,9 +197,9 @@ export function OnlineConsultation() {
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-8 md:gap-12 items-start max-w-6xl mx-auto">
+          <div className="mx-auto grid max-w-6xl items-start gap-8 md:gap-12 lg:grid-cols-2">
             <div className="space-y-6">
-              <div className="grid sm:grid-cols-2 gap-4 [perspective:1000px]">
+              <div className="grid gap-4 [perspective:1000px] sm:grid-cols-2">
                 {benefits.map((benefit, index) => (
                   <TiltCard
                     key={index}
@@ -217,18 +208,20 @@ export function OnlineConsultation() {
                   >
                     <div className="group relative h-full overflow-hidden rounded-3xl">
                       <div
-                        className={`absolute inset-0 bg-gradient-to-r ${benefit.color} rounded-3xl blur opacity-20 group-hover:opacity-30 transition`}
-                      ></div>
-                      <div className="relative h-full bg-gradient-to-br from-green-50 to-white p-6 rounded-3xl shadow-lg border border-green-100">
+                        className={`absolute inset-0 rounded-3xl bg-gradient-to-r ${benefit.color} opacity-15 blur transition group-hover:opacity-25`}
+                      />
+                      <div
+                        className={`relative h-full ${ds.panel} bg-gradient-to-br from-brand-mist/60 to-white p-6`}
+                      >
                         <div
-                          className={`w-12 h-12 bg-gradient-to-r ${benefit.color} rounded-2xl flex items-center justify-center flex-shrink-0 shadow-md mb-3`}
+                          className={`mb-3 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-r ${benefit.color} shadow-md`}
                         >
                           <benefit.icon className="text-white" size={24} />
                         </div>
-                        <h4 className="font-body-heading font-semibold text-gray-900 mb-2">
+                        <h4 className="font-body-heading mb-2 font-semibold text-ink">
                           {benefit.title}
                         </h4>
-                        <p className="text-gray-600 text-sm leading-relaxed">
+                        <p className="text-sm leading-relaxed text-ink-muted">
                           {benefit.description}
                         </p>
                       </div>
@@ -237,10 +230,12 @@ export function OnlineConsultation() {
                 ))}
               </div>
 
-              <Card className="border-0 shadow-xl bg-gradient-to-br from-green-50 to-amber-50">
+              <Card
+                className={`border-0 ${ds.panel} bg-gradient-to-br from-brand-mist/70 to-accent-mist/50 shadow-xl`}
+              >
                 <CardHeader>
                   <CardTitle className="font-body-heading flex items-center gap-2">
-                    <span className="w-8 h-8 bg-gradient-to-r from-green-600 to-green-700 rounded-full flex items-center justify-center">
+                    <span className={`${ds.iconBrand} h-8 w-8 rounded-full`}>
                       <CheckCircle className="text-white" size={16} />
                     </span>
                     Consultation Process
@@ -269,15 +264,17 @@ export function OnlineConsultation() {
                       desc: "Receive personalized care plan and prescriptions",
                     },
                   ].map((item) => (
-                    <div key={item.step} className="flex gap-4 items-start">
-                      <div className="w-10 h-10 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-2xl flex items-center justify-center flex-shrink-0 font-bold shadow-md">
+                    <div key={item.step} className="flex items-start gap-4">
+                      <div
+                        className={`${ds.iconBrand} h-10 w-10 shrink-0 font-bold`}
+                      >
                         {item.step}
                       </div>
                       <div className="flex-1">
-                        <p className="font-body-heading font-semibold text-gray-900">
+                        <p className="font-body-heading font-semibold text-ink">
                           {item.title}
                         </p>
-                        <p className="text-sm text-gray-600 mt-1">
+                        <p className="mt-1 text-sm text-ink-muted">
                           {item.desc}
                         </p>
                       </div>
@@ -287,30 +284,26 @@ export function OnlineConsultation() {
               </Card>
             </div>
 
-            <Card className="shadow-2xl border-0 overflow-hidden md:sticky md:top-24">
+            <Card
+              className={`overflow-hidden border-0 shadow-2xl md:sticky md:top-24 ${ds.panelSolid}`}
+            >
               <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-r from-green-600 via-green-700 to-green-800"></div>
-                <div
-                  className="absolute inset-0 opacity-10"
-                  style={{
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 30-30 30L0 30 30 0z' fill='%23ffffff' fill-opacity='1' fill-rule='evenodd'/%3E%3C/svg%3E")`,
-                  }}
-                ></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-brand via-brand-strong to-brand-deep" />
                 <CardHeader className="relative text-white">
                   <CardTitle className="font-body-heading text-2xl">
                     Book Your Consultation
                   </CardTitle>
-                  <CardDescription className="text-green-50">
+                  <CardDescription className="text-brand-mist">
                     Fill in your details and we'll get back to you
                   </CardDescription>
                 </CardHeader>
               </div>
-              <CardContent className="pt-6 pb-8">
+              <CardContent className="pb-8 pt-6">
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div>
                     <Label
                       htmlFor="name"
-                      className="text-gray-700 font-semibold"
+                      className="font-semibold text-ink"
                     >
                       Full Name *
                     </Label>
@@ -320,14 +313,14 @@ export function OnlineConsultation() {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="Enter your name"
-                      className="mt-2 border-green-200 focus:border-green-500"
+                      className="mt-2 border-brand-border focus:border-brand"
                       required
                     />
                   </div>
                   <div>
                     <Label
                       htmlFor="email"
-                      className="text-gray-700 font-semibold"
+                      className="font-semibold text-ink"
                     >
                       Email Address *
                     </Label>
@@ -338,14 +331,14 @@ export function OnlineConsultation() {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="your.email@example.com"
-                      className="mt-2 border-green-200 focus:border-green-500"
+                      className="mt-2 border-brand-border focus:border-brand"
                       required
                     />
                   </div>
                   <div>
                     <Label
                       htmlFor="phone"
-                      className="text-gray-700 font-semibold"
+                      className="font-semibold text-ink"
                     >
                       Phone Number *
                     </Label>
@@ -356,15 +349,15 @@ export function OnlineConsultation() {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="Your contact number"
-                      className="mt-2 border-green-200 focus:border-green-500"
+                      className="mt-2 border-brand-border focus:border-brand"
                       required
                     />
                   </div>
-                  <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                       <Label
                         htmlFor="date"
-                        className="text-gray-700 font-semibold"
+                        className="font-semibold text-ink"
                       >
                         Preferred Date *
                       </Label>
@@ -374,14 +367,14 @@ export function OnlineConsultation() {
                         type="date"
                         value={formData.date}
                         onChange={handleChange}
-                        className="mt-2 border-green-200 focus:border-green-500"
+                        className="mt-2 border-brand-border focus:border-brand"
                         required
                       />
                     </div>
                     <div>
                       <Label
                         htmlFor="time"
-                        className="text-gray-700 font-semibold"
+                        className="font-semibold text-ink"
                       >
                         Preferred Time *
                       </Label>
@@ -391,7 +384,7 @@ export function OnlineConsultation() {
                         type="time"
                         value={formData.time}
                         onChange={handleChange}
-                        className="mt-2 border-green-200 focus:border-green-500"
+                        className="mt-2 border-brand-border focus:border-brand"
                         required
                       />
                     </div>
@@ -399,7 +392,7 @@ export function OnlineConsultation() {
                   <div>
                     <Label
                       htmlFor="concern"
-                      className="text-gray-700 font-semibold"
+                      className="font-semibold text-ink"
                     >
                       Health Concern
                     </Label>
@@ -410,22 +403,22 @@ export function OnlineConsultation() {
                       onChange={handleChange}
                       placeholder="Briefly describe your health concern..."
                       rows={4}
-                      className="mt-2 border-green-200 focus:border-green-500"
+                      className="mt-2 border-brand-border focus:border-brand"
                     />
                   </div>
-                  <Button
+                  <PrimaryButton
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 py-6 text-lg shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all disabled:transform-none"
+                    className="w-full py-6 text-lg"
                   >
-                    <Send className="mr-2" size={20} />
+                    <Send size={20} />
                     {isSubmitting ? "Scheduling…" : "Schedule Consultation"}
-                  </Button>
-                  <p className="text-center text-sm text-gray-500 pt-2">
+                  </PrimaryButton>
+                  <p className="pt-2 text-center text-sm text-ink-subtle">
                     Or call us at{" "}
                     <a
                       href="tel:7904094949"
-                      className="text-green-700 font-semibold hover:underline"
+                      className="font-semibold text-brand hover:underline"
                     >
                       7904094949
                     </a>{" "}
@@ -434,7 +427,7 @@ export function OnlineConsultation() {
                       href="https://wa.me/917904094949"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#25D366] font-semibold hover:underline"
+                      className="font-semibold text-[#25D366] hover:underline"
                     >
                       WhatsApp us
                     </a>

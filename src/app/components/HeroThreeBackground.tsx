@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
 function createGlowTexture() {
@@ -29,6 +29,18 @@ function createGlowTexture() {
   return texture;
 }
 
+function canCreateWebGL() {
+  try {
+    const canvas = document.createElement("canvas");
+    return !!(
+      window.WebGLRenderingContext &&
+      (canvas.getContext("webgl") || canvas.getContext("experimental-webgl"))
+    );
+  } catch {
+    return false;
+  }
+}
+
 const vertexShader = /* glsl */ `
   varying vec2 vUv;
   void main() {
@@ -37,7 +49,6 @@ const vertexShader = /* glsl */ `
   }
 `;
 
-/** Deep emerald caustics — gold veins that surge toward the pointer. */
 const fragmentShader = /* glsl */ `
   precision highp float;
   uniform float uTime;
@@ -128,17 +139,56 @@ const ORBS: Orb[] = [
   { color: 0x52b788, x: 0.6, y: -1.4, z: -1.2, scale: 4.2, speed: 0.2, phase: 5.1, drift: 0.6 },
 ];
 
+/** CSS orbs when WebGL is unavailable (sandboxed / disabled GPU). */
+function CssFallbackBackground() {
+  return (
+    <div className="absolute inset-0 z-[2] overflow-hidden pointer-events-none" aria-hidden>
+      <div className="absolute -left-[10%] top-[8%] h-[42vmin] w-[42vmin] animate-blob rounded-full bg-[radial-gradient(circle,rgba(198,163,90,0.45)_0%,transparent_70%)] blur-2xl" />
+      <div className="absolute -right-[8%] top-[18%] h-[48vmin] w-[48vmin] animate-blob animation-delay-2000 rounded-full bg-[radial-gradient(circle,rgba(26,92,64,0.55)_0%,transparent_70%)] blur-2xl" />
+      <div className="absolute bottom-[12%] left-[28%] h-[36vmin] w-[36vmin] animate-blob animation-delay-4000 rounded-full bg-[radial-gradient(circle,rgba(232,213,163,0.35)_0%,transparent_70%)] blur-3xl" />
+      <div className="absolute right-[22%] bottom-[20%] h-[30vmin] w-[30vmin] animate-blob rounded-full bg-[radial-gradient(circle,rgba(82,183,136,0.4)_0%,transparent_70%)] blur-2xl" />
+    </div>
+  );
+}
+
 /** Cinematic luxury field — deep caustics + large gold/emerald orbs. */
 export function HeroThreeBackground() {
   const mountRef = useRef<HTMLDivElement>(null);
+  const [useFallback, setUseFallback] = useState(false);
 
   useEffect(() => {
     const mount = mountRef.current;
     if (!mount) return;
 
+    if (!canCreateWebGL()) {
+      setUseFallback(true);
+      return;
+    }
+
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: "default",
+        failIfMajorPerformanceCaveat: false,
+      });
+    } catch {
+      setUseFallback(true);
+      return;
+    }
+
+    // Some environments construct the renderer but still have a lost/null context
+    const gl = renderer.getContext();
+    if (!gl) {
+      renderer.dispose();
+      setUseFallback(true);
+      return;
+    }
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
@@ -149,11 +199,6 @@ export function HeroThreeBackground() {
     );
     camera.position.z = 8;
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-      powerPreference: "high-performance",
-    });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(mount.clientWidth, mount.clientHeight);
     renderer.setClearColor(0x000000, 0);
@@ -175,7 +220,6 @@ export function HeroThreeBackground() {
       transparent: true,
       depthWrite: false,
     });
-    // Screen-filling plane in front of camera
     const caustic = new THREE.Mesh(new THREE.PlaneGeometry(22, 14), causticMat);
     caustic.position.z = -4;
     scene.add(caustic);
@@ -208,6 +252,7 @@ export function HeroThreeBackground() {
 
     const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, nx: 0, ny: 0 };
     let pulse = 0;
+    let disposed = false;
 
     const onPointerMove = (event: PointerEvent) => {
       const rect = mount.getBoundingClientRect();
@@ -228,6 +273,13 @@ export function HeroThreeBackground() {
       if (inside) pulse = 1.4;
     };
 
+    const onContextLost = (event: Event) => {
+      event.preventDefault();
+      disposed = true;
+      setUseFallback(true);
+    };
+    renderer.domElement.addEventListener("webglcontextlost", onContextLost, false);
+
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
 
@@ -235,6 +287,7 @@ export function HeroThreeBackground() {
     const clock = new THREE.Clock();
 
     const animate = () => {
+      if (disposed) return;
       frameId = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
 
@@ -256,14 +309,13 @@ export function HeroThreeBackground() {
             baseScale: number;
           };
           sprite.position.x =
-            base.x +
-            Math.sin(t * speed + phase) * drift +
-            pointer.nx * 1.1;
+            base.x + Math.sin(t * speed + phase) * drift + pointer.nx * 1.1;
           sprite.position.y =
             base.y +
             Math.cos(t * speed * 0.85 + phase) * drift * 0.75 +
             pointer.ny * 0.7;
-          const breathe = 1 + Math.sin(t * speed * 1.5 + phase) * 0.08 + pulse * 0.12;
+          const breathe =
+            1 + Math.sin(t * speed * 1.5 + phase) * 0.08 + pulse * 0.12;
           sprite.scale.setScalar(baseScale * breathe);
         });
 
@@ -272,11 +324,17 @@ export function HeroThreeBackground() {
         camera.lookAt(0, 0, 0);
       }
 
-      renderer.render(scene, camera);
+      try {
+        renderer.render(scene, camera);
+      } catch {
+        disposed = true;
+        setUseFallback(true);
+      }
     };
     animate();
 
     const onResize = () => {
+      if (disposed) return;
       const w = mount.clientWidth;
       const h = Math.max(mount.clientHeight, 1);
       camera.aspect = w / h;
@@ -288,10 +346,12 @@ export function HeroThreeBackground() {
     ro.observe(mount);
 
     return () => {
+      disposed = true;
       cancelAnimationFrame(frameId);
       ro.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
+      renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
       causticMat.dispose();
       caustic.geometry.dispose();
       sprites.forEach((s) => (s.material as THREE.SpriteMaterial).dispose());
@@ -303,10 +363,14 @@ export function HeroThreeBackground() {
     };
   }, []);
 
+  if (useFallback) {
+    return <CssFallbackBackground />;
+  }
+
   return (
     <div
       ref={mountRef}
-      className="absolute inset-0 z-[2] pointer-events-none"
+      className="pointer-events-none absolute inset-0 z-[2]"
       aria-hidden
     />
   );

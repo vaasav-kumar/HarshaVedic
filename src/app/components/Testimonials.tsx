@@ -3,6 +3,8 @@ import { Button } from "./ui/button";
 import { GOOGLE_MAPS_LISTING_URL, GOOGLE_REVIEW_URL } from "../config/seo";
 import { TESTIMONIALS } from "../config/testimonials";
 import { LeafDoctorDoodle } from "./LeafDoctorDoodle";
+import { PrimaryButton } from "./PrimaryButton";
+import { ds } from "../designSystem";
 
 function Stars({ rating = 5 }: { rating?: number }) {
   return (
@@ -13,8 +15,8 @@ function Stars({ rating = 5 }: { rating?: number }) {
           size={16}
           className={
             i < rating
-              ? "fill-amber-400 text-amber-400"
-              : "text-gray-300 fill-gray-300"
+              ? "fill-lux-gold text-lux-gold"
+              : "fill-brand-border text-brand-border"
           }
         />
       ))}
@@ -28,56 +30,50 @@ export function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="py-12 sm:py-16 md:py-20 bg-gradient-to-br from-green-50 via-white to-amber-50 relative overflow-hidden"
+      className={ds.sectionSoft}
       aria-labelledby="testimonials-heading"
     >
-      <div className="hidden md:block absolute bottom-10 right-6 lg:right-14 opacity-80 pointer-events-none">
+      <div className="pointer-events-none absolute bottom-10 right-6 hidden opacity-80 md:block lg:right-14">
         <LeafDoctorDoodle
           character="kapha"
           float
-          className="w-24 lg:w-28 rotate-3"
+          className="w-24 rotate-3 lg:w-28"
         />
       </div>
-      <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <div className="text-center mb-10 md:mb-14 relative">
-          <div className="hidden sm:block absolute -top-4 left-0 md:left-8 lg:left-24">
+      <div className="container relative z-10 mx-auto px-4 sm:px-6">
+        <div className={`relative ${ds.sectionIntro}`}>
+          <div className="absolute -top-4 left-0 hidden sm:block md:left-8 lg:left-24">
             <LeafDoctorDoodle character="vata" className="w-16 md:w-20" />
           </div>
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-100 text-green-800 rounded-full text-sm mb-4 shadow-md">
-            <Quote size={16} className="text-green-600" />
+          <div className={ds.badge}>
+            <Quote size={16} className="text-brand" />
             <span className="font-semibold">Patient Feedback</span>
           </div>
-          <h2
-            id="testimonials-heading"
-            className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4"
-          >
-            Reviews from{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-green-800">
-              Google
-            </span>
+          <h2 id="testimonials-heading" className={ds.h2}>
+            Reviews from <span className={ds.h2Accent}>Google</span>
           </h2>
-          <p className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className={ds.lead}>
             See what patients say about care at Harsha Vedic in Medavakkam, or
             leave your own review after a visit.
           </p>
         </div>
 
         {hasQuotes && (
-          <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-10">
+          <div className="mx-auto mb-10 grid max-w-5xl gap-6 md:grid-cols-2">
             {TESTIMONIALS.map((item) => (
               <figure
                 key={`${item.author}-${item.quote.slice(0, 24)}`}
-                className="bg-white border border-green-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-4"
+                className={`${ds.panelSolid} flex flex-col gap-4 p-6 transition-shadow hover:shadow-[0_20px_44px_-22px_rgba(21,128,61,0.28)]`}
               >
                 <Stars rating={item.rating ?? 5} />
-                <blockquote className="text-gray-700 leading-relaxed flex-1">
+                <blockquote className="flex-1 leading-relaxed text-ink-muted">
                   “{item.quote}”
                 </blockquote>
                 <figcaption>
-                  <p className="font-body-heading font-semibold text-gray-900">
+                  <p className="font-body-heading font-semibold text-ink">
                     {item.author}
                   </p>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-ink-subtle">
                     {item.sourceLabel ?? "Google review"}
                   </p>
                 </figcaption>
@@ -86,25 +82,16 @@ export function Testimonials() {
           </div>
         )}
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <Button
-            asChild
-            className="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 shadow-lg"
+        <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <PrimaryButton
+            href={GOOGLE_REVIEW_URL}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            <a
-              href={GOOGLE_REVIEW_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Write a Google review
-              <ExternalLink className="ml-2" size={16} />
-            </a>
-          </Button>
-          <Button
-            asChild
-            variant="outline"
-            className="border-green-600 text-green-700"
-          >
+            Write a Google review
+            <ExternalLink size={16} />
+          </PrimaryButton>
+          <Button asChild variant="outline" className={ds.btnOutline}>
             <a
               href={GOOGLE_MAPS_LISTING_URL}
               target="_blank"

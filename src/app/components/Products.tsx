@@ -88,7 +88,7 @@ export function Products() {
           </div>
           <h2 className="text-5xl font-bold text-gray-900 mb-4">
             Natural{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-green-800">
+            <span className="inline-block bg-gradient-to-r from-green-600 to-green-800 bg-clip-text pe-[0.18em] pb-[0.08em] text-transparent">
               Ayurvedic Products
             </span>
           </h2>

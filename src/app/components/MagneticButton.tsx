@@ -12,6 +12,7 @@ type MagneticButtonProps = {
   style?: CSSProperties;
   strength?: number;
   disabled?: boolean;
+  type?: "button" | "submit" | "reset";
   onClick?: () => void;
 };
 
@@ -22,6 +23,7 @@ export function MagneticButton({
   style,
   strength = 0.28,
   disabled,
+  type = "button",
   onClick,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLButtonElement>(null);
@@ -48,13 +50,13 @@ export function MagneticButton({
   return (
     <motion.button
       ref={ref}
-      type="button"
+      type={type}
       disabled={disabled}
       onClick={onClick}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       style={{ x: springX, y: springY, ...style }}
-      className={className}
+      className={`cursor-pointer ${className}`}
     >
       {children}
     </motion.button>

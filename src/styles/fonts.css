@@ -44,6 +44,9 @@
   h3,
   h4 {
     font-family: var(--font-family-subheading);
+    /* Script glyphs overhang the em-box — keep ends from clipping */
+    padding-inline-end: 0.14em;
+    overflow: visible;
   }
 }
 
@@ -53,10 +56,14 @@
   font-family: var(--font-family-heading);
   font-weight: 700;
   text-transform: uppercase;
+  padding-inline-end: 0.1em;
+  overflow: visible;
 }
 
 @utility font-subheading {
   font-family: var(--font-family-subheading);
+  padding-inline-end: 0.14em;
+  overflow: visible;
 }
 
 @utility font-body {

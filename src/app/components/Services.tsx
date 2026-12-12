@@ -1,4 +1,9 @@
 import { Link } from "react-router";
+import {
+  motion,
+  useReducedMotion,
+  type Variants,
+} from "motion/react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import {
   Droplets,
@@ -9,15 +14,8 @@ import {
   User,
   ArrowRight,
 } from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "./ui/card";
 import { TiltCard } from "./TiltCard";
-import { LeafDoctorDoodle } from "./LeafDoctorDoodle";
+import { SectionLightThreeBackground } from "./SectionLightThreeBackground";
 import PanchakarmaDetox from "../../assets/panchakarma-detox.webp";
 import HerbalTreatments from "../../assets/herbal-treatments.webp";
 import TherapeuticMassages from "../../assets/therapeutic-massages.webp";
@@ -25,224 +23,269 @@ import ChronicDiseaseManagement from "../../assets/chronic-disease-management.we
 import StressAndAnxietyRelief from "../../assets/stress-and-anxiety-relief.webp";
 import DietManagement from "../../assets/diet-management.webp";
 import { SERVICE_PAGES } from "../config/servicePages";
+import { ds } from "../designSystem";
+
+const ease = [0.22, 1, 0.36, 1] as const;
+
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 28 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.65, ease },
+  },
+};
+
+const stagger: Variants = {
+  hidden: {},
+  show: {
+    transition: { staggerChildren: 0.08, delayChildren: 0.06 },
+  },
+};
+
+const cardIn: Variants = {
+  hidden: { opacity: 0, y: 36, scale: 0.97 },
+  show: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.55, ease },
+  },
+};
 
 export function Services() {
+  const prefersReducedMotion = useReducedMotion();
+  const view = prefersReducedMotion
+    ? undefined
+    : ({ once: true, amount: 0.25 } as const);
+
   const services = [
     {
       icon: Droplets,
-      title: "Kerala Panchakarma & Detox Therapy",
+      title: "Panchakarma & Detox",
       description:
-        "Authentic Kerala Panchakarma detox therapy for deep cleansing, toxin elimination, and natural healing",
+        "Classical Kerala cleansing for deep detox and natural recovery.",
       image: PanchakarmaDetox,
-      color: "from-cyan-500 to-blue-600",
-      glowColor: "rgba(6, 182, 212, 0.4)",
+      iconClass: "bg-brand text-white",
+      glowColor: "rgba(21, 128, 61, 0.4)",
       to: "/panchakarma",
     },
     {
       icon: Leaf,
       title: "Herbal Treatments",
       description:
-        "Custom herbal formulations prepared according to your specific health needs",
+        "Custom herbal formulations matched to your constitution.",
       image: HerbalTreatments,
-      color: "from-green-500 to-emerald-600",
-      glowColor: "rgba(34, 197, 94, 0.4)",
+      iconClass: "bg-brand-strong text-white",
+      glowColor: "rgba(20, 83, 45, 0.4)",
+      to: "/treatments",
     },
     {
       icon: Sparkles,
       title: "Therapeutic Massages",
       description:
-        "Ayurvedic massage in Medavakkam — Abhyanga, Shirodhara, and traditional therapeutic bodywork",
+        "Abhyanga, Shirodhara, and traditional therapeutic bodywork.",
       image: TherapeuticMassages,
-      color: "from-purple-500 to-pink-600",
-      glowColor: "rgba(168, 85, 247, 0.4)",
+      iconClass: "bg-accent-strong text-white",
+      glowColor: "rgba(180, 83, 9, 0.4)",
       to: "/ayurvedic-massage",
     },
     {
       icon: Stethoscope,
       title: "Pain Management",
       description:
-        "Ayurvedic care for arthritis, joint pain, and related chronic conditions",
+        "Ayurvedic care for joints, arthritis, and chronic pain.",
       image: ChronicDiseaseManagement,
-      color: "from-orange-500 to-red-600",
-      glowColor: "rgba(249, 115, 22, 0.4)",
+      iconClass: "bg-brand text-white",
+      glowColor: "rgba(21, 128, 61, 0.4)",
       to: "/knee-pain-treatment",
     },
     {
       icon: HeartPulse,
       title: "Stress Relief",
       description:
-        "Ayurvedic therapies for stress relief, anxiety, and emotional balance through natural healing",
+        "Therapies for anxiety, rest, and emotional balance.",
       image: StressAndAnxietyRelief,
-      color: "from-rose-500 to-pink-600",
-      glowColor: "rgba(244, 63, 94, 0.4)",
+      iconClass: "bg-accent-strong text-white",
+      glowColor: "rgba(180, 83, 9, 0.4)",
       to: "/shirodhara",
     },
     {
       icon: User,
       title: "Ayurvedic Consultation",
       description:
-        "Book an Ayurvedic consultation with our Ayurveda doctor — in-person at our wellness centre in Medavakkam, Chennai or online",
+        "In-clinic or online assessment with Dr. Harsita Devi J.K.",
       image: DietManagement,
+      iconClass: "bg-brand-deep text-white",
+      glowColor: "rgba(21, 128, 61, 0.4)",
       to: "/doctor",
-      color: "from-lime-500 to-green-600",
-      glowColor: "rgba(132, 204, 22, 0.4)",
     },
   ];
 
+  const panelShell =
+    "relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center py-16 sm:py-20 md:py-24";
+
   return (
-    <section
-      id="services"
-      className="py-12 sm:py-16 md:py-20 bg-gradient-to-br from-white via-green-50 to-amber-50 relative overflow-x-clip"
-    >
-      {/* Decorative background pattern */}
-      <div
-        className="absolute inset-0 opacity-5"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 30-30 30L0 30 30 0z' fill='%2316a34a' fill-opacity='0.4' fill-rule='evenodd'/%3E%3C/svg%3E")`,
-        }}
-      ></div>
-      <div className="hidden md:block absolute bottom-10 left-4 lg:left-10 opacity-80 pointer-events-none z-[1]">
-        <LeafDoctorDoodle
-          character="bottle"
-          float
-          className="w-24 lg:w-32 rotate-6"
-        />
-      </div>
+    <div className="relative overflow-hidden bg-gradient-to-b from-brand-mist via-surface to-lux-ivory">
+      <SectionLightThreeBackground />
 
-      <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <div className="text-center mb-10 md:mb-16 relative">
-          <div className="hidden sm:block absolute -top-2 left-0 md:left-8 lg:left-20 opacity-90">
-            <LeafDoctorDoodle
-              character="vata-thinking"
-              float
-              className="w-20 md:w-28 -rotate-6"
-            />
-          </div>
-          <div className="hidden sm:block absolute -top-4 right-0 md:right-8 lg:right-20 opacity-90">
-            <LeafDoctorDoodle character="kapha" className="w-16 md:w-20" />
-          </div>
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-100 text-green-800 rounded-full text-sm mb-4 shadow-md">
-            <Sparkles size={16} className="text-green-600" />
-            <span className="font-semibold">Our Services</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Comprehensive{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-green-800">
-              Ayurvedic Care
-            </span>{" "}
-            in Medavakkam, Chennai
-          </h2>
-          <p className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto px-2">
-            From Panchakarma therapy and detox to Ayurvedic joint pain care,
-            women's wellness, and Shirodhara — Harsha Vedic is your Ayurvedic
-            wellness centre in Medavakkam, offering natural healing tailored to
-            your needs
-          </p>
-        </div>
+      <section id="services" className={panelShell}>
+        <div className="container relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+          <motion.div
+            className={ds.sectionIntro}
+            initial={prefersReducedMotion ? false : "hidden"}
+            whileInView="show"
+            viewport={view}
+            variants={stagger}
+          >
+            <motion.div variants={fadeUp} className={ds.badge}>
+              <Sparkles size={16} />
+              <span>Our Services</span>
+            </motion.div>
+            <motion.h2 variants={fadeUp} className={ds.h2}>
+              Comprehensive{" "}
+              <span className={ds.h2Accent}>Ayurvedic Care</span>
+            </motion.h2>
+            <motion.p variants={fadeUp} className={ds.lead}>
+              Panchakarma, massage, pain care, and consultations in Medavakkam,
+              Chennai — natural healing tailored to your needs.
+            </motion.p>
+          </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 [perspective:1000px]">
-          {services.map((service, index) => {
-            const card = (
-              <Card
-                className={`group gap-0 border border-white/80 bg-white overflow-hidden relative h-full shadow-md rounded-xl ${
-                  "to" in service && service.to
-                    ? "cursor-pointer"
-                    : "cursor-text select-text"
-                }`}
+          <motion.div
+            className="grid gap-8 [perspective:1200px] sm:grid-cols-2 lg:grid-cols-3 lg:gap-10"
+            initial={prefersReducedMotion ? false : "hidden"}
+            whileInView="show"
+            viewport={view}
+            variants={stagger}
+          >
+            {services.map((service) => (
+              <motion.div
+                key={service.title}
+                variants={cardIn}
+                className="h-full"
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                <div className="relative h-44 sm:h-52 md:h-56 overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent z-10"></div>
-                  <ImageWithFallback
-                    src={service.image}
-                    alt={service.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  />
-                  <div className="absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between">
-                    <div
-                      className={`w-14 h-14 bg-gradient-to-r ${service.color} rounded-2xl flex items-center justify-center shadow-xl transform group-hover:scale-110 group-hover:rotate-6 transition-all`}
-                    >
-                      <service.icon className="text-white" size={28} />
+                <TiltCard
+                  maxTilt={16}
+                  scale={1.07}
+                  glowColor={service.glowColor}
+                  className="h-full cursor-pointer rounded-3xl"
+                >
+                  <Link
+                    to={service.to}
+                    className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border border-brand-border/40 bg-white shadow-[0_12px_32px_-20px_rgba(21,128,61,0.2)] transition-colors duration-300 hover:border-brand/40"
+                  >
+                    <div className="relative aspect-[5/3] overflow-hidden">
+                      <ImageWithFallback
+                        src={service.image}
+                        alt={service.title}
+                        className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
+                      />
                     </div>
-                    <div className="w-8 h-8 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white font-bold text-sm">
-                      {index + 1}
+                    <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+                      <div className="flex items-start gap-3">
+                        <span
+                          className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${service.iconClass}`}
+                        >
+                          <service.icon size={18} />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <h3 className="font-body-heading text-lg font-semibold text-ink transition-colors group-hover:text-brand">
+                            {service.title}
+                          </h3>
+                          <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                            {service.description}
+                          </p>
+                        </div>
+                      </div>
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-1 text-sm font-semibold text-brand">
+                        Learn more
+                        <ArrowRight
+                          size={16}
+                          className="transition-transform group-hover:translate-x-1"
+                        />
+                      </span>
                     </div>
-                  </div>
-                </div>
-                <CardHeader className="px-4 pt-3 pb-1">
-                  <CardTitle className="font-body-heading text-xl group-hover:text-green-700 transition-colors">
-                    {service.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="px-4 pb-4">
-                  <CardDescription className="text-gray-600 leading-relaxed">
-                    {service.description}
-                  </CardDescription>
-                </CardContent>
-                <div
-                  className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r ${service.color} rounded-b-xl transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left`}
-                ></div>
-              </Card>
-            );
-
-            return (
-              <TiltCard
-                key={index}
-                glowColor={service.glowColor}
-                className="h-full rounded-xl"
-              >
-                {"to" in service && service.to ? (
-                  <Link to={service.to} className="block h-full">
-                    {card}
                   </Link>
-                ) : (
-                  card
-                )}
-              </TiltCard>
-            );
-          })}
+                </TiltCard>
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
+      </section>
 
-        {/* Specialized Treatment Pages */}
-        <div className="mt-16 md:mt-20">
-          <div className="text-center mb-10">
-            <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+      <section id="treatments" className={panelShell}>
+        <div className="container relative z-10 mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col justify-center px-4 sm:px-6">
+          <motion.div
+            className={ds.sectionIntro}
+            initial={prefersReducedMotion ? false : "hidden"}
+            whileInView="show"
+            viewport={view}
+            variants={stagger}
+          >
+            <motion.div variants={fadeUp} className={ds.badgeAccent}>
+              <Leaf size={16} className="text-accent-strong" />
+              <span className="font-semibold">Targeted Care</span>
+            </motion.div>
+            <motion.h2 variants={fadeUp} className={ds.h2}>
               Specialized{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-green-800">
-                Ayurvedic Treatments
-              </span>
-            </h3>
-            <p className="text-gray-600 max-w-2xl mx-auto">
+              <span className={ds.h2Accent}>Ayurvedic Treatments</span>
+            </motion.h2>
+            <motion.p variants={fadeUp} className={ds.lead}>
               Targeted Ayurvedic care in Medavakkam, Chennai — book a
               consultation for your specific health concern
-            </p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
-            {SERVICE_PAGES.map((page) => (
-              <Link
-                key={page.slug}
-                to={`/${page.slug}`}
-                className="group flex items-center justify-between bg-white p-5 rounded-xl shadow-sm hover:shadow-lg transition-all border border-green-100 hover:border-green-300"
-              >
-                <div className="min-w-0 pr-3">
-                  <h4 className="font-body-heading font-semibold text-gray-900 group-hover:text-green-700 transition-colors">
-                    {page.h1
-                      .replace(" in Chennai", "")
-                      .replace(" in Medavakkam, Chennai", "")}
-                  </h4>
-                  <p className="text-sm text-gray-500 mt-1 line-clamp-2">
-                    {page.subtitle}
-                  </p>
-                </div>
-                <ArrowRight
-                  className="text-green-600 flex-shrink-0 group-hover:translate-x-1 transition-transform"
-                  size={20}
-                />
-              </Link>
+            </motion.p>
+          </motion.div>
+
+          <motion.div
+            className="mx-auto grid w-full max-w-6xl flex-1 content-center gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6"
+            initial={prefersReducedMotion ? false : "hidden"}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.12 }}
+            variants={stagger}
+          >
+            {SERVICE_PAGES.map((page, index) => (
+              <motion.div key={page.slug} variants={cardIn}>
+                <Link
+                  to={`/${page.slug}`}
+                  className="group relative flex h-full cursor-pointer items-start gap-4 overflow-hidden rounded-3xl border border-brand-border/45 bg-white/80 p-5 shadow-[0_14px_36px_-22px_rgba(21,128,61,0.28)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-brand/35 hover:bg-white hover:shadow-[0_22px_48px_-20px_rgba(21,128,61,0.35)]"
+                >
+                  <div
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-sm font-bold text-white shadow-md ${
+                      index % 2 === 0
+                        ? "bg-gradient-to-br from-brand to-brand-strong"
+                        : "bg-gradient-to-br from-accent to-accent-strong"
+                    }`}
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </div>
+                  <div className="min-w-0 flex-1 pr-1">
+                    <h3 className="font-body-heading text-base font-semibold text-ink transition-colors group-hover:text-brand sm:text-lg">
+                      {page.h1
+                        .replace(" in Chennai", "")
+                        .replace(" in Medavakkam, Chennai", "")}
+                    </h3>
+                    <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-ink-muted">
+                      {page.subtitle}
+                    </p>
+                  </div>
+                  <ArrowRight
+                    className="mt-1 shrink-0 text-brand/70 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-brand"
+                    size={20}
+                  />
+                  <span
+                    className={`pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r transition-transform duration-300 group-hover:scale-x-100 ${
+                      index % 2 === 0
+                        ? "from-brand to-brand-strong"
+                        : "from-accent to-accent-strong"
+                    }`}
+                  />
+                </Link>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

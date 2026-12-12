@@ -1,4 +1,5 @@
 @import './tailwind.css';
 @import './fonts.css';
-@import './colors.css';
 @import './theme.css';
+/* Brand tokens last so --accent / --brand override shadcn theme neutrals */
+@import './colors.css';

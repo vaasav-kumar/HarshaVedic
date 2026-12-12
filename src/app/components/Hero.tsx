@@ -9,6 +9,7 @@ import { ArrowRight } from "lucide-react";
 import heroAtmosphere from "../../assets/clinic-treatment-room.jpg";
 import PanchakarmaGif from "../../assets/doctor-patient-panchakarma-conversation.gif";
 import { MagneticButton } from "./MagneticButton";
+import { PrimaryButton } from "./PrimaryButton";
 
 const HeroThreeBackground = lazy(() =>
   import("./HeroThreeBackground").then((m) => ({
@@ -147,22 +148,18 @@ export function Hero() {
               transition={{ ...t, delay: 0.44 }}
               className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 pt-1"
             >
-              <MagneticButton
-                onClick={() => scrollTo("consultation")}
-                className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-lux-gold px-9 py-4 text-base font-semibold text-lux-night shadow-[0_20px_50px_-16px_rgba(198,163,90,0.75)] transition-colors hover:bg-lux-gold-bright"
-              >
-                <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+              <PrimaryButton onClick={() => scrollTo("consultation")}>
                 Reserve a consultation
                 <ArrowRight
                   size={18}
                   className="transition-transform group-hover:translate-x-0.5"
                 />
-              </MagneticButton>
+              </PrimaryButton>
 
               <MagneticButton
                 strength={0.18}
                 onClick={() => scrollTo("prakriti")}
-                className="inline-flex items-center justify-center rounded-full border border-white/35 bg-white/10 px-9 py-4 text-base font-semibold text-white backdrop-blur-xl transition-colors hover:border-lux-gold/70 hover:bg-white/15"
+                className="inline-flex cursor-pointer items-center justify-center rounded-full border border-white/35 bg-white/10 px-9 py-4 text-base font-semibold text-white backdrop-blur-xl transition-colors hover:border-lux-gold/70 hover:bg-white/15"
               >
                 Discover your Prakriti
               </MagneticButton>

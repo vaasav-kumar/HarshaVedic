@@ -274,7 +274,7 @@ export function DoctorPage() {
                 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4"
               >
                 Frequently Asked{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-green-800">
+                <span className="inline-block bg-gradient-to-r from-green-600 to-green-800 bg-clip-text pe-[0.18em] pb-[0.08em] text-transparent">
                   Questions
                 </span>
               </h2>

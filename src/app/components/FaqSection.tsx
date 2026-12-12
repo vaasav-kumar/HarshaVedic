@@ -7,57 +7,53 @@ import {
 } from "./ui/accordion";
 import { FAQ_ITEMS } from "../config/seo";
 import { LeafDoctorDoodle } from "./LeafDoctorDoodle";
+import { ds } from "../designSystem";
 
 export function FaqSection() {
   return (
     <section
       id="faq"
-      className="py-12 sm:py-16 md:py-20 bg-white relative overflow-hidden"
+      className={ds.sectionBlendCool}
       aria-labelledby="faq-heading"
     >
-      <div className="hidden md:block absolute top-16 left-4 lg:left-12 opacity-80 pointer-events-none">
+      <div className="pointer-events-none absolute top-16 left-4 hidden opacity-80 md:block lg:left-12">
         <LeafDoctorDoodle
           character="vata"
           float
-          className="w-20 lg:w-28 -rotate-12"
+          className="w-20 -rotate-12 lg:w-28"
         />
       </div>
-      <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <div className="text-center mb-10 md:mb-14 relative">
-          <div className="hidden sm:block absolute -top-2 right-0 md:right-4 lg:right-24">
+      <div className="container relative z-10 mx-auto px-4 sm:px-6">
+        <div className={`relative ${ds.sectionIntro}`}>
+          <div className="absolute -top-2 right-0 hidden sm:block md:right-4 lg:right-24">
             <LeafDoctorDoodle character="bottle" className="w-16 md:w-20" />
           </div>
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-100 text-green-800 rounded-full text-sm mb-4 shadow-md">
-            <HelpCircle size={16} className="text-green-600" />
+          <div className={ds.badge}>
+            <HelpCircle size={16} className="text-brand" />
             <span className="font-semibold">Common Questions</span>
           </div>
-          <h2
-            id="faq-heading"
-            className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4"
-          >
+          <h2 id="faq-heading" className={ds.h2}>
             Frequently Asked{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-green-800">
-              Questions
-            </span>
+            <span className={ds.h2Accent}>Questions</span>
           </h2>
-          <p className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className={ds.lead}>
             Everything you need to know about Ayurvedic care at Harsha Vedic,
             your Ayurvedic clinic in Medavakkam, Chennai
           </p>
         </div>
 
-        <div className="max-w-3xl mx-auto">
+        <div className="mx-auto max-w-3xl">
           <Accordion type="single" collapsible className="space-y-3">
             {FAQ_ITEMS.map((item, index) => (
               <AccordionItem
                 key={index}
                 value={`faq-${index}`}
-                className="border border-green-100 rounded-2xl px-5 bg-green-50/30 shadow-sm"
+                className="rounded-2xl border border-brand-border/50 bg-white/80 px-5 shadow-sm backdrop-blur-sm"
               >
-                <AccordionTrigger className="text-left font-semibold text-gray-900 hover:text-green-700 hover:no-underline py-5">
+                <AccordionTrigger className="py-5 text-left font-semibold text-ink hover:text-brand hover:no-underline">
                   {item.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-gray-600 leading-relaxed pb-5">
+                <AccordionContent className="pb-5 leading-relaxed text-ink-muted">
                   {item.answer}
                 </AccordionContent>
               </AccordionItem>
