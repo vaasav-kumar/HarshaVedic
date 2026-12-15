@@ -13,7 +13,7 @@ Harsha Vedic serves Medavakkam, Tambaram, Pallikaranai, Velachery, Perumbakkam, 
 - Address: Plot no 4, shop no 7, 1st floor, Velachery Main Road, Medavakkam, Chennai – 600100
 - Phone / WhatsApp: +91-7904094949
 - Email: harshavedic@gmail.com
-- Hours: Mon–Sat 10:00–20:30; Sun 10:00–17:00
+- Hours: Mon–Sat 10:00–20:30; Sun based on prior appointments
 - Website: https://www.harshavedic.in
 
 ## Key links

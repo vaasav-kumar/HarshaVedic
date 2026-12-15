@@ -86,42 +86,43 @@ export function trackEvent(name: string, params?: AnalyticsParams) {
   dispatch(name, cleaned);
 }
 
-/** SPA page view for Realtime + engagement reports. */
+function utmParams(): AnalyticsParams {
+  if (typeof window === "undefined") return {};
+  const q = new URLSearchParams(window.location.search);
+  return {
+    utm_source: q.get("utm_source") || undefined,
+    utm_medium: q.get("utm_medium") || undefined,
+    utm_campaign: q.get("utm_campaign") || undefined,
+  };
+}
+
+/** SPA page view for Realtime + engagement reports (includes UTM when present). */
 export function trackPageView(path?: string) {
   if (typeof window === "undefined") return;
   const pagePath = path ?? (window.location.pathname || "/");
   const pageLocation = window.location.href;
   const pageTitle = document.title;
+  const params: AnalyticsParams = {
+    page_path: pagePath,
+    page_location: pageLocation,
+    page_title: pageTitle,
+    ...utmParams(),
+  };
 
   if (!analyticsReady) {
-    queue.push({
-      name: "page_view",
-      params: {
-        page_path: pagePath,
-        page_location: pageLocation,
-        page_title: pageTitle,
-      },
-    });
+    queue.push({ name: "page_view", params });
     return;
   }
 
   try {
-    window.gtag?.("event", "page_view", {
-      page_path: pagePath,
-      page_location: pageLocation,
-      page_title: pageTitle,
-    });
+    window.gtag?.("event", "page_view", params);
   } catch {
     // ignore
   }
 
   if (firebaseLogEvent && firebaseAnalytics) {
     try {
-      firebaseLogEvent(firebaseAnalytics, "page_view", {
-        page_path: pagePath,
-        page_location: pageLocation,
-        page_title: pageTitle,
-      });
+      firebaseLogEvent(firebaseAnalytics, "page_view", params);
     } catch {
       // ignore
     }

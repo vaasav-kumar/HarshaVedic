@@ -11,8 +11,8 @@ import {
 
 function openingHoursSpecification() {
   return BUSINESS.hours.map(({ days, opens, closes }) => ({
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: days,
+    "@type": "OpeningHoursSpecification" as const,
+    dayOfWeek: [...days],
     opens,
     closes,
   }));

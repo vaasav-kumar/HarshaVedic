@@ -272,7 +272,7 @@ function homeBody(faqs, services) {
   <h2>Ayurvedic Treatments We Offer</h2>
   <ul>${serviceLinks}</ul>
   <h2>Visit Our Wellness Centre</h2>
-  <p>Our clinic at ${escapeHtml(ADDRESS)} features dedicated Panchakarma and Shirodhara treatment rooms, herbal steam therapy, and a calm space designed for authentic care. We welcome patients from ${escapeHtml(LOCAL_AREAS)} and across Chennai. Open Monday–Saturday 10:00 AM – 8:30 PM and Sunday 10:00 AM – 5:00 PM. Call +91-7904094949 or book a consultation online.</p>
+  <p>Our clinic at ${escapeHtml(ADDRESS)} features dedicated Panchakarma and Shirodhara treatment rooms, herbal steam therapy, and a calm space designed for authentic care. We welcome patients from ${escapeHtml(LOCAL_AREAS)} and across Chennai. Open Monday–Saturday 10:00 AM – 8:30 PM; Sunday based on prior appointments. Call +91-7904094949 or book a consultation online.</p>
   ${faqHtml(faqs)}
   ${mediaAndLinksHtml()}
   <p><a href="/treatments">Explore all Ayurvedic treatments</a> · <a href="/doctor">Ayurveda doctor</a> · <a href="/blog">Read Ayurveda health articles</a> · <a href="/symptom-tracker">Symptom tracker</a> · <a href="/#consultation">Book a consultation</a> · <a href="/panchakarma">Panchakarma centre</a> · <a href="/shirodhara">Shirodhara</a> · <a href="/ayurvedic-massage">Ayurvedic massage</a> · <a href="/pcos-treatment">PCOS Ayurveda</a></p>

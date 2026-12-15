@@ -136,7 +136,7 @@ export function AssistantWidget() {
   }
 
   return (
-    <div className="fixed bottom-6 right-4 z-[60] md:right-6 flex flex-col items-end gap-3 pointer-events-none">
+    <div className="fixed bottom-[4.75rem] right-4 z-[60] flex flex-col items-end gap-3 pointer-events-none md:bottom-6 md:right-6">
       <div
         className={`pointer-events-auto w-[min(100vw-2rem,380px)] h-[min(72vh,580px)] rounded-2xl overflow-hidden shadow-2xl border border-brand-green/15 bg-[#f7faf5] flex flex-col transition-all duration-200 origin-bottom-right ${
           open

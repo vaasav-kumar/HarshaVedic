@@ -1,5 +1,9 @@
 export const SITE_URL = "https://www.harshavedic.in";
 
+/** Use this exact URL in Google Business Profile → Website (tracks GBP visits in GA4). */
+export const GBP_WEBSITE_URL =
+  "https://www.harshavedic.in/?utm_source=google&utm_medium=organic&utm_campaign=gbp";
+
 export const SITE_NAME = "Harsha Vedic";
 export const SITE_TAGLINE =
   "Ayurvedic Clinic in Medavakkam, Chennai";
@@ -84,8 +88,9 @@ export const BUSINESS = {
       opens: "10:00",
       closes: "20:30",
     },
-    { days: ["Sunday"], opens: "10:00", closes: "17:00" },
-  ],
+  ] as const,
+  /** Sunday is not fixed hours — by prior appointment only (not in schema opens/closes). */
+  sundayHoursNote: "Based on prior appointments",
   social: {
     instagram: "https://www.instagram.com/harsha_vedic",
     youtube: "https://www.youtube.com/@HarshaVedic",
@@ -257,7 +262,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: "Where is Harsha Vedic clinic located?",
-    answer: `Harsha Vedic is located at Plot no 4, shop no 7, 1st floor, Velachery main road, Medavakkam, Chennai – 600100. We serve patients from ${LOCAL_AREAS}, and across Chennai. We are open Mon–Sat 10:00 AM – 8:30 PM and Sun 10:00 AM – 5:00 PM. Online consultations are available for patients across India.`,
+    answer: `Harsha Vedic is located at Plot no 4, shop no 7, 1st floor, Velachery main road, Medavakkam, Chennai – 600100. We serve patients from ${LOCAL_AREAS}, and across Chennai. We are open Mon–Sat 10:00 AM – 8:30 PM; Sunday visits are based on prior appointments. Online consultations are available for patients across India.`,
   },
   {
     question: "Are Ayurvedic treatments safe?",

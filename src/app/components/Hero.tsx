@@ -14,6 +14,8 @@ import {
 } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import heroAtmosphere from "../../assets/clinic-treatment-room.webp";
+import { trackEvent } from "../analytics";
+import { BUSINESS } from "../config/seo";
 import { HeroConsultationMedia } from "./HeroConsultationMedia";
 import { MagneticButton } from "./MagneticButton";
 import { PrimaryButton } from "./PrimaryButton";
@@ -162,13 +164,36 @@ export function Hero() {
               transition={{ ...t, delay: 0.44 }}
               className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 pt-1"
             >
-              <PrimaryButton onClick={() => scrollTo("consultation")}>
+              <PrimaryButton
+                onClick={() => {
+                  trackEvent("cta_click", {
+                    action: "book",
+                    source: "hero",
+                  });
+                  scrollTo("consultation");
+                }}
+              >
                 Reserve a consultation
                 <ArrowRight
                   size={18}
                   className="transition-transform group-hover:translate-x-0.5"
                 />
               </PrimaryButton>
+
+              <a
+                href={BUSINESS.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent("cta_click", {
+                    action: "whatsapp",
+                    source: "hero",
+                  })
+                }
+                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#128C7E] px-8 py-4 text-base font-semibold text-white shadow-[0_12px_28px_-10px_rgba(18,140,126,0.55)] transition hover:bg-[#0f7a6e] sm:hidden"
+              >
+                WhatsApp us
+              </a>
 
               <MagneticButton
                 strength={0.18}

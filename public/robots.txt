@@ -1,4 +1,15 @@
 # https://www.robotstxt.org/robotstxt.html
+# https://developers.openai.com/api/docs/bots
+
+# Explicit allow for ChatGPT Search eligibility (placement not guaranteed).
+# OpenAI may take ~24 hours to pick up robots.txt changes.
+User-agent: OAI-SearchBot
+Allow: /
+
+# Allow user-initiated fetches from ChatGPT / Custom GPTs
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: *
 Allow: /
 

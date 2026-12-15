@@ -18,7 +18,7 @@ export function Footer() {
   const featuredArticles = BLOG_NAV.slice(0, 5);
 
   return (
-    <footer id="contact" className="relative overflow-hidden">
+    <footer id="contact" className="relative overflow-hidden pb-16 md:pb-0">
       <div className="absolute inset-0 bg-gradient-to-b from-lux-night via-[#062818] to-lux-forest" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_15%_0%,rgba(198,163,90,0.14)_0%,transparent_45%),radial-gradient(ellipse_at_90%_80%,rgba(21,128,61,0.25)_0%,transparent_50%)]" />
       <div className="pointer-events-none absolute -left-[10%] top-1/4 h-72 w-72 rounded-full bg-lux-gold/10 blur-3xl" />
@@ -339,7 +339,7 @@ export function Footer() {
                 </div>
                 <div className="pt-1">
                   <div>Mon - Sat: 10:00 AM - 8:30 PM</div>
-                  <div>Sun: 10:00 AM - 5:00 PM</div>
+                  <div>Sun: Based on prior appointments</div>
                 </div>
               </li>
             </ul>

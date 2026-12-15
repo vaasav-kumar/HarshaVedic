@@ -4,7 +4,7 @@ import { SURROUNDING_AREAS } from "../config/seo";
 export const CLINIC_NEARBY_LOCATIONS = [
   "Medavakkam",
   ...SURROUNDING_AREAS,
-  "Keelkattalai",
+  "Kovilambakkam",
 ] as const;
 
 /** Signature therapies shown between location tags in the loop. */
@@ -21,9 +21,7 @@ export const CLINIC_RIBBON_THERAPIES = [
   "Online Consult",
 ] as const;
 
-type RibbonItem =
-  | { kind: "locations" }
-  | { kind: "therapy"; label: string };
+type RibbonItem = { kind: "locations" } | { kind: "therapy"; label: string };
 
 /** One locations tag, then therapies — track is duplicated for the loop. */
 export const CLINIC_RIBBON_ITEMS: RibbonItem[] = [
@@ -42,7 +40,10 @@ function LocationsTag() {
       </span>
       {CLINIC_NEARBY_LOCATIONS.map((place) => (
         <span key={place} className="inline-flex items-center gap-2 sm:gap-2.5">
-          <span className="text-[0.65rem] text-lux-gold-bright/80 sm:text-xs" aria-hidden>
+          <span
+            className="text-[0.65rem] text-lux-gold-bright/80 sm:text-xs"
+            aria-hidden
+          >
             ✦
           </span>
           <span className="font-body-heading text-sm font-semibold tracking-wide text-lux-gold-bright sm:text-base">
