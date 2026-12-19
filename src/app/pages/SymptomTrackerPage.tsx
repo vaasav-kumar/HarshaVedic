@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import { ArrowRight, HelpCircle, Loader2, Send, Sparkles } from "lucide-react";
+import { HelpCircle, Loader2, Send, Sparkles } from "lucide-react";
 import { trackEvent } from "../analytics";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
@@ -8,9 +8,16 @@ import { FloatingCTA } from "../components/FloatingCTA";
 import { SeoHead } from "../components/SeoHead";
 import { ConfirmationAlert } from "../components/ConfirmationAlert";
 import { SymptomTrackerStructuredData } from "../components/SymptomTrackerStructuredData";
-import { SoftSectionEdges } from "../components/SoftSectionEdges";
 import { ClinicRibbon } from "../components/ClinicRibbon";
 import { PrimaryButton } from "../components/PrimaryButton";
+import { ChakraBackdrop } from "../components/doctor-scroll/ChakraBackdrop";
+import { useReducedMotion } from "motion/react";
+import { HorizontalStory } from "../components/doctor-scroll/HorizontalStory";
+import {
+  MaskLine,
+  Reveal,
+  Ticker,
+} from "../components/doctor-scroll/ScrollPrimitives";
 import leafDoctorPng from "../../assets/leaf-doctor-doodle.png";
 import {
   Accordion,
@@ -18,7 +25,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "../components/ui/accordion";
-import { ds } from "../designSystem";
 import {
   SYMPTOM_TRACKER_CONDITIONS,
   SYMPTOM_TRACKER_DESCRIPTION,
@@ -46,6 +52,17 @@ type AlertState = {
   variant: "success" | "error";
 };
 
+const H1_MAIN = SYMPTOM_TRACKER_H1.replace(/ in Medavakkam, Chennai$/, "");
+const H1_SPLIT = H1_MAIN.indexOf(" Symptom");
+const H1_LEAD = H1_MAIN.slice(0, H1_SPLIT);
+const H1_ACCENT = H1_MAIN.slice(H1_SPLIT + 1);
+const H1_PLACE = SYMPTOM_TRACKER_H1.replace(/^.* in /, "in ");
+const TRUST_CUES = [
+  "Free to use",
+  "Reviewed by Dr. Harsita Devi J.K.",
+  "Follow-up by phone or WhatsApp",
+];
+
 const STARTER_CHIPS = [
   "Knee / joint pain",
   "Migraine / headaches",
@@ -56,6 +73,7 @@ const STARTER_CHIPS = [
 ];
 
 export function SymptomTrackerPage() {
+  const reduce = useReducedMotion() ?? false;
   const [messages, setMessages] = useState<ChatMessage[]>(() =>
     createWelcomeMessages(),
   );
@@ -198,7 +216,7 @@ export function SymptomTrackerPage() {
             id: `${Date.now()}-retry`,
             role: "assistant",
             content:
-              'Submission did not go through. Reply “yes” to try again, or “edit” to start over.',
+              "Submission did not go through. Reply “yes” to try again, or “edit” to start over.",
           },
         ]);
       }
@@ -232,7 +250,8 @@ export function SymptomTrackerPage() {
     messages.filter((m) => m.role === "user").length === 0;
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-surface">
+    <div className="relative min-h-screen overflow-x-clip text-amber-950">
+      <ChakraBackdrop reduce={reduce} />
       <SeoHead
         title={SYMPTOM_TRACKER_TITLE}
         description={SYMPTOM_TRACKER_DESCRIPTION}
@@ -241,10 +260,8 @@ export function SymptomTrackerPage() {
       />
       <SymptomTrackerStructuredData />
       <Header />
-      <main id="main-content" className="min-w-0">
-        <div className="relative overflow-x-clip bg-gradient-to-b from-lux-ivory via-brand-mist/45 to-surface">
-          <SoftSectionEdges />
-
+      <main id="main-content" className="relative z-10 min-w-0">
+        <div className="relative overflow-x-clip">
           <section className="relative overflow-hidden pb-16 pt-24 md:pb-24 md:pt-28">
             <div className="container relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
               <nav aria-label="Breadcrumb" className="mb-8">
@@ -259,58 +276,58 @@ export function SymptomTrackerPage() {
                 </ol>
               </nav>
 
-              <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)] lg:gap-14">
+              <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,470px)] lg:gap-16 xl:gap-20">
                 {/* Left — calm editorial column */}
                 <div className="relative min-w-0">
-                  <div className="mb-5 inline-flex items-center gap-2 border-b border-lux-gold/50 pb-2 text-xs font-semibold tracking-[0.18em] text-lux-forest uppercase">
+                  <div className="mb-5 inline-flex items-center gap-2 border-b border-amber-800/50 pb-2 text-xs font-semibold tracking-[0.18em] text-amber-900 uppercase">
                     <Sparkles size={14} className="text-lux-gold" />
                     Free symptom intake
                   </div>
-                  <h1 className="font-body-heading mb-4 text-3xl font-bold leading-[1.2] tracking-tight text-lux-night sm:text-4xl lg:text-[2.75rem]">
-                    {SYMPTOM_TRACKER_H1.replace(
-                      / in Medavakkam, Chennai$/,
-                      "",
-                    )}
-                    <span className="mt-1 block bg-gradient-to-r from-brand to-lux-gold bg-clip-text text-2xl text-transparent sm:text-3xl">
-                      in Medavakkam, Chennai
-                    </span>
+                  <h1 className="font-heading text-[clamp(2.25rem,4.2vw,3.75rem)] leading-[1.2] font-bold tracking-tight text-amber-950">
+                    <MaskLine reduce={reduce} delay={0.1} tight>
+                      {H1_LEAD}
+                    </MaskLine>
+                    <MaskLine reduce={reduce} delay={0.22} tight>
+                      <span className="inline-block leading-[1.2] font-minimal font-normal italic text-amber-800">
+                        {H1_ACCENT}
+                      </span>
+                    </MaskLine>
                   </h1>
-                  <p className="mb-8 max-w-md text-base leading-relaxed text-ink-muted">
+                  <p className="font-body mt-4 inline-block rounded-xl bg-white/70 px-3 py-1 text-xl font-medium text-lux-night backdrop-blur-sm">
+                    {H1_PLACE}
+                  </p>
+
+                  <p className="font-body mt-7 max-w-lg rounded-xl bg-white/70 px-4 py-3 text-lg leading-relaxed text-lux-night backdrop-blur-sm">
                     A private guided chat. Dr. Harsita Devi J.K. reviews your
-                    answers and follows up — before you book a consult.
+                    answers and follows up before you book a consultation.
                   </p>
 
-                  <div className="relative border-l border-lux-gold/40 pl-5">
-                    {SYMPTOM_TRACKER_STEPS.map((step, index) => (
-                      <div
-                        key={step.title}
-                        id={`step-${index + 1}`}
-                        className="relative pb-5 last:pb-0"
+                  <ul className="mt-7 flex flex-wrap gap-2.5">
+                    {TRUST_CUES.map((cue) => (
+                      <li
+                        key={cue}
+                        className="rounded-full border border-amber-900/20 bg-white/85 px-4 py-2 text-sm text-amber-950 shadow-sm"
                       >
-                        <span className="absolute -left-[1.6rem] top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-lux-forest text-[10px] font-bold text-lux-gold-bright ring-4 ring-lux-ivory">
-                          {index + 1}
-                        </span>
-                        <p className="font-body-heading text-sm font-semibold text-ink">
-                          {step.title}
-                        </p>
-                      </div>
+                        {cue}
+                      </li>
                     ))}
-                  </div>
+                  </ul>
 
-                  <p className="mt-8 hidden text-sm text-ink-subtle lg:block">
-                    Start on the right — it takes a few minutes.
-                  </p>
+                  <a
+                    href="#how-it-works"
+                    className="mt-9 inline-flex items-center justify-center rounded-full border border-amber-800 px-6 py-3 text-sm font-semibold text-amber-900 transition-colors hover:bg-amber-900 hover:text-white"
+                  >
+                    See how it works
+                  </a>
                 </div>
 
                 {/* Right — chat as the focal panel */}
-                <div className="relative min-w-0">
+                <div className="relative min-w-0 lg:sticky lg:top-28">
                   <div
                     className="pointer-events-none absolute -inset-6 rounded-[2.25rem] bg-[radial-gradient(ellipse_at_70%_0%,rgba(198,163,90,0.35)_0%,transparent_55%)] blur-2xl"
                     aria-hidden
                   />
-                  <div
-                    className="relative flex min-h-[560px] max-h-[min(78vh,720px)] flex-col overflow-hidden rounded-[1.75rem] border border-lux-gold/40 bg-gradient-to-b from-[#fbf8f1] to-white shadow-[0_32px_64px_-28px_rgba(6,26,18,0.45),inset_0_1px_0_rgba(255,255,255,0.8)] lg:min-h-[620px]"
-                  >
+                  <div className="relative flex min-h-[560px] max-h-[min(78vh,720px)] flex-col overflow-hidden rounded-[1.75rem] border border-lux-gold/40 bg-gradient-to-b from-[#fbf8f1] to-white shadow-[0_32px_64px_-28px_rgba(6,26,18,0.45),inset_0_1px_0_rgba(255,255,255,0.8)] lg:min-h-[620px]">
                     <div className="relative flex items-center gap-3 bg-gradient-to-r from-lux-night via-lux-forest to-brand-deep px-5 py-4">
                       <div
                         className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-lux-gold/50 to-transparent"
@@ -460,11 +477,10 @@ export function SymptomTrackerPage() {
                     for consultation with{" "}
                     <Link
                       to="/#consultation"
-                      className="font-medium text-brand hover:underline"
+                      className="font-medium text-amber-900 hover:underline"
                     >
                       Dr. Harsita Devi J.K.
                     </Link>
-                    .
                   </p>
                 </div>
               </div>
@@ -473,121 +489,40 @@ export function SymptomTrackerPage() {
 
           <ClinicRibbon />
 
-          <section className="relative py-12 md:py-16">
-            <div className="container relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-              <div className={ds.sectionIntro}>
-                <h2 className={ds.h2}>
-                  Common concerns you can{" "}
-                  <span className={ds.h2Accent}>report</span>
-                </h2>
-                <p className={ds.lead}>
-                  Start the chat with any concern below, or describe something
-                  else in your own words — then explore related Ayurvedic
-                  treatments when you are ready.
-                </p>
-              </div>
+          <HorizontalStory
+            id="how-it-works"
+            heading="How it works"
+            tone="warm"
+            reduce={reduce}
+            items={SYMPTOM_TRACKER_STEPS.map((step, index) => ({
+              key: step.title,
+              eyebrow: `Step ${String(index + 1).padStart(2, "0")}`,
+              title: step.title,
+              body: step.description,
+            }))}
+          />
 
-              <ul className="mx-auto grid w-full max-w-6xl gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
-                {SYMPTOM_TRACKER_CONDITIONS.map((item, index) => (
-                  <li key={item.href}>
-                    <Link
-                      to={item.href}
-                      className="group relative flex h-full cursor-pointer items-start gap-4 overflow-hidden rounded-3xl border border-brand-border/45 bg-white/80 p-5 shadow-[0_14px_36px_-22px_rgba(21,128,61,0.28)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-brand/35 hover:bg-white hover:shadow-[0_22px_48px_-20px_rgba(21,128,61,0.35)]"
-                    >
-                      <div
-                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-sm font-bold text-white shadow-md ${
-                          index % 2 === 0
-                            ? "bg-gradient-to-br from-brand to-brand-strong"
-                            : "bg-gradient-to-br from-accent to-accent-strong"
-                        }`}
-                      >
-                        {String(index + 1).padStart(2, "0")}
-                      </div>
-                      <div className="min-w-0 flex-1 pr-1">
-                        <h3 className="font-body-heading text-base font-semibold text-ink transition-colors group-hover:text-brand sm:text-lg">
-                          {item.label}
-                        </h3>
-                        <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-ink-muted">
-                          {item.blurb}
-                        </p>
-                      </div>
-                      <ArrowRight
-                        className="mt-1 shrink-0 text-brand/70 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-brand"
-                        size={20}
-                      />
-                      <span
-                        className={`pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r transition-transform duration-300 group-hover:scale-x-100 ${
-                          index % 2 === 0
-                            ? "from-brand to-brand-strong"
-                            : "from-accent to-accent-strong"
-                        }`}
-                      />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+          <HorizontalStory
+            id="conditions"
+            heading="Common concerns you can report"
+            tone="warm"
+            reduce
+            items={SYMPTOM_TRACKER_CONDITIONS.map((item) => ({
+              key: item.href,
+              eyebrow: "Report a concern",
+              title: item.label,
+              body: item.blurb,
+              href: item.href,
+            }))}
+          />
 
-              <p className="mx-auto mt-8 max-w-3xl text-center text-sm text-ink-muted">
-                Prefer to speak with someone first?{" "}
-                <Link
-                  to="/#consultation"
-                  className="font-medium text-brand hover:underline"
-                >
-                  Book an Ayurvedic consultation
-                </Link>
-                , browse{" "}
-                <Link
-                  to="/treatments"
-                  className="font-medium text-brand hover:underline"
-                >
-                  all treatments
-                </Link>
-                , or read{" "}
-                <Link
-                  to="/blog/how-to-describe-symptoms-ayurveda"
-                  className="font-medium text-brand hover:underline"
-                >
-                  how to describe symptoms to an Ayurveda doctor
-                </Link>
-                .
-              </p>
-            </div>
-          </section>
+          <Ticker
+            words={SYMPTOM_TRACKER_CONDITIONS.map((item) => item.label)}
+            reduce={reduce}
+            tone="warm"
+          />
 
-          <section className="relative py-12 md:py-16">
-            <div className="container relative z-10 mx-auto max-w-3xl px-4 sm:px-6">
-              <div className={`${ds.sectionIntro} mb-8`}>
-                <div className={ds.badge}>
-                  <HelpCircle size={16} />
-                  <span className="font-semibold">Symptom Tracker FAQ</span>
-                </div>
-                <h2 className={ds.h2}>
-                  Frequently asked{" "}
-                  <span className={ds.h2Accent}>questions</span>
-                </h2>
-                <p className={ds.lead}>
-                  Answers about our online Ayurveda symptom checker in
-                  Medavakkam, Chennai
-                </p>
-              </div>
-              <Accordion type="single" collapsible className="space-y-3">
-                {SYMPTOM_TRACKER_FAQS.map((item, index) => (
-                  <AccordionItem
-                    key={item.question}
-                    value={`symptom-faq-${index}`}
-                    className="rounded-2xl border border-brand-border/50 bg-white/80 px-5 shadow-sm backdrop-blur-sm"
-                  >
-                    <AccordionTrigger className="py-5 text-left font-semibold text-ink hover:text-brand hover:no-underline">
-                      {item.question}
-                    </AccordionTrigger>
-                    <AccordionContent className="pb-5 leading-relaxed text-ink-muted">
-                      {item.answer}
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            </div>
-          </section>
+          <SymptomFaq reduce={reduce} />
         </div>
       </main>
       <Footer />
@@ -600,5 +535,50 @@ export function SymptomTrackerPage() {
         variant={alert.variant}
       />
     </div>
+  );
+}
+
+function SymptomFaq({ reduce }: { reduce: boolean }) {
+  const view = reduce ? undefined : ({ once: true, amount: 0.2 } as const);
+  return (
+    <section
+      aria-labelledby="symptom-faq-heading"
+      className="relative px-4 py-32 sm:px-6"
+    >
+      <div className="container mx-auto max-w-3xl">
+        <Reveal reduce={reduce} view={view}>
+          <div className="mb-12 text-center">
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-900/20 bg-white/80 px-4 py-2 text-sm font-semibold text-amber-900 shadow-sm">
+              <HelpCircle size={16} /> Symptom Tracker FAQ
+            </span>
+            <h2
+              id="symptom-faq-heading"
+              className="font-heading text-4xl font-bold text-amber-950 md:text-6xl"
+            >
+              Frequently asked{" "}
+              <span className="font-minimal font-normal italic text-amber-800">
+                questions
+              </span>
+            </h2>
+          </div>
+        </Reveal>
+        <Accordion type="single" collapsible className="space-y-3">
+          {SYMPTOM_TRACKER_FAQS.map((item, index) => (
+            <AccordionItem
+              key={item.question}
+              value={`symptom-faq-${index}`}
+              className="rounded-2xl border border-amber-900/15 bg-white/85 px-5 shadow-sm"
+            >
+              <AccordionTrigger className="py-5 text-left font-semibold text-amber-950 hover:text-amber-800 hover:no-underline">
+                {item.question}
+              </AccordionTrigger>
+              <AccordionContent className="pb-5 leading-relaxed text-amber-950/75">
+                {item.answer}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </div>
+    </section>
   );
 }
