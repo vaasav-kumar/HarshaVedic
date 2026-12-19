@@ -14,6 +14,7 @@ import { FloatingCTA } from "../components/FloatingCTA";
 import { OnlineConsultation } from "../components/OnlineConsultation";
 import { SeoHead } from "../components/SeoHead";
 import { ServiceStructuredData } from "../components/ServiceStructuredData";
+import { MedicalDisclaimer } from "../components/MedicalDisclaimer";
 import { Button } from "../components/ui/button";
 import {
   Card,
@@ -314,6 +315,12 @@ export function ServicePageView({ slug }: ServicePageProps) {
                 </p>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section className="bg-white pb-4 md:pb-8">
+          <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
+            <MedicalDisclaimer />
           </div>
         </section>
 

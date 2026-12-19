@@ -26,6 +26,10 @@ export const LOCAL_AREAS =
 export const DEFAULT_DESCRIPTION =
   "Ayurvedic clinic in Medavakkam by Dr. Harsita Devi J.K. Kerala Panchakarma, joint pain care, women's health & Ayurvedic massage. Book in-person or online.";
 
+/** Shown on health articles and treatment pages. Keep in sync with prerender-seo.mjs (it reads this line). */
+export const MEDICAL_DISCLAIMER =
+  "This page is general information, not medical advice. Ayurvedic treatment suits some people and not others. Speak with a qualified physician before starting any programme, especially if you are pregnant, have a chronic condition, or take medication.";
+
 export const SEO_KEYWORDS =
   "Ayurvedic clinic in Medavakkam, Ayurveda doctor in Medavakkam, Panchakarma centre in Medavakkam, Kerala Ayurveda treatment Chennai, Shirodhara treatment Medavakkam, Ayurvedic massage Medavakkam, Ayurvedic treatment for joint pain, PCOS Ayurveda treatment Chennai, Harsha Vedic";
 

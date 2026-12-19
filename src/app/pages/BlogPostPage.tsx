@@ -14,6 +14,7 @@ import { FloatingCTA } from "../components/FloatingCTA";
 import { OnlineConsultation } from "../components/OnlineConsultation";
 import { SeoHead } from "../components/SeoHead";
 import { BlogStructuredData } from "../components/BlogStructuredData";
+import { MedicalDisclaimer } from "../components/MedicalDisclaimer";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { Button } from "../components/ui/button";
 import { Badge } from "../components/ui/badge";
@@ -196,6 +197,7 @@ export function BlogPostPageView({ slug }: BlogPostPageProps) {
                 {post.excerpt}
               </p>
               <ArticleBody post={post} />
+              <MedicalDisclaimer />
             </div>
           </div>
         </section>

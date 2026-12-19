@@ -22,6 +22,10 @@ const LOCAL_AREAS =
   "Medavakkam, Tambaram, Pallikaranai, Velachery, and Perumbakkam";
 const ADDRESS =
   "Plot no 4, shop no 7, 1st floor, Velachery main road, Medavakkam, Chennai - 600100";
+const PHONE = "+91-7904094949";
+const STREET = "Plot no 4, shop no 7, 1st floor, Velachery main road, Medavakkam";
+// Loaded from src/app/config/seo.ts in main() so the visible disclaimer matches the React page.
+let DISCLAIMER = "";
 
 function read(rel) {
   return fs.readFileSync(path.join(root, rel), "utf8");
@@ -209,6 +213,9 @@ function parseBlogPosts(content) {
       metaDescription: extractStringField(block, "metaDescription"),
       h1: extractStringField(block, "h1"),
       excerpt: extractStringField(block, "excerpt"),
+      publishedAt: (block.match(/publishedAt:\s*"(\d{4}-\d{2}-\d{2})"/) || [])[1] || "",
+      category: extractStringField(block, "category"),
+      author: DOCTOR,
       sections,
       faq: extractFaq(block),
     };
@@ -424,11 +431,148 @@ function serviceBody(page) {
   <ul>${treatmentItems.join("")}</ul>
   <h2>Why Choose ${escapeHtml(SITE_NAME)}</h2>
   ${listHtml(page.whyChooseUs)}
+  ${disclaimerHtml()}
   ${faqHtml(page.faq)}
   <p>Visit us at ${escapeHtml(ADDRESS)} or book an Ayurvedic consultation with ${escapeHtml(DOCTOR)}. Serving patients from ${escapeHtml(LOCAL_AREAS)}.</p>
   ${mediaAndLinksHtml()}
   <p><a href="/">Home</a> · <a href="/treatments">All treatments</a> · <a href="/blog">Health articles</a> · <a href="/#consultation">Book consultation</a></p>
 </main>`;
+}
+
+function formatLongDate(iso) {
+  // Same output as BlogPostPage.formatDate (en-IN, long month).
+  return new Date(iso).toLocaleDateString("en-IN", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+
+function disclaimerHtml() {
+  return `<aside aria-label="Medical disclaimer"><p><strong>Medical disclaimer:</strong> ${escapeHtml(DISCLAIMER)}</p></aside>`;
+}
+
+function clinicRef() {
+  return {
+    "@type": "MedicalBusiness",
+    "@id": `${SITE_URL}/#clinic`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    telephone: PHONE,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: STREET,
+      addressLocality: "Chennai",
+      addressRegion: "Tamil Nadu",
+      postalCode: "600100",
+      addressCountry: "IN",
+    },
+  };
+}
+
+function breadcrumbs(id, items) {
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${id}/#breadcrumb`,
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+function faqGraphItem(id, faqs) {
+  if (!faqs.length) return null;
+  return {
+    "@type": "FAQPage",
+    "@id": `${id}/#faq`,
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+}
+
+// Mirrors src/app/components/BlogStructuredData.tsx so static shells carry the same markup.
+function blogJsonLd(post) {
+  const pageUrl = `${SITE_URL}/blog/${post.slug}`;
+  const graph = [
+    {
+      "@type": "BlogPosting",
+      "@id": `${pageUrl}/#article`,
+      headline: post.h1,
+      name: post.title,
+      description: post.metaDescription,
+      url: pageUrl,
+      datePublished: post.publishedAt,
+      dateModified: post.publishedAt,
+      author: {
+        "@type": "Person",
+        name: post.author,
+        jobTitle: "Certified Ayurvedic Physician",
+        worksFor: { "@type": "MedicalBusiness", name: SITE_NAME, url: SITE_URL },
+      },
+      publisher: {
+        "@type": "MedicalBusiness",
+        name: SITE_NAME,
+        url: SITE_URL,
+        logo: { "@type": "ImageObject", url: `${SITE_URL}/og-image.jpg` },
+      },
+      image: `${SITE_URL}/og-image.jpg`,
+      mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
+      inLanguage: "en-IN",
+      articleSection: post.category,
+      keywords: post.keywords,
+    },
+    breadcrumbs(pageUrl, [
+      { name: "Home", url: SITE_URL },
+      { name: "Articles", url: `${SITE_URL}/blog` },
+      { name: post.h1, url: pageUrl },
+    ]),
+    faqGraphItem(pageUrl, post.faq),
+    clinicRef(),
+  ].filter(Boolean);
+  return { "@context": "https://schema.org", "@graph": graph };
+}
+
+// Mirrors src/app/components/ServiceStructuredData.tsx.
+function serviceJsonLd(page) {
+  const pageUrl = `${SITE_URL}/${page.slug}`;
+  const graph = [
+    {
+      "@type": "MedicalWebPage",
+      "@id": `${pageUrl}/#webpage`,
+      url: pageUrl,
+      name: page.title,
+      description: page.metaDescription,
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@type": "MedicalTherapy", name: page.h1, description: page.overview },
+      inLanguage: "en-IN",
+    },
+    {
+      "@type": "MedicalTherapy",
+      "@id": `${pageUrl}/#therapy`,
+      name: page.h1,
+      description: page.overview,
+      url: pageUrl,
+      provider: { ...clinicRef(), "@type": ["MedicalBusiness", "MedicalClinic", "LocalBusiness"] },
+    },
+    breadcrumbs(pageUrl, [
+      { name: "Home", url: SITE_URL },
+      { name: "Treatments", url: `${SITE_URL}/treatments` },
+      { name: page.h1, url: pageUrl },
+    ]),
+    faqGraphItem(pageUrl, page.faq),
+  ].filter(Boolean);
+  return { "@context": "https://schema.org", "@graph": graph };
+}
+
+function jsonLdScript(obj) {
+  // Escape "<" so no string in the data can close the script tag.
+  return `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 }
 
 function blogBody(post) {
@@ -444,8 +588,10 @@ function blogBody(post) {
   return `
 <main id="seo-fallback">
   <h1>${escapeHtml(post.h1)}</h1>
+  <p>By ${escapeHtml(post.author)} · Published ${escapeHtml(formatLongDate(post.publishedAt))} · ${escapeHtml(post.category)}</p>
   <p>${escapeHtml(post.excerpt)}</p>
   ${sectionsHtml}
+  ${disclaimerHtml()}
   ${faqHtml(post.faq)}
   ${mediaAndLinksHtml()}
   <p>Written for patients of ${escapeHtml(SITE_NAME)} in Medavakkam, Chennai. <a href="/">Home</a> · <a href="/blog">More articles</a> · <a href="/treatments">Treatments</a> · <a href="/#consultation">Book a consultation</a></p>
@@ -460,7 +606,7 @@ function assertMetaLength(label, text, max) {
   }
 }
 
-function patchHtml(template, { title, description, path: pagePath, body }) {
+function patchHtml(template, { title, description, path: pagePath, body, jsonLd }) {
   let html = template;
   const canonical = `${SITE_URL}${pagePath === "/" ? "/" : pagePath}`;
   assertMetaLength(`title ${pagePath}`, title, 70);
@@ -510,6 +656,9 @@ function patchHtml(template, { title, description, path: pagePath, body }) {
     /<div id="root">[\s\S]*?<\/div>/i,
     `<div id="root">${body}</div>`,
   );
+  if (jsonLd) {
+    html = html.replace(/<\/head>/i, () => `${jsonLdScript(jsonLd)}\n</head>`);
+  }
   return html;
 }
 
@@ -538,6 +687,14 @@ function main() {
   const services = parseServicePages(read("src/app/config/servicePages.ts"));
   const posts = parseBlogPosts(read("src/app/config/blogPosts.ts"));
   const homeFaqs = parseHomeFaq(read("src/app/config/seo.ts"));
+  DISCLAIMER =
+    read("src/app/config/seo.ts").match(
+      /MEDICAL_DISCLAIMER\s*=\s*\n?\s*"([^"]+)"/,
+    )?.[1] ?? "";
+  if (!DISCLAIMER) {
+    console.error("prerender-seo: MEDICAL_DISCLAIMER not found in seo.ts");
+    process.exit(1);
+  }
 
   const homeTitle =
     read("src/app/config/seo.ts").match(
@@ -625,6 +782,7 @@ function main() {
         description: page.metaDescription,
         path: `/${page.slug}`,
         body,
+        jsonLd: serviceJsonLd(page),
       }),
     );
     routes.push({ path: `/${page.slug}`, words: countWords(body) });
@@ -639,6 +797,7 @@ function main() {
         description: post.metaDescription,
         path: `/blog/${post.slug}`,
         body,
+        jsonLd: blogJsonLd(post),
       }),
     );
     routes.push({ path: `/blog/${post.slug}`, words: countWords(body) });
