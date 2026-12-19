@@ -173,6 +173,7 @@ export function BlogPostPageView({ slug }: BlogPostPageProps) {
                 <span className="flex items-center gap-1.5">
                   <Calendar size={16} className="text-green-600" />
                   {formatDate(post.publishedAt)}
+                  {post.updatedAt && ` · Updated ${formatDate(post.updatedAt)}`}
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Clock size={16} className="text-green-600" />

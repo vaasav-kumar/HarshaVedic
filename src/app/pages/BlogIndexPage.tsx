@@ -9,6 +9,7 @@ import { Badge } from "../components/ui/badge";
 import { getAllBlogPosts, getReadingTimeMinutes } from "../config/blogPosts";
 import { BlogIndexStructuredData } from "../components/BlogIndexStructuredData";
 import { SITE_NAME } from "../config/seo";
+import { BLOG_INDEX_QUESTIONS } from "../config/indexQuestions";
 
 function formatDate(dateStr: string): string {
   return new Date(dateStr).toLocaleDateString("en-IN", {
@@ -78,6 +79,21 @@ export function BlogIndexPage() {
                 <ArrowRight size={18} />
               </Link>
             </div>
+          </div>
+        </section>
+
+        <section className="py-12 md:py-16 bg-white" aria-label="Common questions about Ayurveda">
+          <div className="container mx-auto px-4 sm:px-6 max-w-3xl space-y-10">
+            {BLOG_INDEX_QUESTIONS.map((item) => (
+              <div key={item.question}>
+                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
+                  {item.question}
+                </h2>
+                <p className="text-base md:text-lg text-gray-600 leading-relaxed">
+                  {item.answer}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
 

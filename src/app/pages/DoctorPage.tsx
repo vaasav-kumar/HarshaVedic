@@ -23,6 +23,7 @@ import { FloatingCTA } from "../components/FloatingCTA";
 import { OnlineConsultation } from "../components/OnlineConsultation";
 import { SeoHead } from "../components/SeoHead";
 import { DoctorStructuredData } from "../components/DoctorStructuredData";
+import { FaqStructuredData } from "../components/FaqStructuredData";
 import { DoctorIdCard } from "../components/DoctorIdCard";
 import { DoctorBackdrop } from "../components/doctor-scroll/DoctorBackdrop";
 import { MaskLine, Reveal, Ticker } from "../components/doctor-scroll/ScrollPrimitives";
@@ -64,7 +65,8 @@ export function DoctorPage() {
       />
       <DoctorStructuredData />
       <DoctorBackdrop reduce={reduce} />
-      <Header />
+            <FaqStructuredData path={DOCTOR_PAGE.path} faqs={DOCTOR_PAGE.faq} />
+<Header />
 
       <main id="main-content" className="relative z-10 min-w-0">
         <Hero reduce={reduce} />

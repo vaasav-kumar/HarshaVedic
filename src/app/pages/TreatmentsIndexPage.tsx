@@ -7,6 +7,7 @@ import { SeoHead } from "../components/SeoHead";
 import { TreatmentsIndexStructuredData } from "../components/TreatmentsIndexStructuredData";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { LOCAL_AREAS, SITE_NAME } from "../config/seo";
+import { TREATMENTS_INDEX_QUESTIONS } from "../config/indexQuestions";
 import { SERVICE_PAGES } from "../config/servicePages";
 
 export function TreatmentsIndexPage() {
@@ -86,6 +87,21 @@ export function TreatmentsIndexPage() {
                 </Link>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section className="py-12 md:py-16 bg-white" aria-label="Common questions about Ayurvedic treatment">
+          <div className="container mx-auto px-4 sm:px-6 max-w-3xl space-y-10">
+            {TREATMENTS_INDEX_QUESTIONS.map((item) => (
+              <div key={item.question}>
+                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
+                  {item.question}
+                </h2>
+                <p className="text-base md:text-lg text-gray-600 leading-relaxed">
+                  {item.answer}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
 

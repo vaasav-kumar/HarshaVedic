@@ -26,6 +26,8 @@ export type BlogPost = {
   h1: string;
   excerpt: string;
   publishedAt: string;
+  /** Set only after a real edit. Shown as "Updated" and used as dateModified. */
+  updatedAt?: string;
   author: string;
   category: string;
   heroImage: string;

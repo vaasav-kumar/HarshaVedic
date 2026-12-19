@@ -8,6 +8,7 @@ import { FloatingCTA } from "../components/FloatingCTA";
 import { SeoHead } from "../components/SeoHead";
 import { ConfirmationAlert } from "../components/ConfirmationAlert";
 import { SymptomTrackerStructuredData } from "../components/SymptomTrackerStructuredData";
+import { FaqStructuredData } from "../components/FaqStructuredData";
 import { ClinicRibbon } from "../components/ClinicRibbon";
 import { PrimaryButton } from "../components/PrimaryButton";
 import { ChakraBackdrop } from "../components/doctor-scroll/ChakraBackdrop";
@@ -259,7 +260,8 @@ export function SymptomTrackerPage() {
         path={SYMPTOM_TRACKER_PATH}
       />
       <SymptomTrackerStructuredData />
-      <Header />
+            <FaqStructuredData path="/symptom-tracker" faqs={SYMPTOM_TRACKER_FAQS} />
+<Header />
       <main id="main-content" className="relative z-10 min-w-0">
         <div className="relative overflow-x-clip">
           <section className="relative overflow-hidden pb-16 pt-24 md:pb-24 md:pt-28">

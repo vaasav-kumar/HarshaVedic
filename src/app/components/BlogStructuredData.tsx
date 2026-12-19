@@ -23,7 +23,7 @@ export function BlogStructuredData({ post }: BlogStructuredDataProps) {
         description: post.metaDescription,
         url: pageUrl,
         datePublished: post.publishedAt,
-        dateModified: post.publishedAt,
+        dateModified: post.updatedAt ?? post.publishedAt,
         author: {
           "@type": "Person",
           name: post.author,

@@ -7,6 +7,8 @@ import { ClinicFacilities } from "../components/ClinicFacilities";
 import { Testimonials } from "../components/Testimonials";
 import { LatestArticles } from "../components/LatestArticles";
 import { FaqSection } from "../components/FaqSection";
+import { FaqStructuredData } from "../components/FaqStructuredData";
+import { FAQ_ITEMS } from "../config/seo";
 import { OnlineConsultation } from "../components/OnlineConsultation";
 import { Footer } from "../components/Footer";
 import { FloatingCTA } from "../components/FloatingCTA";
@@ -32,7 +34,8 @@ export function HomePage() {
       >
         Skip to main content
       </a>
-      <Header />
+            <FaqStructuredData path="/" faqs={FAQ_ITEMS} />
+<Header />
       <main id="main-content" className="min-w-0">
         <Hero />
         <div className="relative overflow-x-clip bg-gradient-to-b from-surface via-lux-ivory to-brand-mist/40">

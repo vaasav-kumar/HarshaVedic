@@ -26,6 +26,8 @@ const PHONE = "+91-7904094949";
 const STREET = "Plot no 4, shop no 7, 1st floor, Velachery main road, Medavakkam";
 // Loaded from src/app/config/seo.ts in main() so the visible disclaimer matches the React page.
 let DISCLAIMER = "";
+// Values for ${DOCTOR_CREDENTIALS.x} in config strings, parsed from seo.ts in main().
+let DOCTOR_CRED = {};
 
 function read(rel) {
   return fs.readFileSync(path.join(root, rel), "utf8");
@@ -41,6 +43,7 @@ function escapeHtml(text) {
 
 function resolveTemplate(str) {
   return str
+    .replace(/\$\{DOCTOR_CREDENTIALS\.(\w+)\}/g, (m, k) => DOCTOR_CRED[k] ?? m)
     .replace(/\$\{SITE_NAME\}/g, SITE_NAME)
     .replace(/\$\{LOCAL_AREAS\}/g, LOCAL_AREAS)
     .replace(/\$\{FORMATTED_ADDRESS\}/g, ADDRESS)
@@ -129,10 +132,37 @@ function extractFaq(block) {
   return extractQuotedPairs(block.slice(faqStart), "question", "answer");
 }
 
-function parseHomeFaq(seoContent) {
-  const start = seoContent.indexOf("export const FAQ_ITEMS");
+// Question/answer pairs from one exported array, bounded by the next export.
+function parseFaqExport(content, exportName) {
+  const start = content.indexOf(exportName);
   if (start < 0) return [];
-  return extractQuotedPairs(seoContent.slice(start), "question", "answer");
+  const next = content.indexOf("\nexport const", start + exportName.length);
+  const slice = next < 0 ? content.slice(start) : content.slice(start, next);
+  return extractQuotedPairs(slice, "question", "answer");
+}
+
+function parseHomeFaq(seoContent) {
+  return parseFaqExport(seoContent, "export const FAQ_ITEMS");
+}
+
+function parseTestimonials(content) {
+  const items = [];
+  const re = /author:\s*"([^"]+)"[\s\S]*?quote:\s*"([^"]+)"/g;
+  let m;
+  while ((m = re.exec(content)) !== null) {
+    items.push({ author: m[1], quote: m[2] });
+  }
+  return items;
+}
+
+function parseDoctorCredentials(seoContent) {
+  const block = seoContent.slice(seoContent.indexOf("export const DOCTOR_CREDENTIALS"));
+  const out = {};
+  for (const key of ["college", "years", "registrationBody", "registrationNumber"]) {
+    const m = block.match(new RegExp(`${key}:\\s*"([^"]+)"`));
+    if (m) out[key] = m[1];
+  }
+  return out;
 }
 
 function splitObjects(content) {
@@ -214,6 +244,7 @@ function parseBlogPosts(content) {
       h1: extractStringField(block, "h1"),
       excerpt: extractStringField(block, "excerpt"),
       publishedAt: (block.match(/publishedAt:\s*"(\d{4}-\d{2}-\d{2})"/) || [])[1] || "",
+      updatedAt: (block.match(/updatedAt:\s*"(\d{4}-\d{2}-\d{2})"/) || [])[1] || "",
       category: extractStringField(block, "category"),
       author: DOCTOR,
       sections,
@@ -508,7 +539,7 @@ function blogJsonLd(post) {
       description: post.metaDescription,
       url: pageUrl,
       datePublished: post.publishedAt,
-      dateModified: post.publishedAt,
+      dateModified: post.updatedAt || post.publishedAt,
       author: {
         "@type": "Person",
         name: post.author,
@@ -575,6 +606,48 @@ function jsonLdScript(obj) {
   return `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 }
 
+function faqPageJsonLd(path, faqs) {
+  if (!faqs.length) return null;
+  const pageUrl = `${SITE_URL}${path === "/" ? "" : path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${pageUrl}/#faq`,
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+}
+
+function questionsHtml(items) {
+  return items
+    .map(
+      (q) =>
+        `<section><h2>${escapeHtml(q.question)}</h2><p>${escapeHtml(q.answer)}</p></section>`,
+    )
+    .join("\n");
+}
+
+function testimonialsHtml(items) {
+  if (!items.length) return "";
+  return `<section><h2>What patients say</h2>${items
+    .map(
+      (t) =>
+        `<blockquote><p>${escapeHtml(t.quote)}</p><footer>${escapeHtml(t.author)}, Google review</footer></blockquote>`,
+    )
+    .join("")}</section>`;
+}
+
+// Insert extra visible HTML just before </main>, failing loudly if the shell has none.
+function appendInMain(html, extra) {
+  if (!html.includes("</main>")) {
+    throw new Error("prerender-seo: body has no </main> to append into");
+  }
+  return html.replace("</main>", () => `${extra}\n</main>`);
+}
+
 function blogBody(post) {
   const sectionsHtml = post.sections
     .map((s) => {
@@ -588,7 +661,7 @@ function blogBody(post) {
   return `
 <main id="seo-fallback">
   <h1>${escapeHtml(post.h1)}</h1>
-  <p>By ${escapeHtml(post.author)} · Published ${escapeHtml(formatLongDate(post.publishedAt))} · ${escapeHtml(post.category)}</p>
+  <p>By ${escapeHtml(post.author)} · Published ${escapeHtml(formatLongDate(post.publishedAt))}${post.updatedAt ? ` · Updated ${escapeHtml(formatLongDate(post.updatedAt))}` : ""} · ${escapeHtml(post.category)}</p>
   <p>${escapeHtml(post.excerpt)}</p>
   ${sectionsHtml}
   ${disclaimerHtml()}
@@ -656,8 +729,10 @@ function patchHtml(template, { title, description, path: pagePath, body, jsonLd 
     /<div id="root">[\s\S]*?<\/div>/i,
     `<div id="root">${body}</div>`,
   );
-  if (jsonLd) {
-    html = html.replace(/<\/head>/i, () => `${jsonLdScript(jsonLd)}\n</head>`);
+  const blocks = [].concat(jsonLd ?? []).filter(Boolean);
+  if (blocks.length) {
+    const scripts = blocks.map(jsonLdScript).join("\n");
+    html = html.replace(/<\/head>/i, () => `${scripts}\n</head>`);
   }
   return html;
 }
@@ -687,6 +762,12 @@ function main() {
   const services = parseServicePages(read("src/app/config/servicePages.ts"));
   const posts = parseBlogPosts(read("src/app/config/blogPosts.ts"));
   const homeFaqs = parseHomeFaq(read("src/app/config/seo.ts"));
+  DOCTOR_CRED = parseDoctorCredentials(read("src/app/config/seo.ts"));
+  const doctorFaqs = extractFaq(read("src/app/config/doctorPage.ts"));
+  const symptomFaqs = parseFaqExport(read("src/app/config/symptomTracker.ts"), "export const SYMPTOM_TRACKER_FAQS");
+  const blogQuestions = parseFaqExport(read("src/app/config/indexQuestions.ts"), "export const BLOG_INDEX_QUESTIONS");
+  const treatmentQuestions = parseFaqExport(read("src/app/config/indexQuestions.ts"), "export const TREATMENTS_INDEX_QUESTIONS");
+  const testimonials = parseTestimonials(read("src/app/config/testimonials.ts"));
   DISCLAIMER =
     read("src/app/config/seo.ts").match(
       /MEDICAL_DISCLAIMER\s*=\s*\n?\s*"([^"]+)"/,
@@ -709,7 +790,7 @@ function main() {
 
   const routes = [];
 
-  const homeHtmlBody = homeBody(homeFaqs, services);
+  const homeHtmlBody = appendInMain(homeBody(homeFaqs, services), testimonialsHtml(testimonials));
   writeRoute(
     "/",
     patchHtml(template, {
@@ -717,11 +798,12 @@ function main() {
       description: homeDescription,
       path: "/",
       body: homeHtmlBody,
+      jsonLd: faqPageJsonLd("/", homeFaqs),
     }),
   );
   routes.push({ path: "/", words: countWords(homeHtmlBody) });
 
-  const doctorHtmlBody = doctorBody();
+  const doctorHtmlBody = appendInMain(doctorBody(), faqHtml(doctorFaqs));
   writeRoute(
     "/doctor",
     patchHtml(template, {
@@ -730,11 +812,12 @@ function main() {
         "Ayurveda doctor in Medavakkam — Dr. Harsita Devi J.K. at Harsha Vedic. Kerala Panchakarma, joint pain, PCOS & online consultation. Book today.",
       path: "/doctor",
       body: doctorHtmlBody,
+      jsonLd: faqPageJsonLd("/doctor", doctorFaqs),
     }),
   );
   routes.push({ path: "/doctor", words: countWords(doctorHtmlBody) });
 
-  const treatmentsBody = treatmentsIndexBody(services);
+  const treatmentsBody = appendInMain(treatmentsIndexBody(services), questionsHtml(treatmentQuestions));
   writeRoute(
     "/treatments",
     patchHtml(template, {
@@ -747,7 +830,7 @@ function main() {
   );
   routes.push({ path: "/treatments", words: countWords(treatmentsBody) });
 
-  const blogIdx = blogIndexBody(posts);
+  const blogIdx = appendInMain(blogIndexBody(posts), questionsHtml(blogQuestions));
   writeRoute(
     "/blog",
     patchHtml(template, {
@@ -769,6 +852,7 @@ function main() {
         "Free online Ayurveda symptom tracker in Medavakkam, Chennai. Chat your symptoms — Dr. Harsita Devi J.K. reviews and contacts you for consultation.",
       path: "/symptom-tracker",
       body: symptomBody,
+      jsonLd: faqPageJsonLd("/symptom-tracker", symptomFaqs),
     }),
   );
   routes.push({ path: "/symptom-tracker", words: countWords(symptomBody) });
