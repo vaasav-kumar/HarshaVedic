@@ -1,24 +1,18 @@
-import chatSrc from "../../assets/instagram-consultation-chat.webp";
-
-type HeroConsultationMediaProps = {
-  alt: string;
-  className?: string;
-};
-
-/** Instagram consultation chat screenshot for the hero iPhone frame. */
+/** Animated Instagram-style doctor-patient chat (Priya and Dr. Harsita), embedded for the hero iPhone frame. */
 export function HeroConsultationMedia({
   alt,
-  className = "block h-auto w-full",
-}: HeroConsultationMediaProps) {
+  className = "block w-full",
+}: {
+  alt: string;
+  className?: string;
+}) {
   return (
-    <img
-      src={chatSrc}
-      alt={alt}
+    <iframe
+      src="/social-chat-instagram-iphone-priya.html?embed"
+      title={alt}
       className={className}
-      width={578}
-      height={1024}
-      decoding="async"
-      fetchPriority="low"
+      loading="lazy"
+      style={{ aspectRatio: "420 / 745", border: 0, height: "auto" }}
     />
   );
 }

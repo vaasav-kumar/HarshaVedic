@@ -272,7 +272,7 @@ export function Hero() {
                   <div className="absolute -inset-[1px] rounded-[2.2rem] bg-gradient-to-br from-lux-gold-bright via-lux-gold/50 to-zinc-700/40 opacity-90" />
                   <div className="relative overflow-hidden rounded-[2rem] border border-lux-gold/35 bg-white shadow-[20px_40px_80px_-20px_rgba(0,0,0,0.85),-8px_10px_30px_-12px_rgba(198,163,90,0.25)]">
                     <HeroConsultationMedia
-                      alt="Instagram chat consultation with Dr. Harsita at Harsha Vedic"
+                      alt="Doctor and patient consultation chat with Dr. Harsita at Harsha Vedic"
                       className="block h-auto w-full"
                     />
                     {/* Light specular sheen — keep chat readable */}
