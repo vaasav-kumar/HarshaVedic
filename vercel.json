@@ -22,6 +22,12 @@
       ]
     },
     {
+      "source": "/social-chat-(.*)\\.html",
+      "headers": [
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    },
+    {
       "source": "/assets/(.*)",
       "headers": [
         {
