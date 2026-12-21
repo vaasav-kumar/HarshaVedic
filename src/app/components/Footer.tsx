@@ -51,6 +51,22 @@ export function Footer() {
               and surrounding areas. Your trusted partner in natural healing and
               holistic wellness.
             </p>
+            <a
+              href="https://tourist.com/p/130545"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mb-5 inline-block transition hover:opacity-90"
+            >
+              <img
+                src="https://badge.tourist.com/badge/130545.svg?variant=award&theme=light&msg=discount&lang=en&v=2"
+                width={132}
+                height={156}
+                alt="Tourist Friendly – verified partner on Tourist.com"
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-[132px] max-w-full border-0"
+              />
+            </a>
             <div className="flex flex-wrap gap-3">
               <a
                 href={BUSINESS.social.instagram}
