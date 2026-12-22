@@ -10,6 +10,7 @@ import { getAllBlogPosts, getReadingTimeMinutes } from "../config/blogPosts";
 import { BlogIndexStructuredData } from "../components/BlogIndexStructuredData";
 import { SITE_NAME } from "../config/seo";
 import { BLOG_INDEX_QUESTIONS } from "../config/indexQuestions";
+import { FaqStructuredData } from "../components/FaqStructuredData";
 
 function formatDate(dateStr: string): string {
   return new Date(dateStr).toLocaleDateString("en-IN", {
@@ -31,6 +32,7 @@ export function BlogIndexPage() {
         path="/blog"
       />
       <BlogIndexStructuredData />
+      <FaqStructuredData path="/blog" faqs={BLOG_INDEX_QUESTIONS} />
       <Header />
       <main id="main-content" className="min-w-0">
         <section className="relative pt-24 pb-12 md:pt-32 md:pb-16 overflow-hidden">

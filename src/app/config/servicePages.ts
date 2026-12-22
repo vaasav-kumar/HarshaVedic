@@ -959,7 +959,7 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: "wellness-programs",
-    title: `Ayurvedic Wellness Programs in Medavakkam, Chennai | ${SITE_NAME}`,
+    title: `Ayurvedic Wellness Programs in Medavakkam | ${SITE_NAME}`,
     metaDescription: `Ayurvedic wellness programs in Medavakkam, Chennai by Dr. Harsita Devi J.K. Weekend, women's wellness, and lifestyle programmes.`,
     keywords: `Ayurvedic wellness programs Medavakkam, wellness centre Chennai, Ayurveda rejuvenation program, weekend wellness Ayurveda, women's wellness program, stress relief wellness Ayurveda, Ayurvedic lifestyle program Medavakkam`,
     h1: "Ayurvedic Wellness Programs in Medavakkam, Chennai",

@@ -606,6 +606,10 @@ function jsonLdScript(obj) {
   return `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 }
 
+function breadcrumbPageJsonLd(id, items) {
+  return { "@context": "https://schema.org", ...breadcrumbs(id, items) };
+}
+
 function faqPageJsonLd(path, faqs) {
   if (!faqs.length) return null;
   const pageUrl = `${SITE_URL}${path === "/" ? "" : path}`;
@@ -803,7 +807,7 @@ function main() {
   );
   routes.push({ path: "/", words: countWords(homeHtmlBody) });
 
-  const doctorHtmlBody = appendInMain(doctorBody(), faqHtml(doctorFaqs));
+  const doctorHtmlBody = appendInMain(doctorBody(), testimonialsHtml(testimonials) + faqHtml(doctorFaqs));
   writeRoute(
     "/doctor",
     patchHtml(template, {
@@ -812,7 +816,13 @@ function main() {
         "Ayurveda doctor in Medavakkam — Dr. Harsita Devi J.K. at Harsha Vedic. Kerala Panchakarma, joint pain, PCOS & online consultation. Book today.",
       path: "/doctor",
       body: doctorHtmlBody,
-      jsonLd: faqPageJsonLd("/doctor", doctorFaqs),
+      jsonLd: [
+        faqPageJsonLd("/doctor", doctorFaqs),
+        breadcrumbPageJsonLd(`${SITE_URL}/doctor`, [
+          { name: "Home", url: SITE_URL },
+          { name: "Ayurveda Doctor in Medavakkam, Chennai", url: `${SITE_URL}/doctor` },
+        ]),
+      ],
     }),
   );
   routes.push({ path: "/doctor", words: countWords(doctorHtmlBody) });
@@ -826,6 +836,13 @@ function main() {
         "Ayurveda treatments in Medavakkam at Harsha Vedic — Panchakarma, joint pain, Shirodhara, PCOS care, weight management & skin therapy.",
       path: "/treatments",
       body: treatmentsBody,
+      jsonLd: [
+        faqPageJsonLd("/treatments", treatmentQuestions),
+        breadcrumbPageJsonLd(`${SITE_URL}/treatments`, [
+          { name: "Home", url: SITE_URL },
+          { name: "Treatments", url: `${SITE_URL}/treatments` },
+        ]),
+      ],
     }),
   );
   routes.push({ path: "/treatments", words: countWords(treatmentsBody) });
@@ -839,6 +856,13 @@ function main() {
         "Expert Ayurveda articles on Panchakarma, chronic conditions, diet, and natural remedies. Written by Dr. Harsita Devi J.K.",
       path: "/blog",
       body: blogIdx,
+      jsonLd: [
+        faqPageJsonLd("/blog", blogQuestions),
+        breadcrumbPageJsonLd(`${SITE_URL}/blog`, [
+          { name: "Home", url: SITE_URL },
+          { name: "Articles", url: `${SITE_URL}/blog` },
+        ]),
+      ],
     }),
   );
   routes.push({ path: "/blog", words: countWords(blogIdx) });
@@ -852,7 +876,13 @@ function main() {
         "Free online Ayurveda symptom tracker in Medavakkam, Chennai. Chat your symptoms — Dr. Harsita Devi J.K. reviews and contacts you for consultation.",
       path: "/symptom-tracker",
       body: symptomBody,
-      jsonLd: faqPageJsonLd("/symptom-tracker", symptomFaqs),
+      jsonLd: [
+        faqPageJsonLd("/symptom-tracker", symptomFaqs),
+        breadcrumbPageJsonLd(`${SITE_URL}/symptom-tracker`, [
+          { name: "Home", url: SITE_URL },
+          { name: "Symptom Tracker", url: `${SITE_URL}/symptom-tracker` },
+        ]),
+      ],
     }),
   );
   routes.push({ path: "/symptom-tracker", words: countWords(symptomBody) });

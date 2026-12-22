@@ -42,12 +42,12 @@ export type BlogPost = {
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "benefits-of-panchakarma",
-    title: `Benefits of Panchakarma | ${SITE_NAME}`,
+    title: `Benefits of Panchakarma: What It Involves | ${SITE_NAME}`,
     metaDescription:
       "What Kerala Panchakarma involves: the five procedures, preparation, and post-care diet. General information, not a treatment promise.",
     keywords:
       "benefits of Panchakarma, Panchakarma detox benefits, Kerala Panchakarma, Ayurvedic detox therapy, Panchakarma Chennai, Ayurveda wellness",
-    h1: "What Kerala Panchakarma Involves",
+    h1: "Benefits of Panchakarma: What It Involves",
     excerpt:
       "Panchakarma is a classical Ayurvedic detox and rejuvenation programme. This guide explains the procedures and what a typical programme includes.",
     publishedAt: "2026-06-23",
@@ -120,7 +120,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "What Panchakarma can feel like, including temporary discomfort and common short-term effects. Comfort varies by procedure and person.",
     keywords:
       "is Panchakarma painful, Panchakarma side effects, Panchakarma experience, Virechana, Basti therapy, Panchakarma Chennai",
-    h1: "What Panchakarma Can Feel Like",
+    h1: "Is Panchakarma Painful? What to Expect",
     excerpt:
       "Comfort during Panchakarma varies by procedure and person. This guide describes common sensations, including temporary discomfort.",
     publishedAt: "2026-06-30",
@@ -188,7 +188,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "ayurveda-for-fatty-liver",
-    title: `Ayurveda for Fatty Liver: Natural Treatment Guide | ${SITE_NAME}`,
+    title: `Ayurveda for Fatty Liver: Natural Guide | ${SITE_NAME}`,
     metaDescription:
       "Ayurveda for fatty liver (NAFLD): herbs, diet, Panchakarma, and lifestyle notes. General information, not a treatment promise.",
     keywords:
@@ -346,7 +346,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "best-foods-after-panchakarma",
-    title: `Best Foods After Panchakarma: Post-Detox Diet Guide | ${SITE_NAME}`,
+    title: `Best Foods After Panchakarma: Diet Guide | ${SITE_NAME}`,
     metaDescription:
       "What to eat after Panchakarma? Complete post-detox diet guide with recommended foods, meal timing, and foods to avoid for lasting Panchakarma benefits.",
     keywords:
@@ -437,7 +437,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "home-remedies-for-acidity",
-    title: `Home Remedies for Acidity: Ayurvedic Solutions | ${SITE_NAME}`,
+    title: `Home Remedies for Acidity: Ayurveda Tips | ${SITE_NAME}`,
     metaDescription:
       "Simple Ayurvedic home remedies for acidity and GERD — ginger, fennel, amla, and lifestyle tips. When to try home care vs. consult an Ayurvedic doctor.",
     keywords:
@@ -681,7 +681,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "ayurveda-for-migraine",
-    title: `Ayurveda for Migraine: Shirodhara & Natural Care | ${SITE_NAME}`,
+    title: `Ayurveda for Migraine: Shirodhara & Care | ${SITE_NAME}`,
     metaDescription:
       "Ayurvedic notes on migraine and headaches: Pitta–Vata imbalance, Shirodhara, Nasya, diet, and triggers. General information — not a cure promise.",
     keywords:
@@ -851,12 +851,12 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "how-to-describe-symptoms-ayurveda",
-    title: `How to Describe Symptoms to an Ayurveda Doctor | ${SITE_NAME}`,
+    title: `Describing Symptoms to an Ayurveda Doctor | ${SITE_NAME}`,
     metaDescription:
       "Prepare for an Ayurvedic consultation: what to share about symptoms, digestion, sleep, and lifestyle. Use our free Medavakkam symptom tracker first.",
     keywords:
       "how to describe symptoms Ayurveda, prepare Ayurvedic consultation, Ayurveda symptom tracker, online Ayurveda symptom checker, Ayurvedic consultation Medavakkam, what to tell Ayurveda doctor, Harsha Vedic",
-    h1: "How to Describe Symptoms to an Ayurveda Doctor",
+    h1: "Describing Symptoms to an Ayurveda Doctor",
     excerpt:
       "A clear symptom history helps your Ayurveda physician understand imbalance faster. Use this checklist — and our free online symptom tracker — before your consultation at Harsha Vedic in Medavakkam, Chennai.",
     publishedAt: "2026-11-23",

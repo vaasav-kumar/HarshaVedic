@@ -8,6 +8,7 @@ import { TreatmentsIndexStructuredData } from "../components/TreatmentsIndexStru
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { LOCAL_AREAS, SITE_NAME } from "../config/seo";
 import { TREATMENTS_INDEX_QUESTIONS } from "../config/indexQuestions";
+import { FaqStructuredData } from "../components/FaqStructuredData";
 import { SERVICE_PAGES } from "../config/servicePages";
 
 export function TreatmentsIndexPage() {
@@ -20,6 +21,7 @@ export function TreatmentsIndexPage() {
         path="/treatments"
       />
       <TreatmentsIndexStructuredData />
+      <FaqStructuredData path="/treatments" faqs={TREATMENTS_INDEX_QUESTIONS} />
       <Header />
       <main id="main-content" className="min-w-0">
         <section className="relative pt-24 pb-12 md:pt-32 md:pb-16 overflow-hidden">

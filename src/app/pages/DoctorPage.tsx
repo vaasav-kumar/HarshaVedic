@@ -23,6 +23,7 @@ import { FloatingCTA } from "../components/FloatingCTA";
 import { OnlineConsultation } from "../components/OnlineConsultation";
 import { SeoHead } from "../components/SeoHead";
 import { DoctorStructuredData } from "../components/DoctorStructuredData";
+import { Testimonials } from "../components/Testimonials";
 import { FaqStructuredData } from "../components/FaqStructuredData";
 import { DoctorIdCard } from "../components/DoctorIdCard";
 import { DoctorBackdrop } from "../components/doctor-scroll/DoctorBackdrop";
@@ -100,6 +101,9 @@ export function DoctorPage() {
 
         <WhyChoose reduce={reduce} />
 
+        <div className="relative bg-surface">
+          <Testimonials />
+        </div>
         <FaqChapter reduce={reduce} />
 
         <section className="relative bg-lux-ivory text-ink">
